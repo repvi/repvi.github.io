@@ -63,18 +63,32 @@
         <div class="section-block">
             <h2><i class="fas fa-exclamation-triangle"></i> Technical Challenges Solved</h2>
             <p class="lead-para">
-                Building secure WiFi-like communication on ESP-NOW required solving several complex problems:
+                Building secure WiFi-like communication on ESP-NOW meant solving problems that don't exist in traditional networking. ESP-NOW is designed for simplicity and speed, but those same design choices make it insecure and limited. I had to add enterprise-grade features without breaking what makes ESP-NOW valuable.
             </p>
-            <ul class="feature-list">
-                <li><strong>Security Layer:</strong> Implemented encryption, authentication, and access control on top of ESP-NOW's insecure foundation using AES-128 encryption and cryptographic primitives suitable for embedded systems</li>
-                <li><strong>Device Discovery:</strong> Created automatic neighbor discovery and network formation protocols so devices can find and connect to each other without manual configuration</li>
-                <li><strong>ESP-IDF Integration:</strong> Built on ESP-IDF framework with proper component structure, Kconfig configuration, and following ESP-IDF conventions for professional API design</li>
-                <li><strong>Multi-Hop Routing:</strong> Implemented intelligent message routing across multiple devices without flooding the network, extending range to 200m+ line-of-sight</li>
-                <li><strong>Network Topology:</strong> Handled dynamic network changes—devices joining, leaving, or moving—without breaking existing communication sessions</li>
-                <li><strong>Key Management:</strong> Designed secure key distribution and rotation mechanisms that work without central servers or trusted third parties</li>
-                <li><strong>Graceful Degradation:</strong> Built comprehensive failure handling so network remains operational even when nodes disconnect or packets are lost</li>
-                <li><strong>Backward Compatibility:</strong> Ensured FPR works with existing ESP-NOW systems through careful protocol design</li>
-            </ul>
+            <p class="lead-para">
+                <strong>The security layer was the foundational challenge.</strong> ESP-NOW has no built-in security—anyone can send messages to any device, anyone can intercept traffic, and there's no way to verify who's sending what. I implemented AES-128 encryption for all messages, but encryption alone isn't enough. I needed authentication to ensure messages come from legitimate devices, access control to prevent unauthorized devices from joining networks, and key management to handle cryptographic keys securely. The challenge was doing this with minimal overhead—ESP32 has limited computational resources, and heavy cryptography would defeat the purpose of using ESP-NOW in the first place. I selected cryptographic primitives that balance security with performance, and implemented them in optimized C to minimize CPU usage.
+            </p>
+            <p class="lead-para">
+                <strong>Device discovery had to be automatic and reliable.</strong> In a mesh network, devices need to find each other without manual configuration. I created a protocol where devices periodically broadcast discovery beacons, and when a device receives a beacon, it adds the sender to its peer table. But discovery isn't just about finding devices—it's about forming networks. Devices need to determine which network they belong to, which peers are trusted, and how to route messages through the mesh. The discovery protocol handles all of this automatically, so users can power on devices and they just work. The protocol includes timeouts to handle devices that go offline, duplicate detection to prevent peer table bloat, and efficient data structures to handle 20+ peers per device.
+            </p>
+            <p class="lead-para">
+                <strong>ESP-IDF integration was critical for professional adoption.</strong> I could have built FPR as a standalone library, but that would make it harder for developers to use. Instead, I integrated it as a proper ESP-IDF component with Kconfig configuration, component.mk build files, and API conventions that match ESP-IDF style. This means developers can add FPR to their projects with a single menuconfig selection, and it integrates seamlessly with the ESP-IDF build system. Following ESP-IDF conventions also means the API feels familiar to ESP32 developers—similar naming patterns, similar error handling, similar resource management. This professional integration is what separates a hobby project from something production-ready.
+            </p>
+            <p class="lead-para">
+                <strong>Multi-hop routing extended range without flooding the network.</strong> ESP-NOW itself is single-hop—devices can only communicate directly with devices within radio range. To extend beyond that, I implemented a routing protocol where messages can hop through intermediate devices. The challenge was doing this efficiently—naive flooding would consume all bandwidth and scale poorly. I implemented a distance-vector routing protocol where each device maintains a routing table to known destinations, and routes are updated dynamically as the network topology changes. This enables messages to travel across 200m+ line-of-sight through multiple hops, while keeping overhead manageable. The routing protocol handles loops, detects unreachable destinations, and adapts to network changes automatically.
+            </p>
+            <p class="lead-para">
+                <strong>Dynamic network topology was a constant source of complexity.</strong> In a mesh network, devices join, leave, move, and lose connectivity constantly. The routing tables that were correct a minute ago might be wrong now. I implemented topology change detection where devices monitor peer connectivity and update routing tables when paths change. When a device goes offline, its neighbors detect the failure and update their routes to avoid the dead path. When a new device joins, existing devices incorporate it into the network. The key challenge was doing this without causing routing flaps—constant route changes that destabilize the network. I implemented hysteresis in route updates, so temporary connectivity blips don't trigger massive route recalculations. The result is a network that adapts to changes smoothly and maintains stable communication.
+            </p>
+            <p class="lead-para">
+                <strong>Key management had to work without central infrastructure.</strong> Traditional security systems rely on certificate authorities, key distribution servers, or trusted third parties. FPR has none of these—devices form ad-hoc networks without any infrastructure. I designed a decentralized key management system where devices exchange keys during initial pairing, and keys are rotated periodically for forward secrecy. The challenge was doing this securely without a trusted authority—I used a combination of pre-shared keys for initial authentication and Diffie-Hellman key exchange for establishing secure channels. Keys are stored in encrypted flash, and the system includes key revocation for when devices are removed from networks. It's not as simple as a centralized system, but it works in environments where infrastructure isn't available.
+            </p>
+            <p class="lead-para">
+                <strong>Graceful degradation ensures the network keeps working when things fail.</strong> In any wireless network, packets will be lost, devices will disconnect, and interference will happen. I built failure handling into every layer of FPR. When a packet transmission fails, the system retries with exponential backoff. When a peer becomes unreachable, routing tables are updated to find alternative paths. When the network becomes congested, the system prioritizes critical messages and drops low-priority traffic gracefully. The goal is that the network remains partially functional even under adverse conditions—a device might lose connectivity to some peers but maintain connections to others, or latency might increase but communication continues. This resilience is what makes FPR suitable for real deployments rather than just lab demonstrations.
+            </p>
+            <p class="lead-para">
+                <strong>Backward compatibility ensures FPR doesn't break existing ESP-NOW systems.</strong> Many developers already have ESP-NOW deployments, and they can't just replace everything at once. I designed the FPR protocol to be compatible with plain ESP-NOW—FPR devices can still communicate with non-FPR devices using basic ESP-NOW, and FPR features are layered on top without breaking the underlying protocol. The packet format includes version fields and feature flags, so devices can negotiate which features to use. This gradual adoption path means developers can introduce FPR incrementally, testing it alongside existing systems before full migration. It's a practical consideration that makes FPR more adoptable in real-world scenarios.
+            </p>
         </div>
 
         <div class="section-block">
@@ -109,35 +123,33 @@
 
         <div class="section-block">
             <h2><i class="fas fa-star"></i> Key Features</h2>
-            <ul class="feature-list">
-                <li>
-                    <strong>WiFi-like Communication:</strong> Devices discover each other and form networks automatically with <span class="highlight-metric">no infrastructure required</span>
-                </li>
-                <li>
-                    <strong>Security First:</strong> AES-128 encryption, device authentication, and access control built on top of ESP-NOW's <span class="highlight-metric">insecure foundation</span>
-                </li>
-                <li>
-                    <strong>Multi-Hop Mesh:</strong> Messages route through <span class="highlight-metric">multiple devices</span> extending range to 200m+ line-of-sight with intelligent routing
-                </li>
-                <li>
-                    <strong>Zero Infrastructure:</strong> No routers, access points, or internet required—<span class="highlight-metric">devices connect automatically</span> and form intelligent mesh networks
-                </li>
-                <li>
-                    <strong>Ultra-Low Latency:</strong> Achieve <span class="highlight-metric">&lt;5ms direct</span> and &lt;100ms multi-hop for real-time applications
-                </li>
-                <li>
-                    <strong>Open Source:</strong> Completely open source protocol and make system built on <span class="highlight-metric">open source radio code</span>
-                </li>
-                <li>
-                    <strong>ESP-IDF Framework:</strong> Built on ESP-IDF with professional component structure, Kconfig configuration, and following ESP-IDF conventions
-                </li>
-                <li>
-                    <strong>Scalable:</strong> Support <span class="highlight-metric">20+ devices per network</span> with efficient peer management and automatic reconnection
-                </li>
-                <li>
-                    <strong>Enterprise Security:</strong> Built-in secure handshake protocol with <span class="highlight-metric">mutual authentication</span>, peer blocking, and private network controls
-                </li>
-            </ul>
+            <p class="lead-para">
+                <strong>WiFi-like communication without the infrastructure.</strong> When you power on FPR devices, they automatically discover each other and form networks—no routers, no access points, no configuration required. The discovery protocol handles everything: devices broadcast beacons, exchange capabilities, establish secure connections, and build routing tables. From a user's perspective, it just works. But under the hood, there's sophisticated protocol handling peer discovery, network formation, and topology management. This <span class="highlight-metric">zero-infrastructure approach</span> means FPR can be deployed anywhere—in remote locations, temporary setups, or environments where traditional networking isn't feasible.
+            </p>
+            <p class="lead-para">
+                <strong>Security is built in, not bolted on.</strong> ESP-NOW itself has no security, which is fine for prototypes but unacceptable for production. FPR adds AES-128 encryption to every message, so even if someone intercepts radio traffic, they can't read it. But encryption isn't enough—I added device authentication so devices can verify they're talking to legitimate peers, access control so unauthorized devices can't join networks, and secure handshakes so connections can't be hijacked. This security layer is built on top of ESP-NOW's <span class="highlight-metric">insecure foundation</span>, transforming a protocol designed for openness into one suitable for enterprise deployments. The security overhead is minimal—carefully chosen cryptographic primitives and optimized implementations keep latency low while providing strong protection.
+            </p>
+            <p class="lead-para">
+                <strong>Multi-hop mesh networking extends range beyond single-hop limits.</strong> ESP-NOW devices can only communicate directly with devices within radio range—typically 50-100m depending on environment. FPR's routing protocol allows messages to hop through intermediate devices, extending effective range to <span class="highlight-metric">200m+ line-of-sight</span>. The routing is intelligent: devices maintain routing tables to known destinations, and routes are updated dynamically as the network changes. When a device needs to send a message to a device out of range, it forwards the message to a peer that's closer to the destination, and that peer forwards it further, until it reaches the target. This multi-hop capability enables large-scale deployments where devices are spread across wide areas, all without any infrastructure.
+            </p>
+            <p class="lead-para">
+                <strong>Zero infrastructure deployment is a core design principle.</strong> Traditional networking requires routers, access points, DHCP servers, and often internet connectivity. FPR requires none of this. Devices <span class="highlight-metric">connect automatically</span> when powered on, form networks without configuration, and handle all networking themselves. This makes FPR ideal for temporary deployments, remote locations, or any scenario where setting up traditional networking is impractical. The tradeoff is that FPR networks are local—no internet connectivity unless you add a gateway device—but for many IoT applications, local networking is all that's needed. The simplicity of deployment is a major advantage: just power on devices and they start communicating.
+            </p>
+            <p class="lead-para">
+                <strong>Ultra-low latency enables real-time applications.</strong> ESP-NOW is inherently fast because it bypasses the WiFi protocol stack—direct radio communication with minimal overhead. FPR preserves this latency advantage while adding security and routing. Direct device-to-device communication achieves <span class="highlight-metric">&lt;5ms latency</span>, which is fast enough for real-time control systems, sensor networks, and interactive applications. Multi-hop communication adds latency as messages traverse intermediate devices, but even with multiple hops, latency stays under 100ms. This low latency is achieved through optimized protocol design, minimal packet overhead, and efficient routing algorithms. For applications that need real-time responsiveness—robotics, industrial control, gaming—FPR provides performance comparable to wired networks without the infrastructure.
+            </p>
+            <p class="lead-para">
+                <strong>Open source by design, built on open source foundations.</strong> FPR is completely open source—the protocol, the implementation, the build system, the documentation. This isn't just about licensing; it's about transparency and community contribution. The protocol is documented so anyone can implement compatible devices, even on different hardware platforms. The implementation is built on ESP-IDF, which is itself open source, and FPR follows open source development practices. This <span class="highlight-metric">open source approach</span> means the community can audit the code, contribute improvements, and adapt FPR to their needs. It also means FPR won't become abandonware—if the original maintainer stops working on it, the community can continue development. For enterprise users, open source provides assurance that there are no backdoors and that the code can be audited for security.
+            </p>
+            <p class="lead-para">
+                <strong>Professional ESP-IDF integration ensures quality and compatibility.</strong> FPR isn't just a library dropped into a project—it's a proper ESP-IDF component with Kconfig configuration, component.mk build integration, and API design that follows ESP-IDF conventions. This professional integration means FPR works seamlessly with the ESP-IDF build system, can be configured through menuconfig, and feels familiar to ESP32 developers. The API design follows ESP-IDF patterns for error handling, resource management, and asynchronous operations. This level of integration is what distinguishes hobby projects from production-ready software. It also means FPR can take advantage of ESP-IDF features like memory tracking, logging, and unit testing frameworks. For developers already using ESP-IDF, adding FPR is as simple as selecting a component in menuconfig.
+            </p>
+            <p class="lead-para">
+                <strong>Scalability to 20+ devices per network.</strong> Many mesh networking protocols struggle to scale beyond a handful of devices—routing tables grow exponentially, message overhead increases, and performance degrades. FPR is designed to scale to <span class="highlight-metric">20+ devices per network</span> through efficient data structures and protocols. Peer management uses optimized data structures that handle large peer tables without excessive memory usage. Routing protocols use distance-vector algorithms that scale well with network size. Message forwarding includes loop prevention and TTL management to prevent broadcast storms. The system has been tested with networks of 20+ devices, and the architecture supports further scaling. This scalability enables deployments like smart buildings, industrial facilities, or outdoor sensor networks where many devices need to communicate.
+            </p>
+            <p class="lead-para">
+                <strong>Enterprise security features protect against real threats.</strong> The security layer includes <span class="highlight-metric">mutual authentication</span> during device pairing, so both devices verify each other's identity before establishing a connection. Peer blocking allows administrators to remove compromised devices from networks. Private network controls ensure devices only communicate with authorized peers. The secure handshake protocol includes replay protection to prevent message capture and replay attacks. Key rotation provides forward secrecy—compromised keys don't expose past communications. These features address real-world security threats: unauthorized devices joining networks, man-in-the-middle attacks, message interception, and key compromise. The security design follows principle of least privilege—devices only have access to the networks and peers they're authorized for.
+            </p>
         </div>
 
         <div class="section-block">

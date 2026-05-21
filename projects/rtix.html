@@ -57,15 +57,23 @@
         <div class="section-block">
             <h2><i class="fas fa-exclamation-triangle"></i> Technical Challenges Solved</h2>
             <p class="lead-para">
-                The <strong>bare-metal environment</strong> presents unique challenges. Every single operation must be carefully crafted:
+                The <strong>bare-metal environment</strong> presents challenges that don't exist in application-level programming. There's no operating system beneath you, no standard library, no safety net—just you, the processor, and a thousand-page architecture manual.
             </p>
-            <ul class="feature-list">
-                <li><strong>Assembly-Level Programming:</strong> Hand-coded ARM assembly for context switching, interrupt vectors, and stack management—no libraries, no shortcuts</li>
-                <li><strong>ARM Architecture Mastery:</strong> Manually worked with ARM Cortex-M registers, exception handling, and memory protection units using official ARM documentation</li>
-                <li><strong>Deterministic Timing:</strong> Achieved sub-microsecond context switches through careful instruction-level optimization and understanding of CPU pipeline behavior</li>
-                <li><strong>Memory Management:</strong> Created custom allocator with predictable timing—no dynamic memory fragmentation in real-time systems</li>
-                <li><strong>Priority Inversion:</strong> Implemented priority inheritance protocol to prevent high-priority tasks from being blocked by low-priority ones</li>
-            </ul>
+            <p class="lead-para">
+                <strong>Assembly-level programming was non-negotiable.</strong> Context switching, interrupt vectors, and stack management all had to be hand-coded in ARM assembly. I couldn't rely on C compilers to get this right—the timing was too critical, the register manipulation too precise. Every instruction had to be counted, every cycle accounted for. One wrong instruction in the context switch routine and tasks would corrupt each other's memory, causing crashes that were impossible to debug without hardware trace tools.
+            </p>
+            <p class="lead-para">
+                <strong>ARM architecture mastery became essential.</strong> I spent weeks studying the official ARM Cortex-M documentation, understanding exception handling, register banks, and the memory protection unit. The ARM architecture has subtle behaviors that only become apparent at the bare-metal level—like how the processor switches between thread and handler mode, or how the program status register affects instruction execution. These details don't matter when you're writing application code, but they're everything when you're writing the kernel itself.
+            </p>
+            <p class="lead-para">
+                <strong>Deterministic timing was the hardest constraint.</strong> Real-time systems require predictable behavior—a context switch must complete in the same amount of time every time, regardless of what tasks are running. I achieved sub-microsecond context switches through instruction-level optimization, understanding how the CPU pipeline works, and carefully choosing which registers to save and restore. I used a logic analyzer to measure actual timing on hardware, iterating on the assembly code until the timing was consistent and fast enough for real-time constraints.
+            </p>
+            <p class="lead-para">
+                <strong>Memory management required a completely different approach.</strong> In real-time systems, you can't use dynamic memory allocation with malloc and free—fragmentation will eventually cause allocation failures, and you can't predict how long allocation will take. I created a custom allocator with fixed-size pools and predictable timing. Every allocation takes the same amount of time, and there's no fragmentation. It's less flexible than general-purpose allocators, but it's deterministic—which is what matters in real-time systems.
+            </p>
+            <p class="lead-para">
+                <strong>Priority inversion was a subtle but critical problem.</strong> When a low-priority task holds a mutex that a high-priority task needs, the high-priority task gets blocked by the low-priority one—which violates real-time scheduling guarantees. I implemented priority inheritance: when a high-priority task blocks on a mutex held by a low-priority task, the low-priority task temporarily inherits the high priority. This ensures the high-priority task can run as soon as possible. It's a classic real-time systems problem, and implementing it correctly required deep understanding of both the scheduler and the synchronization primitives.
+            </p>
         </div>
 
         <div class="section-block">
@@ -92,29 +100,27 @@
 
         <div class="section-block">
             <h2><i class="fas fa-star"></i> Core Features</h2>
-            <ul class="feature-list">
-                <li>
-                    <strong>Preemptive Multitasking:</strong> Priority-based scheduler with <span class="highlight-metric">sub-microsecond context switching</span> for deterministic real-time performance
-                </li>
-                <li>
-                    <strong>ARM Native:</strong> Hand-optimized assembly routines leveraging <span class="highlight-metric">ARM Cortex-M architecture</span> features for maximum efficiency
-                </li>
-                <li>
-                    <strong>Lightweight Kernel:</strong> Minimal footprint <span class="highlight-metric">&lt;8KB</span> allowing use in resource-constrained embedded systems
-                </li>
-                <li>
-                    <strong>Task Management:</strong> Dynamic task creation, deletion, and priority management with <span class="highlight-metric">efficient scheduler algorithms</span>
-                </li>
-                <li>
-                    <strong>Synchronization Primitives:</strong> Semaphores, mutexes, and event flags for <span class="highlight-metric">thread-safe communication</span>
-                </li>
-                <li>
-                    <strong>Interrupt Handling:</strong> Fast ISR processing with <span class="highlight-metric">minimal jitter</span> and deterministic response times
-                </li>
-                <li>
-                    <strong>Memory Management:</strong> Custom allocator designed for <span class="highlight-metric">real-time constraints</span> with predictable allocation times
-                </li>
-            </ul>
+            <p class="lead-para">
+                <strong>Preemptive multitasking is the heart of RTIX.</strong> The scheduler uses priority-based algorithms to decide which task should run at any given moment, and it can interrupt lower-priority tasks when higher-priority ones become ready. What makes this challenging is the context switch—it has to happen in <span class="highlight-metric">sub-microsecond time</span> to maintain real-time guarantees. The scheduler saves the current task's register state, switches stacks, and restores the new task's state—all in hand-optimized assembly. The result is deterministic performance: you can calculate exactly when each task will run, which is essential for real-time systems like motor control or signal processing.
+            </p>
+            <p class="lead-para">
+                <strong>ARM-native optimization gives RTIX its performance edge.</strong> Instead of writing portable C code and hoping the compiler optimizes it well, I wrote critical routines directly in ARM assembly, leveraging specific Cortex-M features like the automatic stacking of registers on interrupt entry. The context switch routine uses the processor's hardware support for task switching, avoiding unnecessary memory accesses. The interrupt handlers use the NVIC (Nested Vectored Interrupt Controller) for minimal latency. This architecture-specific optimization is what enables <span class="highlight-metric">sub-microsecond context switches</span>—you can't achieve this with generic C code alone.
+            </p>
+            <p class="lead-para">
+                <strong>The lightweight kernel design makes RTIX practical for resource-constrained systems.</strong> The entire kernel fits in <span class="highlight-metric">less than 8KB</span> of flash memory, which means it can run on microcontrollers with limited storage. I achieved this by carefully selecting which features to include and avoiding bloat. There's no dynamic memory allocation in the kernel itself, no complex configuration system, no unnecessary abstraction layers. Every byte of code serves a purpose. This minimal footprint means RTIX can run on low-cost ARM Cortex-M0+ chips while still providing full RTOS capabilities.
+            </p>
+            <p class="lead-para">
+                <strong>Task management provides the flexibility needed for real applications.</strong> Tasks can be created dynamically at runtime, deleted when no longer needed, and have their priorities adjusted based on system conditions. The scheduler uses efficient algorithms to manage the ready queue—O(1) for most operations—so adding more tasks doesn't slow down the system. This is important for applications that need to spawn tasks based on external events, like creating a new processing task when a network connection is established. The task management system also tracks task states (running, ready, blocked, suspended) and provides APIs for querying task status, which is essential for debugging and monitoring.
+            </p>
+            <p class="lead-para">
+                <strong>Synchronization primitives enable safe communication between tasks.</strong> RTIX provides semaphores for counting resources, mutexes for mutual exclusion, and event flags for signaling conditions. These primitives are <span class="highlight-metric">thread-safe</span> and integrate with the scheduler—when a task blocks on a semaphore, the scheduler automatically switches to another task. The mutex implementation includes priority inheritance to prevent priority inversion, which is critical for real-time systems. These primitives are implemented efficiently in assembly to minimize overhead, so synchronization doesn't become a bottleneck.
+            </p>
+            <p class="lead-para">
+                <strong>Interrupt handling is designed for minimal jitter and deterministic response.</strong> When an interrupt fires, RTIX saves the current task's state, runs the interrupt service routine (ISR), and then restores the task state—all with predictable timing. The ISR processing is optimized to be as fast as possible, with critical sections kept minimal. Interrupts can be nested, so high-priority interrupts can preempt lower-priority ones. The integration between interrupts and the scheduler is seamless: an ISR can signal a semaphore to wake a waiting task, and the scheduler will run that task immediately after the ISR completes. This enables event-driven real-time systems where external triggers (like sensor data arriving) can trigger immediate processing.
+            </p>
+            <p class="lead-para">
+                <strong>The custom memory allocator is designed specifically for real-time constraints.</strong> Unlike general-purpose allocators that can have unpredictable timing and fragmentation issues, RTIX's allocator uses fixed-size memory pools with <span class="highlight-metric">predictable allocation times</span>. Each pool contains blocks of a specific size, and allocation is just a matter of popping a block from a free list. Deallocation returns the block to the free list. There's no fragmentation because blocks are always returned to their original pool, and allocation time is constant regardless of system state. This predictability is essential for real-time systems, where you can't afford a malloc call to suddenly take milliseconds because of memory fragmentation.
+            </p>
         </div>
 
         <div class="section-block">

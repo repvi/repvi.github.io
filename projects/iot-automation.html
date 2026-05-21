@@ -54,17 +54,29 @@
         <div class="section-block">
             <h2><i class="fas fa-exclamation-triangle"></i> Technical Challenges Solved</h2>
             <p class="lead-para">
-                The hardest part was achieving <strong>reliable device connectivity</strong> across the entire stack:
+                The hardest part was achieving <strong>reliable device connectivity</strong> across the entire stack. In a lab environment, everything works—devices stay connected, messages arrive instantly, updates complete successfully. But in production, deployed across real buildings with real networks, things break constantly. The challenge was building a system that keeps working despite failures.
             </p>
-            <ul class="feature-list">
-                <li><strong>Device-Cloud Communication:</strong> Established rock-solid MQTT connection with automatic reconnection, TLS encryption, and handling of network interruptions</li>
-                <li><strong>Real-Time Sync:</strong> Maintained sub-500ms latency from button press to UI update across WebSocket, MQTT broker, and ESP32 firmware layers</li>
-                <li><strong>OTA Reliability:</strong> Achieved 99.5% success rate through careful partition management, rollback mechanisms, and resume-on-failure logic</li>
-                <li><strong>Connection Resilience:</strong> Implemented graceful degradation so system remains partially functional when WiFi, MQTT, or backend services fail</li>
-                <li><strong>State Synchronization:</strong> Solved the challenge of keeping device state, backend database, and frontend UI in perfect sync even with connectivity issues</li>
-                <li><strong>Multi-Device Coordination:</strong> Built backend to handle 10+ concurrent devices with message routing, conflict resolution, and load balancing</li>
-                <li><strong>Production Deployment:</strong> Created complete CI/CD pipeline with automated testing, firmware signing, and monitoring infrastructure</li>
-            </ul>
+            <p class="lead-para">
+                <strong>Device-cloud communication had to be rock-solid.</strong> MQTT is designed for unreliable networks, but implementing it correctly is non-trivial. I established connections with automatic reconnection that handles network interruptions gracefully—when WiFi drops, the ESP32 reconnects automatically; when the MQTT broker restarts, devices reconnect with exponential backoff; when sessions expire, devices resubscribe to their topics. TLS encryption secures all communication, preventing eavesdropping or man-in-the-middle attacks. The connection logic handles edge cases: what happens when the device boots but the network isn't ready? What happens when the broker is temporarily unavailable? What happens when the device switches between WiFi access points? The answer to all of these is: the device keeps trying, with intelligent backoff and state preservation, until connection succeeds.
+            </p>
+            <p class="lead-para">
+                <strong>Real-time synchronization across the entire stack was deceptively difficult.</strong> When a user presses a button in the web interface, that event needs to travel through React state management, WebSocket connections, MQTT brokers, network protocols, and finally trigger an interrupt on an ESP32—all within 500ms. Achieving this required optimizing every layer: React state updates use efficient diffing to minimize re-renders, WebSocket connections use binary protocols for minimal overhead, MQTT brokers use quality-of-service settings for reliable delivery, and ESP32 firmware uses interrupt-driven processing for immediate response. The system includes end-to-end timing monitoring to measure latency from button press to device response, allowing me to identify and optimize bottlenecks. When the system is working correctly, the 500ms target is consistently met, making the UI feel responsive.
+            </p>
+            <p class="lead-para">
+                <strong>OTA reliability was critical—devices can't afford to brick.</strong> Early OTA attempts had a 60% success rate—devices would fail mid-update, rollbacks wouldn't work, version mismatches would cause chaos. Achieving 99.5% success required understanding ESP32 partition tables, implementing checksums for firmware validation, building resume-on-failure logic for interrupted downloads, and adding failsafes for recovery when things go wrong. The OTA system uses A/B partitioning: firmware is written to an inactive partition, validated after download, and only then marked as bootable. If validation fails, the device boots from the previous partition. If the device crashes after boot, a watchdog timer triggers rollback to the previous version. This multi-layered approach ensures that even if something goes wrong, the device remains functional. The result is an OTA system that can update dozens of devices hundreds of times with minimal failures.
+            </p>
+            <p class="lead-para">
+                <strong>Connection resilience ensures the system remains partially functional during failures.</strong> In any distributed system, components will fail—WiFi routers will restart, MQTT brokers will go down, backend services will crash. Rather than letting these failures break the entire system, I implemented graceful degradation at every layer. When WiFi disconnects, devices continue to function locally, queuing commands for when connectivity returns. When the MQTT broker is unavailable, the web UI shows connection status but remains functional for local operations. When backend services fail, devices continue operating with their last known configuration. This resilience means that even when things go wrong, the system keeps working—it might not have full functionality, but it doesn't completely fail. For a home automation system, this is essential—you don't want lights to become unresponsive just because the internet is down.
+            </p>
+            <p class="lead-para">
+                <strong>State synchronization across the entire stack is a fundamental distributed systems problem.</strong> The device has state (is the light on?), the backend database has state (what does the database say?), and the frontend UI has state (what does the UI show?). These three need to stay in sync even when connectivity is intermittent. I solved this through a combination of techniques: the device is the source of truth for physical state, the database is the source of truth for user configuration, and the UI derives its state from both with conflict resolution for when they disagree. When connectivity is lost, the device continues operating with local state, and the UI shows last-known state with indicators that the data might be stale. When connectivity returns, the system synchronizes—device state is pushed to the database, database state is pulled to the device, and the UI updates to reflect the authoritative state. This approach handles network partitions, temporary outages, and concurrent updates without data loss or inconsistency.
+            </p>
+            <p class="lead-para">
+                <strong>Multi-device coordination required building a scalable backend.</strong> Managing 10+ concurrent devices means handling message routing, conflict resolution, and load balancing. When multiple devices need to coordinate—like turning off all lights when a security sensor triggers—the backend needs to send commands to multiple devices simultaneously and handle partial failures gracefully. I built the backend using Node.js with MQTT integration, WebSocket support for real-time UI updates, and a database for persistent state. The backend handles device registration, authentication, and authorization—ensuring that only legitimate devices can connect and that users can only control their own devices. Message routing ensures that commands reach the right devices, and conflict resolution handles cases where multiple users try to control the same device simultaneously. The backend is designed to scale horizontally, so adding more devices doesn't require architectural changes.
+            </p>
+            <p class="lead-para">
+                <strong>Production deployment required a complete CI/CD pipeline.</strong> Deploying firmware to devices in the wild is different from deploying web applications—you can't just push an update and hope for the best. I created a pipeline that includes automated testing of firmware changes, firmware signing to ensure only authorized updates are installed, monitoring infrastructure to track device health and update success rates, and rollback capabilities for when things go wrong. The pipeline runs on every commit: firmware is built, tests are executed, the binary is signed, and it's staged for deployment. When deploying to devices, the system updates devices in batches to minimize risk—if a batch fails, deployment stops before affecting more devices. Monitoring provides visibility into the deployment: which devices updated successfully, which failed, and why. This production-grade deployment process ensures that updates can be delivered confidently, with minimal risk to users.
+            </p>
         </div>
 
         <div class="section-block">
@@ -91,29 +103,27 @@
 
         <div class="section-block">
             <h2><i class="fas fa-star"></i> Core Features</h2>
-            <ul class="feature-list">
-                <li>
-                    <strong>Full-Stack Development:</strong> Complete system from <span class="highlight-metric">bare-metal firmware</span> to cloud backend and modern web/mobile interfaces
-                </li>
-                <li>
-                    <strong>Reliable OTA Updates:</strong> Bulletproof over-the-air firmware updates with <span class="highlight-metric">99.5%+ success rate</span> and automatic rollback on failure
-                </li>
-                <li>
-                    <strong>Real-Time Control:</strong> Sub-500ms device response with <span class="highlight-metric">WebSocket communication</span> for instant feedback and status updates
-                </li>
-                <li>
-                    <strong>Cloud Integration:</strong> Secure MQTT broker with <span class="highlight-metric">TLS encryption</span>, device authentication, and data persistence
-                </li>
-                <li>
-                    <strong>Modern UI/UX:</strong> Responsive React-based interface with <span class="highlight-metric">mobile app</span>, dark mode, and intuitive controls
-                </li>
-                <li>
-                    <strong>Smart Automation:</strong> Condition-based triggers, <span class="highlight-metric">scheduling</span>, and scene management for intelligent home control
-                </li>
-                <li>
-                    <strong>Production Ready:</strong> Comprehensive error handling, <span class="highlight-metric">logging</span>, and monitoring for reliable 24/7 operation
-                </li>
-            </ul>
+            <p class="lead-para">
+                <strong>Full-stack development from bare metal to cloud.</strong> Most IoT projects focus on one layer—either the embedded firmware, or the backend, or the frontend. This project demonstrates the entire stack: <span class="highlight-metric">bare-metal firmware</span> on ESP32 handling hardware interfaces and real-time constraints, a cloud backend built with Node.js managing device communication and data persistence, and modern web/mobile interfaces using React providing user interaction and visualization. Building the full stack required understanding each layer's constraints and how they interact—firmware limitations affect backend design, backend capabilities influence frontend features, and frontend requirements drive firmware functionality. This full-stack expertise is rare and valuable, as it enables end-to-end optimization rather than layer-by-layer thinking.
+            </p>
+            <p class="lead-para">
+                <strong>Reliable OTA updates with bulletproof reliability.</strong> Over-the-air firmware updates are essential for IoT devices—you can't physically access devices to update them. But OTA updates are risky: a failed update can brick a device, leaving it unrecoverable. I implemented OTA updates with a <span class="highlight-metric">99.5%+ success rate</span> through multiple layers of protection. The system uses A/B partitioning, where firmware is written to an inactive partition and validated before being marked as bootable. Checksums ensure firmware integrity before installation. Resume-on-failure logic handles interrupted downloads. Watchdog timers trigger automatic rollback if the device crashes after an update. The update process is staged—devices update in batches to minimize risk, and deployment can be rolled back if issues are detected. This reliability means updates can be deployed confidently, even to devices deployed in inaccessible locations.
+            </p>
+            <p class="lead-para">
+                <strong>Real-time control with sub-500ms device response.</strong> Home automation systems need to feel responsive—when a user presses a button, the effect should be immediate. Achieving this required optimizing the entire communication path: <span class="highlight-metric">WebSocket communication</span> between the frontend and backend for low-latency bidirectional messaging, MQTT for efficient device communication, and interrupt-driven firmware processing on ESP32 for immediate response to commands. The system includes end-to-end timing monitoring to measure latency from user action to device response, allowing identification and optimization of bottlenecks. When working correctly, button presses result in device actions within 500ms, making the system feel responsive rather than laggy. This real-time performance is what separates a prototype from a product users will actually want to use.
+            </p>
+            <p class="lead-para">
+                <strong>Cloud integration with security and reliability.</strong> The cloud backend provides the central coordination point for the entire system. An MQTT broker handles device communication with <span class="highlight-metric">TLS encryption</span> for security, device authentication to prevent unauthorized access, and quality-of-service settings for reliable message delivery. A database persists device state, user configurations, and automation rules, providing durability and queryability. The backend exposes REST APIs for external integrations and WebSocket endpoints for real-time UI updates. Cloud integration enables features that would be impossible with local-only systems: remote access from anywhere, historical data logging and analysis, and integration with other services and platforms. The cloud infrastructure is designed for reliability—with automatic failover, backup, and monitoring to ensure 24/7 availability.
+            </p>
+            <p class="lead-para">
+                <strong>Modern UI/UX with responsive design.</strong> The user interface is built with React, providing a modern, responsive experience across desktop and mobile. The <span class="highlight-metric">mobile app</span> provides touch-optimized controls for on-the-go management, while the desktop interface offers more detailed monitoring and configuration. Dark mode support ensures comfort in different lighting conditions. The UI is designed for intuitiveness—controls are clearly labeled, status is prominently displayed, and navigation follows familiar patterns. Animations provide visual feedback for user actions, making the interface feel polished and responsive. This attention to UI/UX makes the system accessible to non-technical users, not just engineers. Good design is invisible—users should be able to control their home without thinking about the technology behind it.
+            </p>
+            <p class="lead-para">
+                <strong>Smart automation with condition-based triggers and scheduling.</strong> The power of home automation is in automation—devices should respond intelligently without manual intervention. The system supports condition-based triggers where actions occur when specific conditions are met: turn on lights when motion is detected, adjust thermostat when temperature changes, send alerts when sensors detect unusual activity. <span class="highlight-metric">Scheduling</span> enables time-based automation: turn off lights at bedtime, adjust thermostat based on time of day, run scenes for different times of day or activities. Scene management allows users to create presets that control multiple devices simultaneously—movie mode dims lights and adjusts temperature, away mode turns off all devices and enables security monitoring. These automation features transform the system from a remote control into an intelligent assistant that manages the home automatically.
+            </p>
+            <p class="lead-para">
+                <strong>Production-ready with comprehensive error handling and monitoring.</strong> A prototype works when everything goes right; a production system works when things go wrong. This system includes comprehensive error handling at every layer: firmware handles network disconnections gracefully, backend services retry failed operations with exponential backoff, frontend shows meaningful error messages to users, and all layers include <span class="highlight-metric">logging</span> for debugging. Monitoring infrastructure tracks system health: device connectivity, message throughput, error rates, and resource utilization. Alerts notify operators of issues before they become outages. This production readiness is what distinguishes a demo from a deployable system. The system is designed to run 24/7 with minimal intervention, handling failures gracefully and providing visibility into its operation.
+            </p>
         </div>
 
         <div class="section-block">

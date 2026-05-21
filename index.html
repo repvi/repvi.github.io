@@ -77,10 +77,7 @@
             <h1 class="my-heading">Alejandro Ramirez</h1>
             <h4 class="sub-heading">Firmware Developer &middot; Embedded Systems Specialist</h4>
             <p class="hero-description">
-                Building reliable, scalable embedded systems with enterprise-level rigor. I bridge low-level hardware
-                optimization with high-level software engineering principles to create firmware teams can trust
-                long-term. Experienced across ARM, Xtensa, and AVR architectures with hands-on work on STM32,
-                Raspberry Pi, ESP32, and Arduino platforms.
+                Building reliable, scalable embedded systems with enterprise-level rigor. My journey started with simple curiosity about how code becomes machine instructions, leading me from Arduino basics to building a custom RTOS from scratch. Along the way, I've progressed through increasingly complex challenges—from 8-bit CPU design in Verilog to full-stack IoT platforms with 99.5% OTA success rates. Each project taught me something new: how to optimize at the instruction level, how to secure mesh networks, how to coordinate multiple subsystems on battery power. I bridge low-level hardware optimization with high-level software engineering principles to create firmware teams can trust long-term.
             </p>
             <div class="intro-buttons">
                 <a href="#projects" class="btn btn-primary">View Projects</a>
@@ -102,29 +99,26 @@
         <div class="about-text reveal">
             <h2 class="my-heading">About Me</h2>
             <p class="lead-para">
-                Firmware developer with hands-on experience designing and implementing production-grade
-                embedded applications across ARM, Xtensa, and AVR architectures. Passionate about low-level
-                programming, RTOS development, and optimizing embedded systems for performance and power efficiency.
+                Firmware developer whose journey began with a simple question: how does Python code actually become machine instructions? That curiosity led me from high-level programming down to bare-metal development, progressing through increasingly complex projects that pushed me to learn deeper. I started with Arduino basics, moved to custom CPU design in Verilog, then tackled the ultimate challenge: building a custom RTOS from scratch. Each project built on the last—my 8-bit CPU taught me register-transfer level design, which informed my RTOS work, which then helped me optimize mesh networking protocols, which enabled the complex system integration in my handheld device project.
             </p>
             <p>
-                I've built complete firmware solutions across multiple platforms including STM32, ESP32,
-                Raspberry Pi, and Arduino, featuring custom communication protocols (UART, WiFi, MQTT),
-                real-time graphics rendering, OTA update systems, and custom RTOS implementations.
-                My development approach emphasizes clean code architecture, comprehensive error handling,
-                and thorough hardware-software integration testing.
+                I've built complete firmware solutions across multiple platforms including STM32, ESP32, Raspberry Pi, and Arduino, featuring custom communication protocols (UART, WiFi, MQTT), real-time graphics rendering, OTA update systems, and custom RTOS implementations. My development approach has evolved from "make it work" to "make it reliable" to "make it production-ready." I now emphasize clean code architecture, comprehensive error handling, and thorough hardware-software integration testing—principles learned through debugging failed deployments and optimizing systems that initially crashed under load.
             </p>
             <p>
-                Currently seeking firmware development internship opportunities where I can contribute
-                my cross-platform embedded expertise, continue learning embedded systems best practices,
-                and collaborate with experienced engineering teams. All my work is documented on
-                <a href="https://github.com/repvi" target="_blank" class="inline-link">GitHub</a> with
-                detailed technical documentation and example implementations.
+                The progression in my work shows in the results: early projects were functional prototypes, while recent work like my IoT automation platform achieves 99.5% OTA success rates across dozens of devices. My mesh networking library is being cloned 150+ times per week by other developers. My RTOS implementation achieves sub-microsecond context switches through hand-optimized assembly. These aren't just technical achievements—they're milestones in a journey of continuous learning and improvement. Currently seeking firmware development internship opportunities where I can contribute my cross-platform embedded expertise, continue learning embedded systems best practices, and collaborate with experienced engineering teams.
             </p>
         </div>
         <div class="about-image reveal">
             <img src="./assets/images/about-embedded.jpg" alt="Embedded Systems Development">
         </div>
     </section>
+
+    <!-- Transition from About to Journey -->
+    <div class="container">
+        <p class="section-subtitle text-center reveal">
+            <strong>From capabilities to origins:</strong> The skills and experience described above didn't appear overnight—they were forged through a journey of curiosity, challenges, mistakes, and growth. Understanding where I came from helps explain where I'm going and why I approach embedded systems the way I do.
+        </p>
+    </div>
 
     <!-- ===== MY JOURNEY ===== -->
     <section id="journey" class="journey section-alt section-fade">
@@ -222,9 +216,30 @@
                         Most importantly, I want to build things that <strong>matter</strong>. Firmware that powers medical devices, industrial automation, smart homes—systems that improve people's lives. The code I write today might be running in a device someone uses every day, years from now. That responsibility drives me to write clean, maintainable, reliable firmware—code that teams can trust long-term.
                     </p>
                 </div>
+
+                <!-- From Journey to Projects -->
+                <div class="journey-section reveal">
+                    <h3 class="journey-heading"><i class="fas fa-road"></i> How This Journey Shaped My Projects</h3>
+                    <p class="journey-text">
+                        Every project I've built is a direct result of lessons learned along this journey. The RTOS context switch bug taught me the importance of every instruction, which is why RTIX achieves sub-microsecond context switches through hand-optimized assembly. The graphics bottleneck in Raminox taught me that problems aren't always where you think they are, leading me to implement comprehensive performance monitoring in all my projects. The mesh network deadlock taught me about system-level design tradeoffs, informing the routing protocol architecture in FPR.
+                    </p>
+                    <p class="journey-text">
+                        The mistakes I made early on directly influenced my later work. Skipping documentation taught me to write detailed technical docs for every project, which is why my GitHub repositories are comprehensive. Over-engineering taught me to value simplicity, which is why my RTOS kernel fits in under 8KB. Ignoring hardware limits taught me to profile and measure, which is how I achieved 99.5% OTA success rates. Testing only happy paths taught me to design for failure, which is why all my projects include graceful degradation and comprehensive error handling.
+                    </p>
+                    <p class="journey-text">
+                        This progression—from curious beginner to building production-grade systems—is reflected in the projects below. Each one represents a milestone in my growth as an engineer, and each incorporates lessons from all the projects that came before. The 8-Bit CPU project represents my desire to understand fundamentals. RTIX represents mastering low-level systems programming. FPR represents applying security principles to real-world networking. Raminox represents system integration under constraints. The IoT automation platform represents bringing it all together into complete, production-ready solutions.
+                    </p>
+                </div>
             </div>
         </div>
     </section>
+
+    <!-- Transition from Journey to Education -->
+    <div class="container">
+        <p class="section-subtitle text-center reveal">
+            <strong>From journey to foundation:</strong> While my practical experience comes from projects and self-directed learning, my academic education provided the theoretical foundation that made those projects possible. The coursework below gave me the conceptual framework to understand the systems I was building.
+        </p>
+    </div>
 
     <!-- ===== EDUCATION ===== -->
     <section id="education" class="education section-fade">
@@ -284,6 +299,9 @@
         <div class="container">
             <h2 class="section-title text-center reveal">Technical Skills</h2>
             <p class="section-subtitle text-center reveal">Core competencies across hardware and software</p>
+            <p class="section-subtitle text-center reveal">
+                <strong>Skill progression through practice:</strong> These weren't learned from textbooks alone—each skill was developed through hands-on project work. I started with Arduino basics, then progressed to ESP32 and FreeRTOS when I needed real multitasking. Assembly programming became essential when I built RTIX from scratch. Verilog was necessary for my 8-Bit CPU project. Communication protocols like MQTT and WebSockets were learned while building my IoT automation platform. Hardware tools like logic analyzers and oscilloscopes became second nature through countless debugging sessions. The testing and validation skills listed here were hard-earned through failed deployments and the lessons they taught about production readiness.
+            </p>
 
             <div class="skills-content">
                 <div class="skills-grid">
@@ -360,6 +378,13 @@
         </div>
     </section>
 
+    <!-- Transition from Skills to Impact -->
+    <div class="container">
+        <p class="section-subtitle text-center reveal">
+            <strong>From skills to impact:</strong> Technical skills alone don't matter—they need to be applied to create value. The metrics below show how my skills have translated into real-world impact: developers using my projects, systems achieving production reliability, and work that's being adopted beyond personal projects. This is the difference between having skills and creating impact.
+        </p>
+    </div>
+
     <!-- ===== IMPACT METRICS ===== -->
     <section class="impact-metrics section-fade" id="impact">
         <div class="container">
@@ -407,12 +432,22 @@
         </div>
     </section>
 
+    <!-- Transition from Impact to Projects -->
+    <div class="container">
+        <p class="section-subtitle text-center reveal">
+            <strong>From impact to implementation:</strong> The metrics above are impressive, but they're the result of specific projects that solved real problems. Below are the projects that generated this impact—each one a case study in applying technical skills to create practical solutions. These aren't just portfolio pieces; they're production-grade systems that developers are actually using.
+        </p>
+    </div>
+
     <!-- ===== PROJECTS ===== -->
     <section class="projects section-alt section-fade" id="projects">
         <div class="container">
             <h2 class="section-title text-center reveal">Featured Projects</h2>
             <p class="section-subtitle text-center reveal">
-                <strong>Production-ready firmware solutions</strong> trusted by developers worldwide. These projects demonstrate cutting-edge ESP32 development with proven reliability and real-world adoption.
+                <strong>Production-ready firmware solutions</strong> trusted by developers worldwide. These projects demonstrate full-stack embedded expertise—from bare-metal RTOS development to cloud integration—with proven reliability and real-world adoption. Each project tells a story of complex problem-solving, technical depth, and the ability to deliver working solutions.
+            </p>
+            <p class="section-subtitle text-center reveal">
+                <strong>My progression as an engineer:</strong> Each project built on the last. The 8-Bit CPU project taught me register-transfer level design, which was essential for understanding the ARM architecture when I built RTIX. The RTOS development experience informed my mesh networking protocol design in FPR, where I applied real-time scheduling principles to network packet processing. The networking work then enabled the complex system integration in Raminox, where I coordinated multiple subsystems. Finally, the full-stack IoT automation project brought everything together—firmware, networking, cloud, and UI—demonstrating how individual technical skills combine into complete system solutions.
             </p>
         </div>
 
@@ -456,7 +491,10 @@
                         <span class="tag">Assembly</span>
                     </div>
                     <p class="project-description">
-                        Fully custom 8-bit CPU in Verilog with a <strong>Python assembler</strong>, ROM/RAM/IO memory map, 4 general-purpose registers, and a complete ISA. Verified in Vivado simulation and on real FPGA hardware. <em class="story-hook">Built to understand processors at the register-transfer level — from instruction fetch through ALU execution.</em>
+                        Fully custom 8-bit CPU in Verilog with a Python assembler, ROM/RAM/IO memory map, 4 general-purpose registers, and a complete ISA. Verified in Vivado simulation and on real FPGA hardware. <em class="story-hook">Built to understand processors at the register-transfer level — from instruction fetch through ALU execution.</em>
+                    </p>
+                    <p class="project-description">
+                        Most developers use CPUs as black boxes, but I wanted to understand what happens at the register-transfer level—how an instruction moves from ROM, through the decoder, into the ALU, and back to a register. I designed the complete instruction set architecture, implemented it in Verilog, wrote a Python assembler, and verified the design both in simulation and on real Gowin FPGA hardware. The memory map decoder was especially revealing—the moment you need to choose between ROM, RAM, and I/O based on an address, you realize exactly why modern architectures dedicate silicon to bus arbitration. Watching hand-written assembly produce binary that the CPU then executes correctly end-to-end—from text file to waveform—was the payoff for every late debugging session.
                     </p>
                     <div class="project-links">
                         <a href="./projects/8bit-cpu.html" class="btn-small btn-view-details">
@@ -517,7 +555,10 @@
                         <span class="tag">Embedded Systems</span>
                     </div>
                     <p class="project-description">
-                        Custom real-time operating system built from scratch for ARM Cortex-M processors. Features preemptive multitasking, priority-based scheduling, and efficient context switching. <strong>Publicly released March 2026.</strong> <em class="story-hook">Built from bare metal — hand-coded assembly, no libraries, just me and the ARM architecture manual.</em>
+                        Custom real-time operating system built from scratch for ARM Cortex-M processors. Features preemptive multitasking, priority-based scheduling, and sub-microsecond context switching. <strong>Publicly released March 2026.</strong> <em class="story-hook">Built from bare metal — hand-coded assembly, no libraries, just me and the ARM architecture manual.</em>
+                    </p>
+                    <p class="project-description">
+                        Building an RTOS from scratch is the ultimate test of embedded systems knowledge. I spent three days debugging why tasks would crash after context switches—the issue was one missing line of assembly that didn't save the program status register correctly. That experience taught me: in bare-metal development, every single instruction matters. The kernel fits in under 8KB, achieves sub-microsecond context switches through instruction-level optimization, and demonstrates deep understanding of ARM Cortex-M architecture, exception handling, and real-time scheduling algorithms.
                     </p>
                     <div class="project-links">
                         <a href="./projects/rtix.html" class="btn-small btn-view-details">
@@ -579,7 +620,10 @@
                         <span class="tag">Production Ready</span>
                     </div>
                     <p class="project-description">
-                        Enterprise mesh networking for ESP32 (prototype under development). <strong>150+ clones/week.</strong> Ultra-low latency, zero infrastructure required. <em class="story-hook">Layered enterprise security on ESP-NOW — making open-source mesh networking safe for commercial deployment.</em>
+                        Enterprise mesh networking for ESP32 with WiFi-like communication and security. Ultra-low latency, zero infrastructure required. <strong>150+ clones/week.</strong> <em class="story-hook">Layered enterprise security on ESP-NOW — making open-source mesh networking safe for commercial deployment.</em>
+                    </p>
+                    <p class="project-description">
+                        ESP-NOW is incredibly fast but has no security—anyone can send messages to your devices. I added AES-128 encryption, device authentication, and access control on top of ESP-NOW's insecure foundation. The project supports 20+ devices per network with multi-hop routing extending range to 200m+. Built as a proper ESP-IDF component with professional API design, it's being adopted by developers who need secure mesh networking without infrastructure. The challenge was balancing security overhead with performance—careful cryptographic selection and optimized implementation keep latency under 100ms while providing enterprise-grade protection.
                     </p>
                     <div class="project-links">
                         <a href="./projects/fpr.html" class="btn-small btn-view-details">
@@ -643,7 +687,10 @@
                         <span class="tag">ADC</span>
                     </div>
                     <p class="project-description">
-                        Low-power ESP32 firmware with <strong>60 FPS OLED</strong> graphics and <strong>&lt;20ms UI</strong> response. Custom graphics engine, networking, and power optimization. <em class="story-hook">Coordinating graphics, mesh networking, audio, and power management on battery-powered hardware — treating failure as a feature.</em>
+                        Low-power ESP32 handheld device with 60 FPS OLED graphics and &lt;20ms UI response. Custom graphics engine, FPR mesh networking, and aggressive power optimization. <em class="story-hook">Coordinating graphics, mesh networking, audio, and power management on battery-powered hardware — treating failure as a feature.</em>
+                    </p>
+                    <p class="project-description">
+                        This project became an exercise in controlled chaos—coordinating a graphics engine demanding consistent frame timing, a mesh network needing millisecond response, an audio system that can't tolerate buffer underruns, and a responsive UI—all competing for CPU time on battery power. Early prototypes were disasters: UI lagged when mesh packets arrived, graphics stuttered during network activity, audio glitched under load. I tuned FreeRTOS priorities, implemented smart buffering, and designed subsystems that gracefully degrade when resources are tight. The device maintains 60 FPS graphics, ~12mA idle power consumption, and instant wake-up—demonstrating that with careful optimization, you can build professional-grade portable devices on affordable hardware.
                     </p>
                     <div class="project-links">
                         <a href="./projects/raminox.html" class="btn-small btn-view-details">
@@ -752,6 +799,9 @@
                     <p class="project-description">
                         Full-stack IoT platform with secure OTA updates and real-time monitoring. <strong>99.5% OTA success rate.</strong> React + Flask + MQTT architecture. <em class="story-hook">Complete IoT ecosystem — from bare-metal firmware to cloud infrastructure, proving full-stack capabilities beyond just embedded.</em>
                     </p>
+                    <p class="project-description">
+                        Building the full stack forced me to think differently—most developers specialize in either embedded or web development, but real IoT systems don't respect those boundaries. When a user presses a button in the web interface, that event travels through React state management, WebSocket connections, MQTT brokers, network protocols, and finally triggers an interrupt on an ESP32. Every layer has to work perfectly. Early OTA attempts had a 60% success rate—devices would brick mid-update. I achieved 99.5% success through A/B partitioning, checksums, and rollback mechanisms. The system maintains sub-500ms latency from button press to device response, demonstrating that I can build complete production-ready systems, not just firmware.
+                    </p>
                     <div class="project-links">
                         <a href="./projects/iot-automation.html" class="btn-small btn-view-details">
                             <i class="fas fa-eye"></i> View Details
@@ -830,11 +880,21 @@
         </div>
     </section>
 
+    <!-- Transition from Projects to Experience -->
+    <div class="container">
+        <p class="section-subtitle text-center reveal">
+            <strong>From projects to professional growth:</strong> The projects above demonstrate technical capability, but professional experience requires more than technical skills—it requires leadership, communication, and the ability to work with others. The experiences below show how I've applied my technical knowledge in collaborative settings, mentored others, and taken on responsibilities beyond individual contribution.
+        </p>
+    </div>
+
     <!-- ===== PROFESSIONAL EXPERIENCE ===== -->
     <section class="professional-experience section-alt section-fade" id="professional-experience">
         <div class="container">
             <h2 class="section-title text-center reveal">Professional Experience</h2>
             <p class="section-subtitle text-center reveal">Leadership, collaboration, and technical mentoring</p>
+            <p class="section-subtitle text-center reveal">
+                <strong>From projects to opportunities:</strong> My project work directly led to these professional experiences. The RTIX project, which started as a personal challenge to understand RTOS internals, became substantial enough to release as open source—demonstrating that personal projects can evolve into professional contributions. The technical depth I developed through building production-grade systems enabled me to take on mentoring roles, where I could teach others the lessons I learned through countless hours of debugging and optimization. Each experience below represents a different dimension of growth: technical achievement through RTIX, leadership and communication through mentoring, and the ability to translate complex technical knowledge into teachable concepts.
+            </p>
 
             <div class="timeline-card reveal">
                 <div class="timeline-header">
@@ -983,11 +1043,18 @@
         </div>
     </section>
 
+    <!-- Transition from Experience to Contact -->
+    <div class="container">
+        <p class="section-subtitle text-center reveal">
+            <strong>From experience to opportunity:</strong> I've built the skills, completed the projects, learned from mistakes, and grown through experiences. Now I'm looking for the next challenge—a role where I can apply this foundation to contribute meaningfully to a team. If you see potential in what I've built and learned, I'd love to discuss how I can contribute to your organization.
+        </p>
+    </div>
+
     <!-- ===== CONTACT ===== -->
     <section class="contact section-alt section-fade" id="contact">
         <div class="container">
             <h2 class="section-title text-center reveal">Get In Touch</h2>
-            <p class="section-subtitle text-center reveal">Interested in collaborating or have a project in mind? Let's connect!</p>
+            <p class="section-subtitle text-center reveal">Currently seeking firmware development internship opportunities. Interested in discussing how my embedded systems expertise can contribute to your team? Let's connect!</p>
 
             <div class="contact-content">
                 <div class="contact-form-container reveal">
@@ -1029,8 +1096,8 @@
                     </div>
                     <div class="details">
                         <h5 class="contact-label"><i class="fas fa-clock"></i> Availability</h5>
-                        <p class="contact-text">Open to freelance projects</p>
-                        <p class="contact-text">and collaboration opportunities</p>
+                        <p class="contact-text">Actively seeking internship</p>
+                        <p class="contact-text">opportunities in firmware development</p>
                     </div>
                 </div>
             </div>

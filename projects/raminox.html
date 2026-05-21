@@ -57,16 +57,26 @@
         <div class="section-block">
             <h2><i class="fas fa-exclamation-triangle"></i> Technical Challenges Solved</h2>
             <p class="lead-para">
-                The complexity comes from integrating <strong>multiple demanding subsystems</strong> on battery-powered hardware:
+                The complexity comes from integrating <strong>multiple demanding subsystems</strong> on battery-powered hardware. Each subsystem has different requirements: graphics needs consistent frame timing, networking needs millisecond response times, audio can't tolerate buffer underruns, and the UI must feel responsive. Coordinating all of this on a single ESP32 with limited power budget required rethinking how embedded systems are architected.
             </p>
-            <ul class="feature-list">
-                <li><strong>System Integration:</strong> Coordinated custom graphics engine, FPR mesh networking, audio system, and UI framework—each with competing resource demands</li>
-                <li><strong>Power Constraints:</strong> Achieved ~12mA idle consumption through aggressive power management while maintaining instant wake-up and responsive UI</li>
-                <li><strong>Graphics Performance:</strong> Hit 60 FPS on a 128&times;64 OLED through double-buffering, custom blitting algorithms, and pixel-perfect memory management</li>
-                <li><strong>Multitasking:</strong> Balanced FreeRTOS task priorities to handle real-time networking, smooth graphics, and user input without lag</li>
-                <li><strong>Graceful Degradation:</strong> Implemented failure handling across all subsystems—mesh disconnects, low battery, memory pressure—ensuring device remains usable</li>
-                <li><strong>Feature Density:</strong> Packed networking, graphics, audio, storage, and debugging into limited flash/RAM through careful architecture and code optimization</li>
-            </ul>
+            <p class="lead-para">
+                <strong>System integration was the overarching challenge.</strong> A custom graphics engine, FPR mesh networking, audio system, and UI framework—all running concurrently on one microcontroller. Each subsystem wants CPU time, memory, and power, but there's only so much to go around. The graphics engine needs to redraw the screen at 60 FPS, which means it has strict timing requirements. The mesh networking stack needs to respond to incoming packets within milliseconds or connections drop. The audio system needs to feed samples to the DAC continuously or audio glitches. The UI needs to respond to touch input instantly or the device feels sluggish. I had to design an architecture where these subsystems cooperate rather than compete—sharing resources, signaling each other, and gracefully handling contention.
+            </p>
+            <p class="lead-para">
+                <strong>Power constraints forced aggressive optimization.</strong> The device needs to run for hours on battery, but early prototypes consumed 50+ mA at idle—draining a battery in hours, not days. I achieved ~12mA idle consumption through aggressive power management: putting unused peripherals to sleep, gating clocks to inactive subsystems, using light sleep instead of deep sleep for faster wake-up, and optimizing code to spend more time in low-power states. The challenge was maintaining instant wake-up and responsive UI while minimizing power. If the device goes too deep into sleep, wake-up latency increases and the UI feels sluggish. If it doesn't sleep enough, battery life suffers. I found a balance using light sleep with carefully chosen wake-up sources, so the device responds instantly to touch or network events while consuming minimal power when idle.
+            </p>
+            <p class="lead-para">
+                <strong>Graphics performance on ESP32 is non-trivial.</strong> Rendering to a 128×64 OLED at 60 FPS means redrawing 8,192 pixels 60 times per second—nearly 500,000 pixels per second. ESP32 doesn't have a dedicated GPU, so all rendering is CPU-bound. I achieved 60 FPS through double-buffering to prevent tearing, custom blitting algorithms that minimize memory copies, and pixel-perfect memory management that avoids unnecessary allocations. The graphics engine uses dirty rectangle tracking—only redrawing the portions of the screen that actually changed. Sprite rendering uses optimized routines that handle transparency and scaling efficiently. The display driver uses DMA to offload pixel data transfer from the CPU. These optimizations collectively enable smooth 60 FPS rendering despite the lack of hardware acceleration.
+            </p>
+            <p class="lead-para">
+                <strong>Multitasking with FreeRTOS required careful priority balancing.</strong> The networking task needs high priority to respond to packets quickly. The graphics task needs consistent timing to maintain 60 FPS. The audio task needs to feed the DAC continuously. The UI task needs to respond to user input. If priorities are wrong, high-priority tasks can starve low-priority ones, or critical tasks get blocked by non-critical ones. I spent weeks tuning task priorities, using FreeRTOS features like priority inheritance for mutexes, and implementing cooperative yielding where appropriate. The key insight was that not all tasks need equal priority—networking gets high priority for responsiveness, graphics gets medium priority for consistency, and background tasks get low priority. This priority scheme ensures the device feels responsive while maintaining smooth graphics and reliable networking.
+            </p>
+            <p class="lead-para">
+                <strong>Graceful degradation makes the device resilient to failures.</strong> In a complex system, things will go wrong. The mesh network will disconnect. The battery will run low. Memory pressure will spike. Rather than letting these failures crash the device, I implemented failure handling across all subsystems. When the mesh network disconnects, the device continues to function in local mode. When the battery runs low, non-essential features shut down gracefully to extend runtime. When memory pressure increases, apps get notified before allocation failures occur. The UI shows status indicators for these conditions so users understand what's happening. This graceful degradation ensures the device remains usable even under adverse conditions—a critical requirement for a handheld device that users rely on.
+            </p>
+            <p class="lead-para">
+                <strong>Feature density required careful architecture and optimization.</strong> Packing networking, graphics, audio, storage, and debugging into limited flash and RAM meant every byte counted. I used static allocation instead of dynamic where possible to avoid fragmentation. I chose data structures that minimize memory overhead. I implemented compression for assets like images and fonts. I removed unused code paths through compiler flags and linker scripts. The firmware fits within the ESP32's flash constraints with room for future features, and RAM usage stays within safe limits even with all subsystems active. This feature density demonstrates that with careful architecture, you can build sophisticated systems on resource-constrained hardware—you just have to be intentional about every design decision.
+            </p>
         </div>
 
         <div class="section-block">
@@ -93,26 +103,24 @@
 
         <div class="section-block">
             <h2><i class="fas fa-star"></i> Core Features</h2>
-            <ul class="feature-list">
-                <li>
-                    <strong>Custom Graphics Engine:</strong> Purpose-built rendering system achieving <span class="highlight-metric">60 FPS</span> on ESP32 hardware with optimized sprite handling and double buffering
-                </li>
-                <li>
-                    <strong>Application Framework:</strong> Complete app management system with <span class="highlight-metric">multi-tasking support</span>, state preservation, and inter-app communication
-                </li>
-                <li>
-                    <strong>Professional UI System:</strong> Touch-optimized interface with <span class="highlight-metric">gesture recognition</span>, smooth animations, and responsive controls
-                </li>
-                <li>
-                    <strong>Power Management:</strong> Intelligent <span class="highlight-metric">battery optimization</span> with sleep modes, performance scaling, and extended runtime
-                </li>
-                <li>
-                    <strong>Hardware Integration:</strong> Custom PCB design with <span class="highlight-metric">optimal component selection</span> and professional assembly standards
-                </li>
-                <li>
-                    <strong>Developer Tools:</strong> Built-in <span class="highlight-metric">debugging utilities</span>, performance monitors, and development mode features
-                </li>
-            </ul>
+            <p class="lead-para">
+                <strong>The custom graphics engine is purpose-built for ESP32 constraints.</strong> General-purpose graphics libraries are too heavy for resource-constrained embedded systems, so I built a rendering system optimized specifically for ESP32 hardware. The engine achieves <span class="highlight-metric">60 FPS</span> through a combination of techniques: double-buffering to prevent screen tearing, dirty rectangle tracking to minimize redraws, optimized sprite handling with transparency and scaling, and DMA-accelerated display transfers. The API is designed for embedded use—no dynamic memory allocation during rendering, predictable timing, and minimal code size. This custom approach enables smooth, responsive graphics that would be impossible with off-the-shelf libraries on the same hardware.
+            </p>
+            <p class="lead-para">
+                <strong>The application framework provides a complete app management system.</strong> Raminox isn't just a single application—it's a platform that can run multiple apps. The framework handles app lifecycle: launching apps, switching between them, suspending inactive apps, and terminating apps when no longer needed. It provides <span class="highlight-metric">multi-tasking support</span> where apps can run concurrently, sharing CPU time through the scheduler. State preservation ensures that when an app is suspended and later resumed, it picks up where it left off. Inter-app communication allows apps to share data and coordinate actions. This framework transforms the device from a single-purpose tool into a general-purpose platform, similar to how operating systems manage applications on desktop computers.
+            </p>
+            <p class="lead-para">
+                <strong>The professional UI system is touch-optimized for handheld use.</strong> Designing a UI for a small touchscreen with limited resolution requires different principles than desktop interfaces. The UI system includes <span class="highlight-metric">gesture recognition</span> for swipe, tap, and long-press interactions. Smooth animations provide visual feedback for user actions—buttons animate when pressed, screens slide when transitioning, lists scroll with momentum. Controls are sized for touch interaction, with hit areas large enough for reliable finger input. The UI is responsive, with immediate feedback for all interactions. This attention to UI/UX makes the device feel polished and professional, not like a prototype.
+            </p>
+            <p class="lead-para">
+                <strong>Power management maximizes battery life while maintaining responsiveness.</strong> Battery-powered devices face a fundamental tradeoff: more performance means more power consumption. Raminox's power management system balances this through intelligent <span class="highlight-metric">battery optimization</span>. The device uses multiple sleep modes—light sleep for short idle periods, deep sleep for extended inactivity. Peripheral power gating turns off unused hardware components. Dynamic frequency scaling reduces CPU speed when full performance isn't needed. Predictive power management anticipates user behavior—if the device has been idle for a while, it enters deeper sleep modes. The key is that wake-up is instant—the device responds to touch or network events immediately, even from sleep. This approach extends battery life to hours or days depending on usage, without sacrificing the responsive feel that users expect.
+            </p>
+            <p class="lead-para">
+                <strong>Hardware integration through custom PCB design.</strong> Off-the-shelf development boards are great for prototyping, but production devices need custom hardware. I designed a custom PCB with <span class="highlight-metric">optimal component selection</span> for the Raminox use case: ESP32 for processing, OLED display for visuals, touchscreen for input, battery charging circuitry, and all supporting components. The PCB layout follows professional design standards: proper power supply decoupling, controlled impedance traces for high-speed signals, thermal management for the ESP32, and EMI considerations for radio performance. The design is manufacturable at scale, with assembly standards that ensure reliability. This custom hardware integration is what separates a prototype from a product—every component is chosen for a specific purpose, and the layout is optimized for that specific application.
+            </p>
+            <p class="lead-para">
+                <strong>Built-in developer tools accelerate development and debugging.</strong> Developing complex embedded firmware is challenging without good tooling. Raminox includes <span class="highlight-metric">debugging utilities</span> like a command shell for inspecting system state, logging facilities for tracing execution, and performance monitors for measuring CPU usage and memory consumption. Development mode features enable rapid iteration: over-the-air firmware updates without physical access, a simulator for testing UI changes without hardware, and test modes for validating subsystems. These tools aren't exposed to end users—they're for developers working on the platform. Having them built into the device itself, rather than relying on external tools, makes development more efficient and enables on-device debugging that's impossible with external debuggers alone.
+            </p>
         </div>
 
         <div class="section-block">
