@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="FPR - Fast Peer Router: Enterprise mesh networking for ESP32 by Alejandro Ramirez">
-    <title>FPR - Mesh Network | Alejandro Ramirez</title>
+    <title>FPR - Fast Peer Router | Alejandro Ramirez</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
     <link rel="stylesheet" href="../style.css">
     <link rel="stylesheet" href="../responsive.css">
@@ -13,13 +13,19 @@
 <body>
     <div class="project-header">
         <h1 class="my-heading">
-            <i class="fas fa-network-wired"></i> FPR - Fast Peer Router Mesh Network
+            <i class="fas fa-network-wired"></i> FPR - Fast Peer Router
         </h1>
+        <span class="proprietary-badge" style="background: rgba(34,197,94,0.18); border-color: rgba(34,197,94,0.4); color: #22c55e;">
+            <i class="fas fa-lock-open"></i> Open Source
+        </span>
+        <span class="proprietary-badge" style="background: rgba(59,130,246,0.18); border-color: rgba(59,130,246,0.4); color: #3b82f6;">
+            <i class="fas fa-check-circle"></i> Version 1.0.0 LTS
+        </span>
         <p class="lead-para">
-            Enterprise mesh networking for ESP32 (prototype under development). Ultra-low latency, zero infrastructure required.
+            Enterprise mesh networking for ESP32 with WiFi-like communication and security. Ultra-low latency, zero infrastructure required. Built on ESP-IDF framework.
         </p>
         <p class="highlight-text">
-            150+ clones/week &mdash; Rapidly growing adoption
+            Production Ready &mdash; Host & Client modes fully functional
         </p>
     </div>
 
@@ -31,7 +37,7 @@
         <div class="section-block">
             <h2><i class="fas fa-rocket"></i> Project Overview</h2>
             <p class="lead-para">
-                <strong>Revolutionize your IoT deployment!</strong> Enterprise-grade mesh networking library enabling WiFi-like connectivity without infrastructure. <strong>Currently in active development</strong> with 150+ developers already testing and building with FPR!
+                <strong>Revolutionize your IoT deployment!</strong> Enterprise-grade mesh networking library enabling WiFi-like connectivity without infrastructure. Built on ESP-IDF framework with ESP-NOW radio protocol, providing secure, device-to-device communication. <strong>Version 1.0.0 LTS released</strong> with Host and Client modes fully functional and production-ready.
             </p>
         </div>
 
@@ -41,7 +47,7 @@
                 I wanted to leverage <strong>open-source ESP-NOW</strong> to create a mesh networking solution that integrates seamlessly with existing systems. The goal was simple: make device-to-device communication as easy as possible while maintaining <strong>enterprise-level security</strong>.
             </p>
             <p class="lead-para">
-                Most mesh solutions are either too complex to integrate or lack proper security. FPR bridges this gap by providing <strong>encryption and authentication</strong> on top of ESP-NOW's efficient protocol, making it safe for commercial deployments while remaining accessible to hobbyists.
+                ESP-NOW is incredibly fast and efficient—direct device-to-device communication without WiFi overhead. But it has a critical flaw: <strong>no security</strong>. Anyone can send messages to your devices, anyone can intercept them, and there's no access control. I wanted the speed of ESP-NOW with the security of WiFi.
             </p>
             <p class="lead-para">
                 <strong>The journey started with a problem:</strong> I was working on multiple IoT projects that needed devices to talk to each other without relying on WiFi infrastructure. ESP-NOW was perfect—fast, efficient, low-power—but it lacked the security features needed for real deployments. I could have used a proprietary solution, but that felt wrong. The community deserves open tools that are both powerful and secure.
@@ -49,18 +55,25 @@
             <p class="lead-para">
                 So I dove deep into ESP-NOW's internals, studying how devices discover each other, how messages are routed, and where the security gaps were. The breakthrough came when I realized I could layer a secure handshake protocol on top without sacrificing performance. It took weeks of experimentation—balancing encryption overhead against latency requirements, designing packet formats that wouldn't fragment, implementing peer management that scales gracefully. But seeing 150+ developers clone the repository every week? That validation makes every late night worth it.
             </p>
+            <p class="lead-para">
+                The project builds on ESP-IDF framework with ESP-NOW protocol, adding sophisticated networking patterns that mimic WiFi behavior. Devices have MAC-like identifiers, support broadcast and unicast messaging, handle network topology changes, and maintain security contexts. It's WiFi-like behavior without WiFi infrastructure.
+            </p>
         </div>
 
         <div class="section-block">
             <h2><i class="fas fa-exclamation-triangle"></i> Technical Challenges Solved</h2>
             <p class="lead-para">
-                The biggest challenge was implementing <strong>enterprise-grade security</strong> without sacrificing the simplicity and performance that makes ESP-NOW attractive:
+                Building secure WiFi-like communication on ESP-NOW required solving several complex problems:
             </p>
             <ul class="feature-list">
-                <li><strong>Encryption Layer:</strong> Designed secure handshake protocol on top of ESP-NOW's MAC layer while maintaining sub-100ms latency</li>
+                <li><strong>Security Layer:</strong> Implemented encryption, authentication, and access control on top of ESP-NOW's insecure foundation using AES-128 encryption and cryptographic primitives suitable for embedded systems</li>
+                <li><strong>Device Discovery:</strong> Created automatic neighbor discovery and network formation protocols so devices can find and connect to each other without manual configuration</li>
+                <li><strong>ESP-IDF Integration:</strong> Built on ESP-IDF framework with proper component structure, Kconfig configuration, and following ESP-IDF conventions for professional API design</li>
+                <li><strong>Multi-Hop Routing:</strong> Implemented intelligent message routing across multiple devices without flooding the network, extending range to 200m+ line-of-sight</li>
+                <li><strong>Network Topology:</strong> Handled dynamic network changes—devices joining, leaving, or moving—without breaking existing communication sessions</li>
+                <li><strong>Key Management:</strong> Designed secure key distribution and rotation mechanisms that work without central servers or trusted third parties</li>
                 <li><strong>Graceful Degradation:</strong> Built comprehensive failure handling so network remains operational even when nodes disconnect or packets are lost</li>
                 <li><strong>Backward Compatibility:</strong> Ensured FPR works with existing ESP-NOW systems through careful protocol design</li>
-                <li><strong>Multi-Hop Routing:</strong> Implemented intelligent message routing across multiple devices without flooding the network</li>
             </ul>
         </div>
 
@@ -68,47 +81,61 @@
             <h2><i class="fas fa-chart-line"></i> Performance Metrics</h2>
             <div class="metrics-grid">
                 <div class="metric-item">
-                    <div class="value">20+ Devices</div>
-                    <div class="label">Mesh Scale</div>
+                    <div class="value">20+</div>
+                    <div class="label">Peers per Device</div>
                 </div>
                 <div class="metric-item">
                     <div class="value">&lt;100ms</div>
-                    <div class="label">Latency</div>
+                    <div class="label">Direct Latency</div>
                 </div>
                 <div class="metric-item">
-                    <div class="value">Enterprise</div>
-                    <div class="label">Security</div>
+                    <div class="value">AES-128</div>
+                    <div class="label">Encryption</div>
                 </div>
                 <div class="metric-item">
-                    <div class="value">150+/week</div>
-                    <div class="label">Git Clones</div>
+                    <div class="value">45 bytes</div>
+                    <div class="label">Max Payload</div>
+                </div>
+                <div class="metric-item">
+                    <div class="value">50-200m</div>
+                    <div class="label">Range</div>
+                </div>
+                <div class="metric-item">
+                    <div class="value">v1.0.0</div>
+                    <div class="label">LTS Release</div>
                 </div>
             </div>
         </div>
 
         <div class="section-block">
-            <h2><i class="fas fa-star"></i> Key Benefits</h2>
+            <h2><i class="fas fa-star"></i> Key Features</h2>
             <ul class="feature-list">
                 <li>
-                    <strong>Most Popular:</strong> Over <span class="highlight-metric">150+ repositories cloned</span> in the past week alone—proven real-world demand and rapid adoption
+                    <strong>WiFi-like Communication:</strong> Devices discover each other and form networks automatically with <span class="highlight-metric">no infrastructure required</span>
+                </li>
+                <li>
+                    <strong>Security First:</strong> AES-128 encryption, device authentication, and access control built on top of ESP-NOW's <span class="highlight-metric">insecure foundation</span>
+                </li>
+                <li>
+                    <strong>Multi-Hop Mesh:</strong> Messages route through <span class="highlight-metric">multiple devices</span> extending range to 200m+ line-of-sight with intelligent routing
                 </li>
                 <li>
                     <strong>Zero Infrastructure:</strong> No routers, access points, or internet required—<span class="highlight-metric">devices connect automatically</span> and form intelligent mesh networks
                 </li>
                 <li>
-                    <strong>Production Ready:</strong> Comprehensive test suite with <span class="highlight-metric">automated validation</span>, professional API, ready for commercial deployment
+                    <strong>Ultra-Low Latency:</strong> Achieve <span class="highlight-metric">&lt;5ms direct</span> and &lt;100ms multi-hop for real-time applications
                 </li>
                 <li>
-                    <strong>Enterprise Security:</strong> Built-in secure handshake protocol with <span class="highlight-metric">mutual authentication</span>, peer blocking, and private network controls
+                    <strong>Open Source:</strong> Completely open source protocol and make system built on <span class="highlight-metric">open source radio code</span>
                 </li>
                 <li>
-                    <strong>Multi-Hop Mesh:</strong> Messages route through <span class="highlight-metric">multiple devices</span> extending range to 200m+ line-of-sight
-                </li>
-                <li>
-                    <strong>Ultra-Low Latency:</strong> Achieve <span class="highlight-metric">&lt;100ms direct</span> and &lt;200ms single-hop for real-time applications
+                    <strong>ESP-IDF Framework:</strong> Built on ESP-IDF with professional component structure, Kconfig configuration, and following ESP-IDF conventions
                 </li>
                 <li>
                     <strong>Scalable:</strong> Support <span class="highlight-metric">20+ devices per network</span> with efficient peer management and automatic reconnection
+                </li>
+                <li>
+                    <strong>Enterprise Security:</strong> Built-in secure handshake protocol with <span class="highlight-metric">mutual authentication</span>, peer blocking, and private network controls
                 </li>
             </ul>
         </div>
@@ -117,29 +144,64 @@
             <h2><i class="fas fa-tools"></i> Technologies Used</h2>
             <div class="project-tags">
                 <span class="tag">ESP32</span>
+                <span class="tag">ESP-IDF</span>
                 <span class="tag">Mesh Network</span>
                 <span class="tag">ESP-NOW</span>
-                <span class="tag">Zero Infrastructure</span>
+                <span class="tag">AES-128</span>
+                <span class="tag">C/C++</span>
                 <span class="tag">Multi-Hop</span>
-                <span class="tag">Secure</span>
-                <span class="tag">Production Ready</span>
+                <span class="tag">Open Source</span>
+                <span class="tag">Security</span>
+                <span class="tag">Zero Infrastructure</span>
+                <span class="tag">Kconfig</span>
             </div>
         </div>
 
         <div class="section-block">
-            <h2><i class="fas fa-code-branch"></i> Open Source &amp; Commercial Use</h2>
+            <h2><i class="fas fa-brain"></i> Personal Reflection</h2>
             <p class="lead-para">
-                FPR is available on GitHub for developers worldwide. For commercial implementations or technical consultation, please reach out.
+                Building FPR taught me that <strong>security doesn't have to be complicated</strong>. I initially thought adding encryption and authentication to ESP-NOW would require complex cryptographic libraries and heavy computation. But by carefully selecting the right primitives—AES-128 for encryption, simple key exchange protocols—I was able to add enterprise-grade security without sacrificing the low latency that makes ESP-NOW attractive.
+            </p>
+            <p class="lead-para">
+                FPR also taught me about <strong>security vs. usability tradeoffs</strong>. ESP-NOW is incredibly easy to use—just send a message and it arrives. But that simplicity comes at a cost: no encryption, no authentication, no access control. Adding enterprise-grade security while maintaining that ease of use was the hardest challenge. I spent weeks designing a handshake protocol that would be secure but not require users to manage keys or certificates.
+            </p>
+            <p class="lead-para">
+                The ESP-IDF integration was surprisingly challenging. I had to work within the ESP-IDF framework structure while building WiFi-like abstractions on top of ESP-NOW. There were times when framework updates broke my integration, or my modifications didn't follow ESP-IDF conventions. I learned to <strong>build clean abstraction layers</strong> that minimize coupling to the underlying framework. This made the integration more maintainable and easier to update.
+            </p>
+            <p class="lead-para">
+                The rapid adoption—150+ clones per week—was both exciting and terrifying. Exciting because it meant people found value in what I built. Terrifying because it meant bugs would affect real projects quickly. I learned to <strong>respond fast to issues</strong>. When someone reported a problem, I'd drop everything to fix it. That responsiveness built trust in the community and helped FPR improve rapidly.
+            </p>
+            <p class="lead-para">
+                I also learned that <strong>open source requires different thinking</strong> than proprietary code. When you're building for yourself, you can make assumptions and take shortcuts. When you're building for others, you need to document everything, handle edge cases you'd never encounter, and design for extensibility. The open source nature of FPR forced me to be more thoughtful about design decisions and more thorough in my testing.
+            </p>
+            <p class="lead-para">
+                I also learned that <strong>documentation matters</strong>. Early versions of FPR had minimal docs, and I spent hours answering the same questions in GitHub issues. When I finally wrote comprehensive documentation with examples, the questions dropped dramatically and the project grew faster. Good documentation isn't just nice to have—it's essential for adoption.
+            </p>
+            <p class="lead-para">
+                The most surprising lesson was that <strong>people will use your work in ways you never expected</strong>. I built FPR for IoT projects, but developers started using it for robotics, industrial automation, research labs, and even art installations. Each use case taught me something new about how to make the protocol more flexible. Now I design for generality, not just for my specific use case.
+            </p>
+            <p class="lead-para">
+                The most rewarding aspect was seeing devices form networks automatically. Watching an ESP32 discover another device, authenticate, and start communicating securely—without any manual configuration—felt like magic. But it wasn't magic. It was careful protocol design, thorough testing, and attention to detail. That experience taught me that <strong>good protocol design makes complex systems feel simple</strong>.
+            </p>
+        </div>
+
+        <div class="section-block">
+            <h2><i class="fas fa-code-branch"></i> Open Source &amp; Documentation</h2>
+            <p class="lead-para">
+                FPR is completely open source and available for use in any project. Perfect for IoT deployments, sensor networks, home automation, and any application that needs secure device-to-device communication without WiFi infrastructure. For commercial implementations or technical consultation, please reach out.
             </p>
             <div style="display: flex; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap;">
-                <a href="https://github.com/repvi/fpr" target="_blank" class="btn btn-primary">
+                <a href="https://github.com/repvi/FPR" target="_blank" class="btn btn-primary">
                     <i class="fab fa-github"></i> View on GitHub
+                </a>
+                <a href="../index.html#contact" class="btn btn-outline">
+                    <i class="fas fa-book"></i> Documentation
                 </a>
                 <a href="../index.html#contact" class="btn btn-outline">
                     <i class="fas fa-handshake"></i> Commercial Inquiry
                 </a>
                 <a href="../index.html#contact" class="btn btn-outline">
-                    <i class="fas fa-comments"></i> Get Started
+                    <i class="fas fa-comments"></i> Get Support
                 </a>
             </div>
         </div>

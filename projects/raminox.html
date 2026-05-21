@@ -129,6 +129,22 @@
         </div>
 
         <div class="section-block">
+            <h2><i class="fas fa-brain"></i> Personal Reflection</h2>
+            <p class="lead-para">
+                Raminox was the most complex project I've ever worked on. Integrating a graphics engine, mesh networking, audio system, and UI framework on a single ESP32 with severe power constraints was incredibly challenging. There were times when I thought it was impossible—when the UI would lag during network activity, when audio would glitch under load, when power consumption would spike unpredictably.
+            </p>
+            <p class="lead-para">
+                The breakthrough came when I stopped trying to optimize everything and started <strong>designing for graceful degradation</strong>. Instead of trying to make everything work perfectly all the time, I designed the system to handle failure gracefully. If the mesh network drops, the device keeps working. If power is low, non-essential features shut down. If memory is tight, apps get notified before crashes happen. This "failure as a feature" philosophy made the system more robust and predictable.
+            </p>
+            <p class="lead-para">
+                I learned that <strong>multitasking is about priority, not fairness</strong>. In a resource-constrained system, you can't give every subsystem equal CPU time. You have to make hard decisions: graphics gets priority during frame rendering, networking gets priority during data transfer, audio gets priority during playback. Learning to tune FreeRTOS priorities for predictable behavior was a skill that applies to all my embedded projects now.
+            </p>
+            <p class="lead-para">
+                The most rewarding moment was when I achieved 60 FPS on the OLED display while maintaining ~12mA idle power. Getting real-time graphics at that frame rate on battery-powered hardware felt like magic. But it wasn't magic—it was weeks of profiling, optimization, and careful design. That experience taught me that <strong>performance optimization is measurable and methodical</strong>, not guesswork.
+            </p>
+        </div>
+
+        <div class="section-block">
             <h2><i class="fas fa-info-circle"></i> Project Status</h2>
             <p class="lead-para">
                 Raminox is a proprietary development project demonstrating advanced embedded systems capabilities. The project showcases expertise in low-level graphics programming, hardware-software integration, and professional product development practices.

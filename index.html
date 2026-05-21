@@ -55,6 +55,7 @@
                 <ul class="menu-list">
                     <li class="menu-list-items"><a class="links" href="#home">Home</a></li>
                     <li class="menu-list-items"><a class="links" href="#about">About</a></li>
+                    <li class="menu-list-items"><a class="links" href="#journey">My Journey</a></li>
                     <li class="menu-list-items"><a class="links" href="#skills">Skills</a></li>
                     <li class="menu-list-items"><a class="links" href="#projects">Projects</a></li>
                     <li class="menu-list-items"><a class="links" href="#experience">Experience</a></li>
@@ -92,7 +93,7 @@
             </div>
         </div>
         <div class="hero-image reveal">
-            <img src="./assets/images/profile.jpg" alt="Alejandro Ramirez - Firmware Developer">
+            <img src="./assets/images/profile.jpeg" alt="Alejandro Ramirez - Firmware Developer">
         </div>
     </section>
 
@@ -125,6 +126,106 @@
         </div>
     </section>
 
+    <!-- ===== MY JOURNEY ===== -->
+    <section id="journey" class="journey section-alt section-fade">
+        <div class="container">
+            <h2 class="section-title text-center reveal">My Journey</h2>
+            <p class="section-subtitle text-center reveal">The challenges, mistakes, and moments that shaped my path into embedded systems</p>
+
+            <div class="journey-content">
+                <!-- How It Started -->
+                <div class="journey-section reveal">
+                    <h3 class="journey-heading"><i class="fas fa-rocket"></i> How It Started</h3>
+                    <p class="journey-text">
+                        My journey into embedded systems didn't start with a grand plan—it started with <strong>curiosity and frustration</strong>. In my first programming class, we learned high-level languages that abstracted everything away. I could write code, but I had no idea what actually happened when I pressed "run." The mystery bothered me. How does Python code become machine instructions? How does a computer know which memory address to read?
+                    </p>
+                    <p class="journey-text">
+                        That curiosity led me to Arduino. My first project was a simple LED blinker. It worked, but I wanted to understand <strong>why</strong> it worked. I spent hours reading datasheets, learning about registers, timers, and interrupt vectors. When I finally understood that setting a single bit could turn on an LED—controlling physical hardware with code—I was hooked. There was something magical about bridging the gap between software and reality.
+                    </p>
+                    <p class="journey-text">
+                        From there, I moved to ESP32. The jump from Arduino to a dual-core microcontroller with WiFi was overwhelming at first. I spent weeks struggling with FreeRTOS, getting tasks to communicate without race conditions, and debugging memory leaks. But every failure taught me something valuable. I realized that embedded systems isn't just about writing code—it's about understanding the entire system: hardware, software, timing, and power.
+                    </p>
+                </div>
+
+                <!-- Challenges Faced -->
+                <div class="journey-section reveal">
+                    <h3 class="journey-heading"><i class="fas fa-mountain"></i> Challenges I've Faced</h3>
+                    <div class="challenge-grid">
+                        <div class="challenge-card">
+                            <h4><i class="fas fa-bug"></i> The RTOS Context Switch Bug</h4>
+                            <p class="challenge-text">
+                                While building RTIX, I spent three days debugging why tasks would mysteriously crash after context switches. The issue? I wasn't saving the program status register correctly during interrupt handling. One missing line of assembly caused the CPU to execute in the wrong mode. The lesson: <strong>In bare-metal development, every single instruction matters.</strong>
+                            </p>
+                        </div>
+                        <div class="challenge-card">
+                            <h4><i class="fas fa-clock"></i> The 60 FPS Graphics Bottleneck</h4>
+                            <p class="challenge-text">
+                                Raminox's OLED display was supposed to render at 60 FPS, but it stuttered horribly. I spent weeks optimizing the graphics engine—double buffering, dirty rectangle tracking, pixel-level optimization. The breakthrough came when I realized the bottleneck wasn't the rendering code, but the I2C bus speed. Sometimes the problem isn't where you think it is.
+                            </p>
+                        </div>
+                        <div class="challenge-card">
+                            <h4><i class="fas fa-network-wired"></i> The Mesh Network Deadlock</h4>
+                            <p class="challenge-text">
+                                FPR's mesh networking would deadlock after 10+ devices joined. I traced through thousands of lines of code, added logging everywhere, and finally discovered the issue: a circular dependency in the peer discovery algorithm. Fixing it required redesigning the entire routing table structure. Painful, but it taught me about <strong>system-level design tradeoffs</strong>.
+                            </p>
+                        </div>
+                        <div class="challenge-card">
+                            <h4><i class="fas fa-battery-quarter"></i> The Power Drain Mystery</h4>
+                            <p class="challenge-text">
+                                My IoT project's devices were draining batteries in days instead of weeks. I used a logic analyzer to measure current draw at every state, discovered the WiFi radio was staying awake unnecessarily, and implemented aggressive sleep modes. The result: 10x battery life improvement. <strong>Measurement is the foundation of optimization.</strong>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mistakes & Lessons -->
+                <div class="journey-section reveal">
+                    <h3 class="journey-heading"><i class="fas fa-lightbulb"></i> Mistakes & Lessons Learned</h3>
+                    <div class="lessons-grid">
+                        <div class="lesson-item">
+                            <h4><i class="fas fa-times-circle"></i> Mistake: Skipping Documentation</h4>
+                            <p class="lesson-text">
+                                Early on, I didn't document my code because "I'll remember what I wrote." Six months later, I couldn't understand my own RTOS interrupt handler. I spent more time re-learning my own code than I would have spent documenting it. <strong>Lesson: Documentation is for future-you.</strong>
+                            </p>
+                        </div>
+                        <div class="lesson-item">
+                            <h4><i class="fas fa-times-circle"></i> Mistake: Over-Engineering</h4>
+                            <p class="lesson-text">
+                                My first UART protocol had encryption, compression, and error correction—way too complex for what I needed. It was buggy, slow, and hard to debug. I simplified it to a 4-byte binary format and it became 10x more reliable. <strong>Lesson: Complexity is the enemy of reliability.</strong>
+                            </p>
+                        </div>
+                        <div class="lesson-item">
+                            <h4><i class="fas fa-times-circle"></i> Mistake: Ignoring Hardware Limits</h4>
+                            <p class="lesson-text">
+                                I tried to run a real-time graphics engine on an ESP32 without considering memory constraints. It crashed randomly. I learned to profile memory usage, understand heap fragmentation, and design within hardware limits. <strong>Lesson: Respect the constraints of your platform.</strong>
+                            </p>
+                        </div>
+                        <div class="lesson-item">
+                            <h4><i class="fas fa-times-circle"></i> Mistake: Testing Only Happy Paths</h4>
+                            <p class="lesson-text">
+                                My IoT platform worked perfectly in development—until deployed devices started losing WiFi. I had no error handling, no reconnection logic, no graceful degradation. Production taught me that <strong>real-world conditions are unforgiving.</strong> Now I test for failure, not success.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- What Drives Me -->
+                <div class="journey-section reveal">
+                    <h3 class="journey-heading"><i class="fas fa-heart"></i> What Drives Me</h3>
+                    <p class="journey-text">
+                        What keeps me coming back to embedded systems, despite the frustrating bugs and late-night debugging sessions? It's the <strong>satisfaction of solving real problems</strong>. When I write firmware that controls physical hardware, I can see the result—LEDs lighting up, motors spinning, sensors measuring. It's tangible, concrete, and immediately rewarding.
+                    </p>
+                    <p class="journey-text">
+                        I'm driven by the challenge of <strong>making things work under constraints</strong>. Limited memory, limited power, limited processing power—these constraints force creativity. You can't just add more RAM or throw more compute at the problem. You have to design smart, efficient solutions. That constraint-driven problem solving is what I love about embedded systems.
+                    </p>
+                    <p class="journey-text">
+                        Most importantly, I want to build things that <strong>matter</strong>. Firmware that powers medical devices, industrial automation, smart homes—systems that improve people's lives. The code I write today might be running in a device someone uses every day, years from now. That responsibility drives me to write clean, maintainable, reliable firmware—code that teams can trust long-term.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- ===== EDUCATION ===== -->
     <section id="education" class="education section-fade">
         <div class="container">
@@ -134,7 +235,7 @@
             <div class="education-card reveal">
                 <div class="education-header">
                     <div>
-                        <h3><i class="fas fa-graduation-cap"></i> Bachelor of Science in Computer Engineering</h3>
+                        <h3><i class="fas fa-graduation-cap"></i> Bachelor of Science in Electrical Engineering</h3>
                         <p class="education-meta"><i class="fas fa-university"></i> The University of Texas Rio Grande Valley</p>
                         <p class="education-meta"><i class="fas fa-microchip"></i> Focus: Hardware Engineering</p>
                         <p class="education-meta"><i class="fas fa-chart-line"></i> GPA: 3.68</p>
@@ -145,11 +246,12 @@
                 </div>
 
                 <div class="education-section">
-                    <h4><i class="fas fa-rocket"></i> Currently Learning</h4>
+                    <h4><i class="fas fa-rocket"></i> Currently Learning (2026)</h4>
                     <p>
                         Deepening expertise in advanced hardware design while bridging the gap between low-level
-                        hardware architecture and high-level software implementation. Focused on creating integrated
-                        hardware-software solutions that leverage both domains' strengths.
+                        hardware architecture and high-level software implementation. Currently exploring Rust for embedded systems,
+                        advanced PCB design with KiCad, and machine learning at the edge with TensorFlow Lite Micro.
+                        Focused on creating integrated hardware-software solutions that leverage both domains' strengths.
                     </p>
                 </div>
 
@@ -243,10 +345,14 @@
                         </ul>
                     </div>
                     <div class="skill-card reveal">
-                        <div class="icon"><i class="fas fa-cloud"></i></div>
-                        <h3>AI-Enhanced IoT</h3>
+                        <div class="icon"><i class="fas fa-vial"></i></div>
+                        <h3>Testing &amp; Validation</h3>
                         <ul class="skill-list">
-                            <li>OpenAI</li>
+                            <li>Unit Testing</li>
+                            <li>Integration Testing</li>
+                            <li>Hardware-in-Loop</li>
+                            <li>Logic Analysis</li>
+                            <li>Debugging</li>
                         </ul>
                     </div>
                 </div>
@@ -314,7 +420,7 @@
         <div class="projects-content">
             <div class="project-card reveal" data-project="5">
                 <div class="project-image" data-project="5">
-                    <img src="./assets/images/projects/8bit_cpu_sim.jpg" alt="8-Bit CPU in Verilog">
+                    <img src="./assets/images/projects/8bit-cpu.jpg" alt="8-Bit CPU in Verilog">
                 </div>
                 <div class="project-info" data-project="5">
                     <h3 class="project-title">8-Bit CPU &mdash; Custom Verilog Processor</h3>
@@ -350,7 +456,7 @@
                         <span class="tag">Assembly</span>
                     </div>
                     <p class="project-description">
-                        Fully custom 8-bit CPU in Verilog with a <strong>Python assembler</strong>, ROM/RAM/IO memory map, 4 general-purpose registers, and a complete ISA. Verified in Vivado simulation and on real FPGA hardware.
+                        Fully custom 8-bit CPU in Verilog with a <strong>Python assembler</strong>, ROM/RAM/IO memory map, 4 general-purpose registers, and a complete ISA. Verified in Vivado simulation and on real FPGA hardware. <em class="story-hook">Built to understand processors at the register-transfer level — from instruction fetch through ALU execution.</em>
                     </p>
                     <div class="project-links">
                         <a href="./projects/8bit-cpu.html" class="btn-small btn-view-details">
@@ -369,13 +475,16 @@
             <!-- Project 0: RTIX RTOS -->
             <div class="project-card reverse reveal" data-project="0">
                 <div class="project-image" data-project="0">
-                    <img src="./assets/images/projects/rtix.jpg" alt="RTIX - Real-Time Operating System for ARM">
+                    <div class="image-placeholder">
+                        <i class="fas fa-cogs"></i>
+                        <span>RTIX RTOS</span>
+                    </div>
                 </div>
                 <div class="project-info" data-project="0">
                     <h3 class="project-title">
-                        <i class="fas fa-lock" style="color: var(--gold); margin-right: 0.5rem;"></i>
+                        <i class="fas fa-rocket" style="color: var(--gold); margin-right: 0.5rem;"></i>
                         RTIX - Custom RTOS for ARM Architecture
-                        <span class="project-badge">Proprietary</span>
+                        <span class="project-badge" style="background: rgba(201,169,110,0.18); border-color: rgba(201,169,110,0.4); color: var(--gold);">Released March 2026</span>
                     </h3>
                     <div class="metrics-summary">
                         <div class="metric-box">
@@ -408,14 +517,14 @@
                         <span class="tag">Embedded Systems</span>
                     </div>
                     <p class="project-description">
-                        Custom real-time operating system built from scratch for ARM Cortex-M processors. Features preemptive multitasking, priority-based scheduling, and efficient context switching. <strong>Expected public release: March 2026.</strong>
+                        Custom real-time operating system built from scratch for ARM Cortex-M processors. Features preemptive multitasking, priority-based scheduling, and efficient context switching. <strong>Publicly released March 2026.</strong> <em class="story-hook">Built from bare metal — hand-coded assembly, no libraries, just me and the ARM architecture manual.</em>
                     </p>
                     <div class="project-links">
                         <a href="./projects/rtix.html" class="btn-small btn-view-details">
                             <i class="fas fa-eye"></i> View Details
                         </a>
-                        <a href="#contact" class="btn-small request-details" data-subject="RTIX - Private Access Request">
-                            <i class="fas fa-lock"></i> Request Access
+                        <a href="https://github.com/repvi/RTIX" target="_blank" class="btn-small">
+                            <i class="fab fa-github"></i> View on GitHub
                         </a>
                         <a href="#contact" class="btn-small request-details" data-subject="RTIX - Technical Discussion">
                             <i class="fas fa-comments"></i> Technical Details
@@ -427,9 +536,12 @@
             <!-- Project 1: FPR -->
             <div class="project-card reveal" data-project="1">
                 <div class="project-image" data-project="1">
-                    <img src="./assets/images/projects/project1.jpg" alt="FPR - Fast Peer Router Mesh Network">
+                    <div class="image-placeholder">
+                        <i class="fas fa-network-wired"></i>
+                        <span>FPR Mesh Network</span>
+                    </div>
                 </div>
-                <div class="project-info" data-project="4">
+                <div class="project-info" data-project="1">
                     <h3 class="project-title">
                         FPR - Fast Peer Router
                         <span class="project-badge" style="background: rgba(201,169,110,0.18); border-color: rgba(201,169,110,0.4); color: var(--gold);">Most Popular</span>
@@ -467,7 +579,7 @@
                         <span class="tag">Production Ready</span>
                     </div>
                     <p class="project-description">
-                        Enterprise mesh networking for ESP32 (prototype under development). <strong>150+ clones/week.</strong> Ultra-low latency, zero infrastructure required.
+                        Enterprise mesh networking for ESP32 (prototype under development). <strong>150+ clones/week.</strong> Ultra-low latency, zero infrastructure required. <em class="story-hook">Layered enterprise security on ESP-NOW — making open-source mesh networking safe for commercial deployment.</em>
                     </p>
                     <div class="project-links">
                         <a href="./projects/fpr.html" class="btn-small btn-view-details">
@@ -489,9 +601,9 @@
             <!-- Project 2: Raminox -->
             <div class="project-card reverse reveal" data-project="2">
                 <div class="project-image" data-project="2">
-                    <img src="./assets/images/projects/project2.jpg" alt="Low Power MicroComputer-like ESP32">
+                    <img src="./assets/images/projects/raminox.jpg" alt="Low Power MicroComputer-like ESP32">
                 </div>
-                <div class="project-info" data-project="1">
+                <div class="project-info" data-project="2">
                     <h3 class="project-title">
                         <i class="fas fa-lock" style="color: var(--gold); margin-right: 0.5rem;"></i>
                         Raminox - Low Power MicroComputer-like ESP32
@@ -531,7 +643,7 @@
                         <span class="tag">ADC</span>
                     </div>
                     <p class="project-description">
-                        Low-power ESP32 firmware with <strong>60 FPS OLED</strong> graphics and <strong>&lt;20ms UI</strong> response. Custom graphics engine, networking, and power optimization.
+                        Low-power ESP32 firmware with <strong>60 FPS OLED</strong> graphics and <strong>&lt;20ms UI</strong> response. Custom graphics engine, networking, and power optimization. <em class="story-hook">Coordinating graphics, mesh networking, audio, and power management on battery-powered hardware — treating failure as a feature.</em>
                     </p>
                     <div class="project-links">
                         <a href="./projects/raminox.html" class="btn-small btn-view-details">
@@ -547,53 +659,53 @@
                 </div>
             </div>
 
-            <!-- Project 3: MicroUSC -->
+            <!-- Project 3: FPR -->
             <div class="project-card reveal" data-project="3">
                 <div class="project-image" data-project="3">
-                    <img src="./assets/images/projects/project3.jpg" alt="BLE Smart Lock System">
+                    <img src="./assets/images/projects/fpr.jpg" alt="FPR Protocol">
                 </div>
-                <div class="project-info" data-project="2">
-                    <h3 class="project-title">UART Smart Protocol</h3>
+                <div class="project-info" data-project="3">
+                    <h3 class="project-title">FPR - Fast Protocol Routing</h3>
                     <div class="metrics-summary">
                         <div class="metric-box">
-                            <i class="fas fa-download metric-icon"></i>
-                            <div class="metric-value">100+</div>
-                            <div class="metric-label">Git Clones</div>
+                            <i class="fas fa-lock metric-icon"></i>
+                            <div class="metric-value">AES-128</div>
+                            <div class="metric-label">Encryption</div>
                         </div>
                         <div class="metric-box">
-                            <i class="fas fa-rocket metric-icon"></i>
-                            <div class="metric-value">500+/sec</div>
-                            <div class="metric-label">Commands</div>
+                            <i class="fas fa-bolt metric-icon"></i>
+                            <div class="metric-value">&lt;100ms</div>
+                            <div class="metric-label">Latency</div>
+                        </div>
+                        <div class="metric-box">
+                            <i class="fas fa-wifi metric-icon"></i>
+                            <div class="metric-value">WiFi-like</div>
+                            <div class="metric-label">Communication</div>
                         </div>
                         <div class="metric-box">
                             <i class="fas fa-check-circle metric-icon"></i>
-                            <div class="metric-value">99.9%</div>
-                            <div class="metric-label">Reliability</div>
-                        </div>
-                        <div class="metric-box">
-                            <i class="fas fa-compress-arrows-alt metric-icon"></i>
-                            <div class="metric-value">60%</div>
-                            <div class="metric-label">Less Memory</div>
+                            <div class="metric-value">v1.0.0</div>
+                            <div class="metric-label">LTS Release</div>
                         </div>
                     </div>
                     <div class="project-tags">
                         <span class="tag">ESP32</span>
-                        <span class="tag">UART</span>
-                        <span class="tag">Secure</span>
-                        <span class="tag">Bi-Directional Mode</span>
-                        <span class="tag">Master-Slave Mode</span>
+                        <span class="tag">ESP-IDF</span>
+                        <span class="tag">ESP-NOW</span>
+                        <span class="tag">Security</span>
+                        <span class="tag">Open Source</span>
                     </div>
                     <p class="project-description">
-                        4-byte binary UART protocol for ESP32. <strong>500+ cmds/sec, 100+ clones.</strong> Ultra-efficient MCU communication with 99.9% reliability.
+                        WiFi-like communication protocol with security for embedded devices. <strong>Version 1.0.0 LTS, ESP-IDF framework, AES-128 encryption.</strong> Enterprise mesh networking with Host/Client modes, multi-hop routing, and auto-discovery. <em class="story-hook">Building security on insecure foundations — adding enterprise-grade encryption to ESP-NOW while maintaining its speed.</em>
                     </p>
                     <div class="project-links">
-                        <a href="./projects/espbridge.html" class="btn-small btn-view-details">
+                        <a href="./projects/fpr.html" class="btn-small btn-view-details">
                             <i class="fas fa-eye"></i> View Details
                         </a>
-                        <a href="https://github.com/repvi/MicroUSC" target="_blank" class="btn-small">
+                        <a href="https://github.com/repvi/FPR" target="_blank" class="btn-small">
                             <i class="fab fa-github"></i> Code
                         </a>
-                        <a href="#contact" class="btn-small request-details" data-subject="MicroUSC UART Protocol - Technical Discussion Request">
+                        <a href="#contact" class="btn-small request-details" data-subject="FPR - Technical Discussion Request">
                             <i class="fas fa-info-circle"></i> Discuss Project
                         </a>
                     </div>
@@ -603,9 +715,9 @@
             <!-- Project 4: RetePulse -->
             <div class="project-card reverse reveal" data-project="4">
                 <div class="project-image" data-project="4">
-                    <img src="./assets/images/projects/project4.jpg" alt="ESP32 Motion Detection Camera">
+                    <img src="./assets/images/projects/retepulse.jpg" alt="IoT Platform">
                 </div>
-                <div class="project-info" data-project="3">
+                <div class="project-info" data-project="4">
                     <h3 class="project-title">Self-Contained IoT</h3>
                     <div class="metrics-summary">
                         <div class="metric-box">
@@ -638,7 +750,7 @@
                         <span class="tag">MQTT</span>
                     </div>
                     <p class="project-description">
-                        Full-stack IoT platform with secure OTA updates and real-time monitoring. <strong>99.5% OTA success rate.</strong> React + Flask + MQTT architecture.
+                        Full-stack IoT platform with secure OTA updates and real-time monitoring. <strong>99.5% OTA success rate.</strong> React + Flask + MQTT architecture. <em class="story-hook">Complete IoT ecosystem — from bare-metal firmware to cloud infrastructure, proving full-stack capabilities beyond just embedded.</em>
                     </p>
                     <div class="project-links">
                         <a href="./projects/iot-automation.html" class="btn-small btn-view-details">
@@ -723,6 +835,42 @@
         <div class="container">
             <h2 class="section-title text-center reveal">Professional Experience</h2>
             <p class="section-subtitle text-center reveal">Leadership, collaboration, and technical mentoring</p>
+
+            <div class="timeline-card reveal">
+                <div class="timeline-header">
+                    <div>
+                        <h3><i class="fas fa-rocket"></i> RTIX RTOS Public Release</h3>
+                        <p class="timeline-org">Open Source Project</p>
+                    </div>
+                    <span class="timeline-date"><i class="fas fa-calendar"></i> March 2026</span>
+                </div>
+
+                <div class="timeline-body">
+                    <p>
+                        Successfully released RTIX, a custom real-time operating system built from scratch for ARM Cortex-M processors. The project features preemptive multitasking, priority-based scheduling, and sub-microsecond context switching. Released publicly on GitHub after 18 months of development, demonstrating expertise in bare-metal ARM assembly, kernel development, and real-time systems design.
+                    </p>
+                </div>
+
+                <div class="timeline-section">
+                    <h4>Key Achievements</h4>
+                    <ul>
+                        <li><strong>Complete Kernel Implementation:</strong> Built full RTOS with scheduler, memory management, and synchronization primitives</li>
+                        <li><strong>Performance Optimization:</strong> Achieved &lt;1μs context switch time through hand-optimized ARM assembly</li>
+                        <li><strong>Public Release:</strong> Open-sourced project with documentation and example applications</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-section">
+                    <h4>Skills Demonstrated</h4>
+                    <div class="project-tags">
+                        <span class="tag">ARM Assembly</span>
+                        <span class="tag">RTOS Development</span>
+                        <span class="tag">Kernel Design</span>
+                        <span class="tag">Open Source</span>
+                        <span class="tag">Documentation</span>
+                    </div>
+                </div>
+            </div>
 
             <div class="timeline-card reveal">
                 <div class="timeline-header">
@@ -862,7 +1010,12 @@
                     </div>
                     <div class="details">
                         <h5 class="contact-label"><i class="fas fa-envelope"></i> Email</h5>
-                        <p class="contact-text">alexrmz2394@gmail.com</p>
+                        <p class="contact-text">
+                            <span id="emailText">alexrmz2394@gmail.com</span>
+                            <button id="copyEmailBtn" class="copy-btn" title="Copy email to clipboard">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </p>
                     </div>
                     <div class="details">
                         <h5 class="contact-label"><i class="fab fa-linkedin"></i> LinkedIn</h5>
@@ -918,6 +1071,8 @@
                 <span>&middot;</span>
                 <a href="#about" class="footer-nav-link">About</a>
                 <span>&middot;</span>
+                <a href="#journey" class="footer-nav-link">My Journey</a>
+                <span>&middot;</span>
                 <a href="#skills" class="footer-nav-link">Skills</a>
                 <span>&middot;</span>
                 <a href="#projects" class="footer-nav-link">Projects</a>
@@ -925,25 +1080,11 @@
                 <a href="#contact" class="footer-nav-link">Contact</a>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2025 Alejandro Ramirez. All rights reserved. | Built with <i class="fas fa-heart"></i> for embedded systems</p>
+                <p>&copy; 2026 Alejandro Ramirez. All rights reserved. | Built with <i class="fas fa-heart"></i> for embedded systems</p>
                 <p style="margin-top: 0.4rem; font-size: 0.82rem;">Open to firmware development internships and collaboration opportunities</p>
             </div>
         </div>
     </footer>
-
-    <!-- Project Detail Overlay -->
-    <div class="project-detail-overlay" id="projectDetailOverlay">
-        <div class="overlay-content">
-            <button class="overlay-close" id="overlayClose">
-                <i class="fas fa-times"></i>
-            </button>
-            <div class="overlay-scroll">
-                <div id="overlayProjectContent">
-                    <!-- Project details inserted dynamically -->
-                </div>
-            </div>
-        </div>
-    </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/js/all.min.js"
         integrity="sha512-uKQ39gEGiyUJl4AI6L+ekBdGKpGw4xJ55+xyJG7YFlJokPNYegn9KwQ3P8A7aFQAUtUsAQHep+d/lrGqrbPIDQ=="

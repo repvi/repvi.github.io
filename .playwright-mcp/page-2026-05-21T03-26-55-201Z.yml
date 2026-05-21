@@ -1,0 +1,719 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - navigation [ref=e3]:
+      - heading "Alejandro Ramirez" [level=2] [ref=e5]:
+        - img [ref=e6]: 
+        - text: Alejandro Ramirez
+      - text:  
+      - list [ref=e9]:
+        - listitem [ref=e10]:
+          - link "Home" [ref=e11] [cursor=pointer]:
+            - /url: "#home"
+        - listitem [ref=e12]:
+          - link "About" [ref=e13] [cursor=pointer]:
+            - /url: "#about"
+        - listitem [ref=e14]:
+          - link "Skills" [ref=e15] [cursor=pointer]:
+            - /url: "#skills"
+        - listitem [ref=e16]:
+          - link "Projects" [ref=e17] [cursor=pointer]:
+            - /url: "#projects"
+        - listitem [ref=e18]:
+          - link "Experience" [ref=e19] [cursor=pointer]:
+            - /url: "#experience"
+        - listitem [ref=e20]:
+          - link "Contact" [ref=e21] [cursor=pointer]:
+            - /url: "#contact"
+        - listitem [ref=e22]:
+          - link "Resume" [ref=e23] [cursor=pointer]:
+            - /url: ./assets/resume/Alejandro_Ramirez_Resume.pdf
+            - img [ref=e24]: 
+            - text: Resume
+  - generic [ref=e26]:
+    - generic [ref=e27]:
+      - paragraph [ref=e28]: Hello, I'm
+      - heading "Alejandro Ramirez" [level=1] [ref=e29]
+      - heading "Firmware Developer · Embedded Systems Specialist" [level=4] [ref=e30]
+      - paragraph [ref=e31]: Building reliable, scalable embedded systems with enterprise-level rigor. I bridge low-level hardware optimization with high-level software engineering principles to create firmware teams can trust long-term. Experienced across ARM, Xtensa, and AVR architectures with hands-on work on STM32, Raspberry Pi, ESP32, and Arduino platforms.
+      - generic [ref=e32]:
+        - link "View Projects" [ref=e33] [cursor=pointer]:
+          - /url: "#projects"
+        - link "Download Resume" [ref=e34] [cursor=pointer]:
+          - /url: ./assets/resume/Alejandro_Ramirez_Resume.pdf
+          - img [ref=e35]: 
+          - text: Download Resume
+        - link "GitHub" [ref=e37] [cursor=pointer]:
+          - /url: https://github.com/repvi
+          - img [ref=e38]: 
+          - text: GitHub
+    - img "Alejandro Ramirez - Firmware Developer" [ref=e41]
+  - generic [ref=e42]:
+    - generic [ref=e43]:
+      - heading "About Me" [level=2] [ref=e44]
+      - paragraph [ref=e45]: Firmware developer with hands-on experience designing and implementing production-grade embedded applications across ARM, Xtensa, and AVR architectures. Passionate about low-level programming, RTOS development, and optimizing embedded systems for performance and power efficiency.
+      - paragraph [ref=e46]: I've built complete firmware solutions across multiple platforms including STM32, ESP32, Raspberry Pi, and Arduino, featuring custom communication protocols (UART, WiFi, MQTT), real-time graphics rendering, OTA update systems, and custom RTOS implementations. My development approach emphasizes clean code architecture, comprehensive error handling, and thorough hardware-software integration testing.
+      - paragraph [ref=e47]:
+        - text: Currently seeking firmware development internship opportunities where I can contribute my cross-platform embedded expertise, continue learning embedded systems best practices, and collaborate with experienced engineering teams. All my work is documented on
+        - link "GitHub" [ref=e48] [cursor=pointer]:
+          - /url: https://github.com/repvi
+        - text: with detailed technical documentation and example implementations.
+    - img "Embedded Systems Development" [ref=e50]
+  - generic [ref=e52]:
+    - heading "Education" [level=2] [ref=e53]
+    - paragraph [ref=e54]: Academic foundation in embedded systems and hardware engineering
+    - generic [ref=e55]:
+      - generic [ref=e56]:
+        - generic [ref=e57]:
+          - heading "Bachelor of Science in Computer Engineering" [level=3] [ref=e58]:
+            - img [ref=e59]: 
+            - text: Bachelor of Science in Computer Engineering
+          - paragraph [ref=e61]:
+            - img [ref=e62]: 
+            - text: The University of Texas Rio Grande Valley
+          - paragraph [ref=e64]:
+            - img [ref=e65]: 
+            - text: "Focus: Hardware Engineering"
+          - paragraph [ref=e67]:
+            - img [ref=e68]: 
+            - text: "GPA: 3.68"
+        - generic [ref=e71]:
+          - img [ref=e72]: 
+          - text: Expected May 2027
+      - generic [ref=e74]:
+        - heading "Currently Learning" [level=4] [ref=e75]:
+          - img [ref=e76]: 
+          - text: Currently Learning
+        - paragraph [ref=e78]: Deepening expertise in advanced hardware design while bridging the gap between low-level hardware architecture and high-level software implementation. Focused on creating integrated hardware-software solutions that leverage both domains' strengths.
+      - generic [ref=e79]:
+        - heading "Competitive Programming & Hackathons" [level=4] [ref=e80]:
+          - img [ref=e81]: 
+          - text: Competitive Programming & Hackathons
+        - list [ref=e83]:
+          - listitem [ref=e84]:
+            - strong [ref=e85]: "IEEEXtreme Hackathon:"
+            - text: Participated two consecutive years (October), demonstrating competitive programming skills and teamwork under pressure
+          - listitem [ref=e86]:
+            - strong [ref=e87]: "Applied Learning:"
+            - text: Actively building embedded systems projects alongside academic coursework
+      - generic [ref=e88]:
+        - heading "Key Coursework" [level=4] [ref=e89]
+        - generic [ref=e90]:
+          - generic [ref=e91]: Digital Logic
+          - generic [ref=e92]: Microprocessors
+          - generic [ref=e93]: Circuits
+          - generic [ref=e94]: Electronics
+          - generic [ref=e95]: Signals & Systems
+          - generic [ref=e96]: Software Engineering
+          - generic [ref=e97]: Algorithms & Data Structures
+  - generic [ref=e99]:
+    - heading "Technical Skills" [level=2] [ref=e100]
+    - paragraph [ref=e101]: Core competencies across hardware and software
+    - generic [ref=e102]:
+      - generic [ref=e103]:
+        - generic [ref=e104]:
+          - img [ref=e106]: 
+          - heading "Microcontrollers" [level=3] [ref=e108]
+          - list [ref=e109]:
+            - listitem [ref=e110]: ESP32 / ESP32-S3
+            - listitem [ref=e111]: Raspberry Pi
+            - listitem [ref=e112]: ARM Cortex-M Series
+            - listitem [ref=e113]: Arduino Platform
+            - listitem [ref=e114]: STM32
+        - generic [ref=e115]:
+          - img [ref=e117]: 
+          - heading "Programming" [level=3] [ref=e119]
+          - list [ref=e120]:
+            - listitem [ref=e121]: C / C++
+            - listitem [ref=e122]: Python (MicroPython)
+            - listitem [ref=e123]: Assembly
+            - listitem [ref=e124]: Verilog
+            - listitem [ref=e125]: ESP-IDF Framework
+            - listitem [ref=e126]: Arduino IDE
+            - listitem [ref=e127]: PlatformIO
+        - generic [ref=e128]:
+          - img [ref=e130]: 
+          - heading "Communication" [level=3] [ref=e132]
+          - list [ref=e133]:
+            - listitem [ref=e134]: WiFi
+            - listitem [ref=e135]: MQTT / HTTP / WebSockets
+            - listitem [ref=e136]: I2C / SPI / UART
+      - generic [ref=e137]:
+        - generic [ref=e138]:
+          - img [ref=e140]: 
+          - heading "RTOS & OS" [level=3] [ref=e142]
+          - list [ref=e143]:
+            - listitem [ref=e144]: FreeRTOS
+            - listitem [ref=e145]: Task Scheduling
+            - listitem [ref=e146]: Memory Management
+        - generic [ref=e147]:
+          - img [ref=e149]: 
+          - heading "Tools & Hardware" [level=3] [ref=e151]
+          - list [ref=e152]:
+            - listitem [ref=e153]: Oscilloscope / Logic Analyzer
+            - listitem [ref=e154]: Multimeter / Power Supply
+            - listitem [ref=e155]: Circuit Simulators (SPICE / LTspice)
+            - listitem [ref=e156]: FPGA Simulation & Synthesis (Vivado / ModelSim / GHDL)
+            - listitem [ref=e157]: QEMU (system & user-mode emulation)
+            - listitem [ref=e158]: Git / Version Control
+            - listitem [ref=e159]: PCB Design (KiCad)
+        - generic [ref=e160]:
+          - img [ref=e162]: 
+          - heading "AI-Enhanced IoT" [level=3] [ref=e164]
+          - list [ref=e165]:
+            - listitem [ref=e166]: OpenAI
+  - generic [ref=e168]:
+    - heading "Impact & Reach" [level=2] [ref=e169]
+    - paragraph [ref=e170]: Real-world adoption and validation of production-ready embedded systems
+    - generic [ref=e171]:
+      - generic [ref=e172]:
+        - img [ref=e173]: 
+        - generic [ref=e175]: 250+
+        - generic [ref=e176]: Developers Using My Projects
+        - generic [ref=e177]: Weekly Git clones across repositories
+      - generic [ref=e178]:
+        - img [ref=e179]: 
+        - generic [ref=e181]: "5"
+        - generic [ref=e182]: Production-Ready Projects
+        - generic [ref=e183]: From RTOS to full-stack IoT platforms
+      - generic [ref=e184]:
+        - img [ref=e185]: 
+        - generic [ref=e187]: "3"
+        - generic [ref=e188]: Architectures Mastered
+        - generic [ref=e189]: ARM, Xtensa, AVR platforms
+      - generic [ref=e190]:
+        - img [ref=e191]: 
+        - generic [ref=e193]: 99.9%
+        - generic [ref=e194]: Reliability Achieved
+        - generic [ref=e195]: Across communication protocols
+      - generic [ref=e196]:
+        - img [ref=e197]: 
+        - generic [ref=e199]: Bare Metal
+        - generic [ref=e200]: Assembly & Low-Level
+        - generic [ref=e201]: RTOS from scratch expertise
+      - generic [ref=e202]:
+        - img [ref=e203]: 
+        - generic [ref=e205]: 100%
+        - generic [ref=e206]: Open Source
+        - generic [ref=e207]: Public projects with documentation
+  - generic [ref=e208]:
+    - generic [ref=e209]:
+      - heading "Featured Projects" [level=2] [ref=e210]
+      - paragraph [ref=e211]:
+        - strong [ref=e212]: Production-ready firmware solutions
+        - text: trusted by developers worldwide. These projects demonstrate cutting-edge ESP32 development with proven reliability and real-world adoption.
+    - generic [ref=e213]:
+      - generic [ref=e214]:
+        - img "8-Bit CPU in Verilog" [ref=e216]
+        - generic [ref=e217]:
+          - heading "8-Bit CPU — Custom Verilog Processor" [level=3] [ref=e218]
+          - generic [ref=e219]:
+            - generic [ref=e220]:
+              - img [ref=e221]: 
+              - generic [ref=e223]: 8-bit
+              - generic [ref=e224]: Data Width
+            - generic [ref=e225]:
+              - img [ref=e226]: 
+              - generic [ref=e228]: 14+
+              - generic [ref=e229]: Instructions
+            - generic [ref=e230]:
+              - img [ref=e231]: 
+              - generic [ref=e233]: "3"
+              - generic [ref=e234]: Memory Regions
+            - generic [ref=e235]:
+              - img [ref=e236]: 
+              - generic [ref=e238]: FPGA
+              - generic [ref=e239]: HW Verified
+          - generic [ref=e240]:
+            - generic [ref=e241]: Verilog
+            - generic [ref=e242]: FPGA
+            - generic [ref=e243]: Vivado
+            - generic [ref=e244]: Python
+            - generic [ref=e245]: RTL Design
+            - generic [ref=e246]: Custom ISA
+            - generic [ref=e247]: Assembly
+          - paragraph [ref=e248]:
+            - text: Fully custom 8-bit CPU in Verilog with a
+            - strong [ref=e249]: Python assembler
+            - text: ", ROM/RAM/IO memory map, 4 general-purpose registers, and a complete ISA. Verified in Vivado simulation and on real FPGA hardware."
+          - generic [ref=e250]:
+            - link "View Details" [ref=e251] [cursor=pointer]:
+              - /url: ./projects/8bit-cpu.html
+              - img [ref=e252]: 
+              - text: View Details
+            - link "View on GitHub" [ref=e254] [cursor=pointer]:
+              - /url: https://github.com/repvi/8-Bit-CPU
+              - img [ref=e255]: 
+              - text: View on GitHub
+            - link "Discuss Design" [ref=e257] [cursor=pointer]:
+              - /url: "#contact"
+              - img [ref=e258]: 
+              - text: Discuss Design
+      - generic [ref=e260]:
+        - img "RTIX - Real-Time Operating System for ARM" [ref=e262]
+        - generic [ref=e263]:
+          - heading "RTIX - Custom RTOS for ARM Architecture Proprietary" [level=3] [ref=e264]:
+            - img [ref=e265]: 
+            - text: RTIX - Custom RTOS for ARM Architecture
+            - generic [ref=e267]: Proprietary
+          - generic [ref=e268]:
+            - generic [ref=e269]:
+              - img [ref=e270]: 
+              - generic [ref=e272]: <1μs
+              - generic [ref=e273]: Context Switch
+            - generic [ref=e274]:
+              - img [ref=e275]: 
+              - generic [ref=e277]: Preemptive
+              - generic [ref=e278]: Scheduler
+            - generic [ref=e279]:
+              - img [ref=e280]: 
+              - generic [ref=e282]: <8KB
+              - generic [ref=e283]: Kernel Size
+            - generic [ref=e284]:
+              - img [ref=e285]: 
+              - generic [ref=e287]: ARM
+              - generic [ref=e288]: Architecture
+          - generic [ref=e289]:
+            - generic [ref=e290]: RTOS
+            - generic [ref=e291]: ARM Cortex-M
+            - generic [ref=e292]: C/Assembly
+            - generic [ref=e293]: Preemptive Kernel
+            - generic [ref=e294]: Low Latency
+            - generic [ref=e295]: Embedded Systems
+          - paragraph [ref=e296]:
+            - text: Custom real-time operating system built from scratch for ARM Cortex-M processors. Features preemptive multitasking, priority-based scheduling, and efficient context switching.
+            - strong [ref=e297]: "Expected public release: March 2026."
+          - generic [ref=e298]:
+            - link "View Details" [ref=e299] [cursor=pointer]:
+              - /url: ./projects/rtix.html
+              - img [ref=e300]: 
+              - text: View Details
+            - link "Request Access" [ref=e302] [cursor=pointer]:
+              - /url: "#contact"
+              - img [ref=e303]: 
+              - text: Request Access
+            - link "Technical Details" [ref=e305] [cursor=pointer]:
+              - /url: "#contact"
+              - img [ref=e306]: 
+              - text: Technical Details
+      - generic [ref=e308]:
+        - img "FPR - Fast Peer Router Mesh Network" [ref=e310]
+        - generic [ref=e311]:
+          - heading "FPR - Fast Peer Router Most Popular Prototype" [level=3] [ref=e312]:
+            - text: FPR - Fast Peer Router
+            - generic [ref=e313]: Most Popular
+            - generic [ref=e314]: Prototype
+          - generic [ref=e315]:
+            - generic [ref=e316]:
+              - img [ref=e317]: 
+              - generic [ref=e319]: 150+
+              - generic [ref=e320]: Clones/Week
+            - generic [ref=e321]:
+              - img [ref=e322]: 
+              - generic [ref=e324]: 20+ Devices
+              - generic [ref=e325]: Mesh Scale
+            - generic [ref=e326]:
+              - img [ref=e327]: 
+              - generic [ref=e329]: <100ms
+              - generic [ref=e330]: Latency
+            - generic [ref=e331]:
+              - img [ref=e332]: 
+              - generic [ref=e334]: Enterprise
+              - generic [ref=e335]: Security
+          - generic [ref=e336]:
+            - generic [ref=e337]: ESP32
+            - generic [ref=e338]: Mesh Network
+            - generic [ref=e339]: ESP-NOW
+            - generic [ref=e340]: Zero Infrastructure
+            - generic [ref=e341]: Multi-Hop
+            - generic [ref=e342]: Secure
+            - generic [ref=e343]: Production Ready
+          - paragraph [ref=e344]:
+            - text: Enterprise mesh networking for ESP32 (prototype under development).
+            - strong [ref=e345]: 150+ clones/week.
+            - text: Ultra-low latency, zero infrastructure required.
+          - generic [ref=e346]:
+            - link "View Details" [ref=e347] [cursor=pointer]:
+              - /url: ./projects/fpr.html
+              - img [ref=e348]: 
+              - text: View Details
+            - link "View on GitHub" [ref=e350] [cursor=pointer]:
+              - /url: https://github.com/repvi/fpr
+              - img [ref=e351]: 
+              - text: View on GitHub
+            - link "Commercial Use" [ref=e353] [cursor=pointer]:
+              - /url: "#contact"
+              - img [ref=e354]: 
+              - text: Commercial Use
+            - link "Get Started" [ref=e356] [cursor=pointer]:
+              - /url: "#contact"
+              - img [ref=e357]: 
+              - text: Get Started
+      - generic [ref=e359]:
+        - img "Low Power MicroComputer-like ESP32" [ref=e361]
+        - generic [ref=e362]:
+          - heading "Raminox - Low Power MicroComputer-like ESP32 Proprietary" [level=3] [ref=e363]:
+            - img [ref=e364]: 
+            - text: Raminox - Low Power MicroComputer-like ESP32
+            - generic [ref=e366]: Proprietary
+          - generic [ref=e367]:
+            - generic [ref=e368]:
+              - img [ref=e369]: 
+              - generic [ref=e371]: 60 FPS
+              - generic [ref=e372]: Graphics
+            - generic [ref=e373]:
+              - img [ref=e374]: 
+              - generic [ref=e376]: ~12mA
+              - generic [ref=e377]: Idle Power
+            - generic [ref=e378]:
+              - img [ref=e379]: 
+              - generic [ref=e381]: 10+ Peers
+              - generic [ref=e382]: ESP-NOW
+            - generic [ref=e383]:
+              - img [ref=e384]: 
+              - generic [ref=e386]: <20ms
+              - generic [ref=e387]: Response
+          - generic [ref=e388]:
+            - generic [ref=e389]: ESP32
+            - generic [ref=e390]: FreeRTOS
+            - generic [ref=e391]: Low Power
+            - generic [ref=e392]: WiFi
+            - generic [ref=e393]: ESP-NOW
+            - generic [ref=e394]: Audio
+            - generic [ref=e395]: OLED Display
+            - generic [ref=e396]: NVS Storage
+            - generic [ref=e397]: ADC
+          - paragraph [ref=e398]:
+            - text: Low-power ESP32 firmware with
+            - strong [ref=e399]: 60 FPS OLED
+            - text: graphics and
+            - strong [ref=e400]: <20ms UI
+            - text: response. Custom graphics engine, networking, and power optimization.
+          - generic [ref=e401]:
+            - link "View Details" [ref=e402] [cursor=pointer]:
+              - /url: ./projects/raminox.html
+              - img [ref=e403]: 
+              - text: View Details
+            - link "Discuss Project" [ref=e405] [cursor=pointer]:
+              - /url: "#contact"
+              - img [ref=e406]: 
+              - text: Discuss Project
+            - link "Request Demo" [ref=e408] [cursor=pointer]:
+              - /url: "#contact"
+              - img [ref=e409]: 
+              - text: Request Demo
+      - generic [ref=e411]:
+        - img "BLE Smart Lock System" [ref=e413]
+        - generic [ref=e414]:
+          - heading "UART Smart Protocol" [level=3] [ref=e415]
+          - generic [ref=e416]:
+            - generic [ref=e417]:
+              - img [ref=e418]: 
+              - generic [ref=e420]: 100+
+              - generic [ref=e421]: Git Clones
+            - generic [ref=e422]:
+              - img [ref=e423]: 
+              - generic [ref=e425]: 500+/sec
+              - generic [ref=e426]: Commands
+            - generic [ref=e427]:
+              - img [ref=e428]: 
+              - generic [ref=e430]: 99.9%
+              - generic [ref=e431]: Reliability
+            - generic [ref=e432]:
+              - img [ref=e433]: 
+              - generic [ref=e435]: 60%
+              - generic [ref=e436]: Less Memory
+          - generic [ref=e437]:
+            - generic [ref=e438]: ESP32
+            - generic [ref=e439]: UART
+            - generic [ref=e440]: Secure
+            - generic [ref=e441]: Bi-Directional Mode
+            - generic [ref=e442]: Master-Slave Mode
+          - paragraph [ref=e443]:
+            - text: 4-byte binary UART protocol for ESP32.
+            - strong [ref=e444]: 500+ cmds/sec, 100+ clones.
+            - text: Ultra-efficient MCU communication with 99.9% reliability.
+          - generic [ref=e445]:
+            - link "View Details" [ref=e446] [cursor=pointer]:
+              - /url: ./projects/espbridge.html
+              - img [ref=e447]: 
+              - text: View Details
+            - link "Code" [ref=e449] [cursor=pointer]:
+              - /url: https://github.com/repvi/MicroUSC
+              - img [ref=e450]: 
+              - text: Code
+            - link "Discuss Project" [ref=e452] [cursor=pointer]:
+              - /url: "#contact"
+              - img [ref=e453]: 
+              - text: Discuss Project
+      - generic [ref=e455]:
+        - img "ESP32 Motion Detection Camera" [ref=e457]
+        - generic [ref=e458]:
+          - heading "Self-Contained IoT" [level=3] [ref=e459]
+          - generic [ref=e460]:
+            - generic [ref=e461]:
+              - img [ref=e462]: 
+              - generic [ref=e464]: 99.5%
+              - generic [ref=e465]: OTA Success
+            - generic [ref=e466]:
+              - img [ref=e467]: 
+              - generic [ref=e469]: 20+ Devices
+              - generic [ref=e470]: Concurrent
+            - generic [ref=e471]:
+              - img [ref=e472]: 
+              - generic [ref=e474]: 500+/sec
+              - generic [ref=e475]: MQTT Msgs
+            - generic [ref=e476]:
+              - img [ref=e477]: 
+              - generic [ref=e479]: 95+
+              - generic [ref=e480]: Lighthouse
+          - generic [ref=e481]:
+            - generic [ref=e482]: ESP32
+            - generic [ref=e483]: Raspberry Pi
+            - generic [ref=e484]: WiFi
+            - generic [ref=e485]: React
+            - generic [ref=e486]: Python
+            - generic [ref=e487]: MQTT
+          - paragraph [ref=e488]:
+            - text: Full-stack IoT platform with secure OTA updates and real-time monitoring.
+            - strong [ref=e489]: 99.5% OTA success rate.
+            - text: React + Flask + MQTT architecture.
+          - generic [ref=e490]:
+            - link "View Details" [ref=e491] [cursor=pointer]:
+              - /url: ./projects/iot-automation.html
+              - img [ref=e492]: 
+              - text: View Details
+            - link "Website Code" [ref=e494] [cursor=pointer]:
+              - /url: https://github.com/repvi/RetePulse
+              - img [ref=e495]: 
+              - text: Website Code
+            - link "Firmware Code" [ref=e497] [cursor=pointer]:
+              - /url: https://github.com/repvi/RetePulse-Connect
+              - img [ref=e498]: 
+              - text: Firmware Code
+            - link "Collaborate" [ref=e500] [cursor=pointer]:
+              - /url: "#contact"
+              - img [ref=e501]: 
+              - text: Collaborate
+    - link "View All Projects on GitHub" [ref=e504] [cursor=pointer]:
+      - /url: https://github.com/repvi?tab=repositories
+      - img [ref=e505]: 
+      - text: View All Projects on GitHub
+  - generic [ref=e508]:
+    - heading "What I Do" [level=2] [ref=e509]
+    - paragraph [ref=e510]: Core areas of expertise and engineering focus
+    - generic [ref=e511]:
+      - generic [ref=e512]:
+        - img [ref=e514]: 
+        - heading "RTOS & Kernel Development" [level=3] [ref=e516]
+        - paragraph [ref=e517]: Built custom real-time operating systems from scratch for ARM Cortex-M processors. Expert in preemptive multitasking, priority-based scheduling, task management, and synchronization primitives (semaphores, mutexes, event flags).
+        - paragraph [ref=e518]: Deep understanding of low-level systems programming, interrupt handling, context switching, and memory management with predictable real-time performance. Experience with FreeRTOS and custom RTOS implementations.
+      - generic [ref=e519]:
+        - img [ref=e521]: 
+        - heading "Embedded Communication" [level=3] [ref=e523]
+        - paragraph [ref=e524]: Design and implement custom communication protocols for embedded systems. Specialized in UART, ESP-NOW mesh networking, and binary protocol design achieving ultra-low latency (<1ms) and high reliability (99.9%+).
+        - paragraph [ref=e525]: Developed production-ready mesh networks supporting 20+ devices with multi-hop routing, secure handshakes, and peer management. Experience with WiFi, MQTT, and IoT platform integration.
+      - generic [ref=e526]:
+        - img [ref=e528]: 
+        - heading "Firmware Architecture" [level=3] [ref=e530]
+        - paragraph [ref=e531]: Build scalable, maintainable firmware with enterprise-level architecture. Expert in driver development, hardware abstraction layers, and optimizing for performance, power consumption, and memory footprint.
+        - paragraph [ref=e532]: Experience across STM32, ESP32, Raspberry Pi, and Arduino platforms. Proficient in C/C++, assembly optimization, OTA updates, and production-ready embedded systems with comprehensive error handling and testing.
+  - generic [ref=e534]:
+    - heading "Professional Experience" [level=2] [ref=e535]
+    - paragraph [ref=e536]: Leadership, collaboration, and technical mentoring
+    - generic [ref=e537]:
+      - generic [ref=e538]:
+        - generic [ref=e539]:
+          - heading "TexPrep Mentor" [level=3] [ref=e540]:
+            - img [ref=e541]: 
+            - text: TexPrep Mentor
+          - paragraph [ref=e543]: TexPrep STEM Program
+        - generic [ref=e544]:
+          - img [ref=e545]: 
+          - text: June 2025 - July 2025
+      - paragraph [ref=e548]: Served as a mentor and teaching assistant for TexPrep, a summer enrichment program focused on building STEM foundations for underrepresented students. Collaborated with professors and fellow mentors to deliver engineering curriculum, provide individualized student support, and inspire the next generation of engineers through hands-on learning and real-world problem-solving.
+      - generic [ref=e549]:
+        - heading "Key Responsibilities & Achievements" [level=4] [ref=e550]
+        - list [ref=e551]:
+          - listitem [ref=e552]:
+            - strong [ref=e553]: "Engineering Foundations:"
+            - text: Taught fundamental engineering concepts to students, building strong technical foundations for future STEM careers
+          - listitem [ref=e554]:
+            - strong [ref=e555]: "Student Support:"
+            - text: Provided one-on-one assistance to struggling students, adapting teaching methods to different learning styles and ensuring no one fell behind
+          - listitem [ref=e556]:
+            - strong [ref=e557]: "STEM Inspiration:"
+            - text: Mentored younger students to pursue STEM fields, sharing real-world engineering applications and career pathways
+          - listitem [ref=e558]:
+            - strong [ref=e559]: "Collaborative Teaching:"
+            - text: Worked closely with fellow TexPrep mentors and professors to coordinate curriculum delivery and student support strategies
+          - listitem [ref=e560]:
+            - strong [ref=e561]: "Teaching Assistant Role:"
+            - text: Assisted professors in classroom instruction, graded assignments, and facilitated lab sessions
+      - generic [ref=e562]:
+        - heading "Skills Demonstrated" [level=4] [ref=e563]
+        - generic [ref=e564]:
+          - generic [ref=e565]: Leadership
+          - generic [ref=e566]: Communication
+          - generic [ref=e567]: Team Collaboration
+          - generic [ref=e568]: Technical Teaching
+          - generic [ref=e569]: Mentoring
+          - generic [ref=e570]: Problem Solving
+          - generic [ref=e571]: Adaptability
+  - generic [ref=e573]:
+    - heading "For Employers & Recruiters" [level=2] [ref=e574]:
+      - img [ref=e575]: 
+      - text: For Employers & Recruiters
+    - paragraph [ref=e577]: Everything you need to evaluate my embedded systems expertise
+    - generic [ref=e578]:
+      - generic [ref=e579]:
+        - img [ref=e580]: 
+        - heading "Resume" [level=3] [ref=e582]
+        - paragraph [ref=e583]: Complete technical resume with detailed project descriptions and skills
+        - link "Download PDF" [ref=e584] [cursor=pointer]:
+          - /url: ./assets/resume/Alejandro_Ramirez_Resume.pdf
+          - img [ref=e585]: 
+          - text: Download PDF
+      - generic [ref=e587]:
+        - img [ref=e588]: 
+        - heading "GitHub Portfolio" [level=3] [ref=e590]
+        - paragraph [ref=e591]: View complete source code, documentation, and commit history
+        - link "View Repositories" [ref=e592] [cursor=pointer]:
+          - /url: https://github.com/repvi
+          - img [ref=e593]: 
+          - text: View Repositories
+      - generic [ref=e595]:
+        - img [ref=e596]: 
+        - heading "LinkedIn Profile" [level=3] [ref=e598]
+        - paragraph [ref=e599]: Professional background and recommendations
+        - link "Connect" [ref=e600] [cursor=pointer]:
+          - /url: https://www.linkedin.com/in/alejandro-ramirez-893247310
+          - img [ref=e601]: 
+          - text: Connect
+      - generic [ref=e603]:
+        - img [ref=e604]: 
+        - heading "Schedule Interview" [level=3] [ref=e606]
+        - paragraph [ref=e607]: Available for technical interviews and discussions
+        - link "Contact Me" [ref=e608] [cursor=pointer]:
+          - /url: "#contact"
+          - img [ref=e609]: 
+          - text: Contact Me
+    - generic [ref=e611]:
+      - heading "What Sets Me Apart" [level=3] [ref=e612]
+      - generic [ref=e613]:
+        - generic [ref=e614]:
+          - heading "Production-Ready Code" [level=4] [ref=e615]:
+            - img [ref=e616]: 
+            - text: Production-Ready Code
+          - paragraph [ref=e618]: From bare-metal ARM assembly to full-stack IoT platforms—building systems that teams can trust long-term.
+        - generic [ref=e619]:
+          - heading "Real-World Validation" [level=4] [ref=e620]:
+            - img [ref=e621]: 
+            - text: Real-World Validation
+          - paragraph [ref=e623]: 250+ developers using my open-source projects weekly, validating quality and reliability.
+        - generic [ref=e624]:
+          - heading "Ready to Contribute" [level=4] [ref=e625]:
+            - img [ref=e626]: 
+            - text: Ready to Contribute
+          - paragraph [ref=e628]: Hit the ground running with clean, maintainable firmware and problem-solving beyond just coding.
+      - generic [ref=e629]:
+        - link "Download Resume" [ref=e630] [cursor=pointer]:
+          - /url: ./assets/resume/Alejandro_Ramirez_Resume.pdf
+          - img [ref=e631]: 
+          - text: Download Resume
+        - link "Get In Touch" [ref=e633] [cursor=pointer]:
+          - /url: "#contact"
+          - img [ref=e634]: 
+          - text: Get In Touch
+  - generic [ref=e637]:
+    - heading "Get In Touch" [level=2] [ref=e638]
+    - paragraph [ref=e639]: Interested in collaborating or have a project in mind? Let's connect!
+    - generic [ref=e640]:
+      - generic [ref=e641]:
+        - heading "Send Me a Message" [level=3] [ref=e642]
+        - generic [ref=e643]:
+          - textbox "Your Name" [ref=e644]
+          - textbox "Your Email" [ref=e645]
+          - textbox "Subject" [ref=e646]
+          - textbox "Tell me about your project or inquiry..." [ref=e647]
+          - button "Send Message" [ref=e648] [cursor=pointer]
+      - generic [ref=e649]:
+        - heading "Connect With Me" [level=3] [ref=e650]
+        - generic [ref=e651]:
+          - heading "GitHub" [level=5] [ref=e652]:
+            - img [ref=e653]: 
+            - text: GitHub
+          - paragraph [ref=e655]:
+            - link "github.com/repvi" [ref=e656] [cursor=pointer]:
+              - /url: https://github.com/repvi
+        - generic [ref=e657]:
+          - heading "Email" [level=5] [ref=e658]:
+            - img [ref=e659]: 
+            - text: Email
+          - paragraph [ref=e661]: alexrmz2394@gmail.com
+        - generic [ref=e662]:
+          - heading "LinkedIn" [level=5] [ref=e663]:
+            - img [ref=e664]: 
+            - text: LinkedIn
+          - paragraph [ref=e666]:
+            - link "linkedin.com/in/alejandro-ramirez" [ref=e667] [cursor=pointer]:
+              - /url: https://www.linkedin.com/in/alejandro-ramirez-893247310
+        - generic [ref=e668]:
+          - heading "Location" [level=5] [ref=e669]:
+            - img [ref=e670]: 
+            - text: Location
+          - paragraph [ref=e672]: Available for remote work
+        - generic [ref=e673]:
+          - heading "Availability" [level=5] [ref=e674]:
+            - img [ref=e675]: 
+            - text: Availability
+          - paragraph [ref=e677]: Open to freelance projects
+          - paragraph [ref=e678]: and collaboration opportunities
+  - contentinfo [ref=e679]:
+    - generic [ref=e680]:
+      - generic [ref=e681]:
+        - heading "Alejandro Ramirez" [level=2] [ref=e682]:
+          - img [ref=e683]: 
+          - text: Alejandro Ramirez
+        - paragraph [ref=e685]: Firmware Developer | Embedded Systems Specialist
+        - link "Download Resume" [ref=e686] [cursor=pointer]:
+          - /url: ./assets/resume/Alejandro_Ramirez_Resume.pdf
+          - img [ref=e687]: 
+          - text: Download Resume
+      - list [ref=e690]:
+        - listitem [ref=e691]:
+          - link "GitHub" [ref=e692] [cursor=pointer]:
+            - /url: https://github.com/repvi
+            - img [ref=e693]: 
+        - listitem [ref=e695]:
+          - link "LinkedIn" [ref=e696] [cursor=pointer]:
+            - /url: https://www.linkedin.com/in/alejandro-ramirez-893247310
+            - img [ref=e697]: 
+        - listitem [ref=e699]:
+          - link "Email" [ref=e700] [cursor=pointer]:
+            - /url: mailto:alexrmz2394@gmail.com
+            - img [ref=e701]: 
+      - generic [ref=e703]:
+        - link "Home" [ref=e704] [cursor=pointer]:
+          - /url: "#home"
+        - generic [ref=e705]: ·
+        - link "About" [ref=e706] [cursor=pointer]:
+          - /url: "#about"
+        - generic [ref=e707]: ·
+        - link "Skills" [ref=e708] [cursor=pointer]:
+          - /url: "#skills"
+        - generic [ref=e709]: ·
+        - link "Projects" [ref=e710] [cursor=pointer]:
+          - /url: "#projects"
+        - generic [ref=e711]: ·
+        - link "Contact" [ref=e712] [cursor=pointer]:
+          - /url: "#contact"
+      - generic [ref=e713]:
+        - paragraph [ref=e714]:
+          - text: © 2025 Alejandro Ramirez. All rights reserved. | Built with
+          - img [ref=e715]: 
+          - text: for embedded systems
+        - paragraph [ref=e717]: Open to firmware development internships and collaboration opportunities
+  - generic:
+    - generic:
+      - button:
+        - img: 

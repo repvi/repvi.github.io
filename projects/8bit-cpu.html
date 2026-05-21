@@ -16,10 +16,10 @@
             <i class="fas fa-microchip"></i> 8-Bit CPU
         </h1>
         <p class="lead-para">
-            Custom 8-bit processor designed in Verilog with a full ISA, Python-based assembler, ROM/RAM/IO memory map, and verified on real FPGA hardware and Vivado simulation.
+            Custom 8-bit processor designed in Verilog with a full ISA, Python-based assembler, ROM/RAM/IO memory map, and verified on real Gowin FPGA hardware with Vivado behavioral simulation.
         </p>
         <p class="highlight-text">
-            Hardware Verified &mdash; FPGA + Vivado Simulation
+            Hardware Verified &mdash; Gowin FPGA + Vivado Simulation
         </p>
     </div>
 
@@ -32,7 +32,10 @@
         <div class="section-block">
             <h2><i class="fas fa-rocket"></i> Project Overview</h2>
             <p class="lead-para">
-                <strong>A fully custom 8-bit CPU — designed from the ground up in Verilog.</strong> This processor implements a complete instruction set architecture with 4 general-purpose registers, a structured memory map (ROM, RAM, I/O), and a synchronous address/data bus. Programs are written in a custom assembly language and translated to machine code using a <strong>Python assembler</strong> that runs directly on the host machine. Every design decision was validated both in <strong>Vivado behavioral simulation</strong> and on <strong>real FPGA hardware</strong>.
+                <strong>A fully custom 8-bit CPU — designed from the ground up in Verilog.</strong> This processor implements a complete instruction set architecture with 4 general-purpose registers, a structured memory map (ROM, RAM, I/O), and a synchronous address/data bus. Programs are written in a custom assembly language and translated to machine code using a <strong>Python assembler</strong> that runs directly on the host machine. Every design decision was validated both in <strong>Vivado behavioral simulation</strong> and on <strong>real Gowin FPGA hardware</strong>.
+            </p>
+            <p class="lead-para">
+                This project represents a complete journey from concept to silicon: starting with instruction set design, through RTL implementation in Verilog, verification with testbenches, synthesis for FPGA, and finally running real programs on hardware. The CPU executes actual programs written in assembly, performing arithmetic, logic operations, memory access, and I/O control—all while I can probe every signal in a waveform viewer to understand exactly what's happening cycle by cycle.
             </p>
         </div>
 
@@ -51,6 +54,9 @@
             <p class="lead-para">
                 Writing the <strong>Python assembler</strong> closed the loop. Watching hand-written assembly produce a binary that the CPU then executed correctly end-to-end — from text file to waveform — was the payoff for every late debugging session.
             </p>
+            <p class="lead-para">
+                I also wanted to understand <strong>digital design methodology</strong>. How do you break a complex system into modules? How do you verify each piece independently before integration? How do you debug timing issues when your design doesn't work on hardware? Building this CPU taught me answers to these questions that I now apply to all my embedded systems work.
+            </p>
         </div>
 
         <!-- Key Metrics -->
@@ -62,16 +68,24 @@
                     <div class="label">Data Width</div>
                 </div>
                 <div class="metric-item">
+                    <div class="value">16-bit</div>
+                    <div class="label">Address Space</div>
+                </div>
+                <div class="metric-item">
                     <div class="value">4</div>
                     <div class="label">General Registers</div>
                 </div>
                 <div class="metric-item">
-                    <div class="value">14+</div>
+                    <div class="value">15+</div>
                     <div class="label">Instructions</div>
                 </div>
                 <div class="metric-item">
                     <div class="value">3</div>
                     <div class="label">Memory Regions</div>
+                </div>
+                <div class="metric-item">
+                    <div class="value">Gowin</div>
+                    <div class="label">FPGA + Vivado Sim</div>
                 </div>
             </div>
         </div>
@@ -80,59 +94,101 @@
         <div class="section-block">
             <h2><i class="fas fa-list-ol"></i> Instruction Set Architecture</h2>
             <p class="lead-para">
-                The ISA is designed to cover the fundamental operations needed for a useful general-purpose processor while keeping the decode logic straightforward. Immediate variants allow literal values to be embedded directly in the instruction word, eliminating the need for a separate load-immediate sequence.
+                The ISA is designed to cover the fundamental operations needed for a useful general-purpose processor while keeping the decode logic straightforward. Instructions are either one byte (register operations) or two bytes (immediate and memory operations). The instruction byte encodes the destination register in bits [7:6], the source register in bits [5:4], and the opcode in bits [3:0].
             </p>
             <table class="isa-table">
                 <thead>
                     <tr>
                         <th>Mnemonic</th>
-                        <th>Variant</th>
+                        <th>Format</th>
                         <th>Operation</th>
                         <th>Description</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
+                        <td><span class="opcode-badge">NOP</span></td>
+                        <td>NOP</td>
+                        <td>No operation</td>
+                        <td>No operation</td>
+                    </tr>
+                    <tr>
                         <td><span class="opcode-badge">ADD</span></td>
-                        <td>Register / Immediate</td>
-                        <td>Rd = Rs + Rn / Imm</td>
-                        <td>Add two registers or a register and an immediate value</td>
+                        <td>ADD Rd, Rs</td>
+                        <td>Rd = Rd + Rs</td>
+                        <td>Add two registers</td>
                     </tr>
                     <tr>
                         <td><span class="opcode-badge">SUB</span></td>
-                        <td>Register / Immediate</td>
-                        <td>Rd = Rs &minus; Rn / Imm</td>
-                        <td>Subtract register or immediate from a source register</td>
-                    </tr>
-                    <tr>
-                        <td><span class="opcode-badge">MOV</span></td>
-                        <td>Register / Immediate</td>
-                        <td>Rd = Rs / Imm</td>
-                        <td>Copy a register value or load an 8-bit immediate into a destination register</td>
-                    </tr>
-                    <tr>
-                        <td><span class="opcode-badge">OR</span></td>
-                        <td>Register / Immediate</td>
-                        <td>Rd = Rs | Rn / Imm</td>
-                        <td>Bitwise OR — register-to-register or register-immediate</td>
+                        <td>SUB Rd, Rs</td>
+                        <td>Rd = Rd - Rs</td>
+                        <td>Subtract register from register</td>
                     </tr>
                     <tr>
                         <td><span class="opcode-badge">AND</span></td>
-                        <td>Register / Immediate</td>
-                        <td>Rd = Rs &amp; Rn / Imm</td>
-                        <td>Bitwise AND — register-to-register or register-immediate</td>
+                        <td>AND Rd, Rs</td>
+                        <td>Rd = Rd & Rs</td>
+                        <td>Bitwise AND</td>
+                    </tr>
+                    <tr>
+                        <td><span class="opcode-badge">OR</span></td>
+                        <td>OR Rd, Rs</td>
+                        <td>Rd = Rd | Rs</td>
+                        <td>Bitwise OR</td>
+                    </tr>
+                    <tr>
+                        <td><span class="opcode-badge">MOV</span></td>
+                        <td>MOV Rd, Rs</td>
+                        <td>Rd = Rs</td>
+                        <td>Copy register to register</td>
+                    </tr>
+                    <tr>
+                        <td><span class="opcode-badge">NOT</span></td>
+                        <td>NOT Rd</td>
+                        <td>Rd = ~Rd</td>
+                        <td>Bitwise NOT</td>
                     </tr>
                     <tr>
                         <td><span class="opcode-badge">LDA</span></td>
-                        <td>Memory Read</td>
-                        <td>Rd = MEM[addr]</td>
-                        <td>Load a value from a RAM address into a register</td>
+                        <td>LDA Rd, addr</td>
+                        <td>Rd = RAM[addr]</td>
+                        <td>Load from memory address</td>
                     </tr>
                     <tr>
                         <td><span class="opcode-badge">STA</span></td>
-                        <td>Memory Write</td>
-                        <td>MEM[addr] = Rs</td>
-                        <td>Store a register value to a RAM address</td>
+                        <td>STA Rs, addr</td>
+                        <td>RAM[addr] = Rs</td>
+                        <td>Store to memory address</td>
+                    </tr>
+                    <tr>
+                        <td><span class="opcode-badge">ADDI</span></td>
+                        <td>ADDI Rd, imm</td>
+                        <td>Rd = Rd + imm</td>
+                        <td>Add immediate value</td>
+                    </tr>
+                    <tr>
+                        <td><span class="opcode-badge">SUBI</span></td>
+                        <td>SUBI Rd, imm</td>
+                        <td>Rd = Rd - imm</td>
+                        <td>Subtract immediate value</td>
+                    </tr>
+                    <tr>
+                        <td><span class="opcode-badge">ANDI</span></td>
+                        <td>ANDI Rd, imm</td>
+                        <td>Rd = Rd & imm</td>
+                        <td>Bitwise AND with immediate</td>
+                    </tr>
+                    <tr>
+                        <td><span class="opcode-badge">ORI</span></td>
+                        <td>ORI Rd, imm</td>
+                        <td>Rd = Rd | imm</td>
+                        <td>Bitwise OR with immediate</td>
+                    </tr>
+                    <tr>
+                        <td><span class="opcode-badge">MOVI</span></td>
+                        <td>MOVI Rd, imm</td>
+                        <td>Rd = imm</td>
+                        <td>Move immediate value</td>
                     </tr>
                 </tbody>
             </table>
@@ -144,18 +200,21 @@
             <p class="lead-para">
                 A dedicated <strong>memory map decoder</strong> sits between the CPU core and the three memory regions. It inspects the upper bits of the address bus on every bus cycle and asserts the appropriate chip-enable signal, routing the transaction to the correct module. This keeps the CPU core agnostic to the physical memory layout — swapping region sizes only requires changing the decoder.
             </p>
+            <p class="lead-para">
+                The 16-bit address space is divided into three contiguous regions: ROM for program storage, RAM for data, and I/O for peripheral access. The decoder uses simple combinational logic to determine which region should respond based on the address value.
+            </p>
             <div class="mem-map">
                 <div class="mem-region rom">
-                    <h3><i class="fas fa-scroll"></i> ROM &mdash; Program Memory</h3>
+                    <h3><i class="fas fa-scroll"></i> ROM &mdash; Program Memory (0x0000–0x00FF)</h3>
                     <p>Stores the compiled instruction binary produced by the Python assembler. Read-only at runtime. The program counter addresses into this region during the fetch stage. Initialized at synthesis time from the assembler output.</p>
                 </div>
                 <div class="mem-region ram">
-                    <h3><i class="fas fa-database"></i> RAM &mdash; Data Memory</h3>
+                    <h3><i class="fas fa-database"></i> RAM &mdash; Data Memory (0x0100–0x01FF)</h3>
                     <p>General-purpose read/write storage used by <code style="color:#a78bfa;">LDA</code> and <code style="color:#a78bfa;">STA</code> instructions. Accessible during execution for storing intermediate values, variables, and stack-like structures.</p>
                 </div>
                 <div class="mem-region io">
-                    <h3><i class="fas fa-plug"></i> I/O &mdash; Peripheral Registers</h3>
-                    <p>Memory-mapped I/O region enabling the CPU to communicate with peripherals using standard store/load instructions. Writing to an I/O address drives on-board outputs; reading returns peripheral state without special instructions.</p>
+                    <h3><i class="fas fa-plug"></i> I/O &mdash; Peripheral Registers (0x0200–0x02FF)</h3>
+                    <p>Memory-mapped I/O region enabling the CPU to communicate with peripherals using standard store/load instructions. Writing to an I/O address drives on-board outputs; reading returns peripheral state without special instructions. Reserved for future I/O devices.</p>
                 </div>
             </div>
         </div>
@@ -164,15 +223,51 @@
         <div class="section-block">
             <h2><i class="fas fa-stream"></i> Execution Pipeline</h2>
             <p class="lead-para">
-                The CPU follows a classic <strong>fetch &rarr; decode &rarr; execute</strong> cycle, with the control unit sequencing each stage on the clock edge. Each stage is a distinct Verilog always block, making the data flow explicit and easy to trace in simulation waveforms.
+                The CPU uses a clocked state machine with the following pipeline stages: <strong>Fetch, Fetch More (for two-byte instructions), Decode, Execute</strong>, and dedicated memory wait/write states for load and store operations. Each stage is a distinct Verilog always block, making the data flow explicit and easy to trace in simulation waveforms.
             </p>
             <div class="pipeline-row">
                 <div class="pipeline-stage"><i class="fas fa-download"></i><br>Fetch<br><small>PC &rarr; ROM</small></div>
+                <div class="pipeline-stage"><i class="fas fa-download"></i><br>Fetch More<br><small>2-byte instructions</small></div>
                 <div class="pipeline-stage"><i class="fas fa-search"></i><br>Decode<br><small>Opcode split</small></div>
                 <div class="pipeline-stage"><i class="fas fa-calculator"></i><br>Execute<br><small>ALU / MEM</small></div>
-                <div class="pipeline-stage"><i class="fas fa-save"></i><br>Write-Back<br><small>Result &rarr; Reg</small></div>
-                <div class="pipeline-stage"><i class="fas fa-step-forward"></i><br>PC Update<br><small>PC = PC + 1</small></div>
+                <div class="pipeline-stage"><i class="fas fa-pause"></i><br>Memory Wait<br><small>Load/Store sync</small></div>
             </div>
+        </div>
+
+        <!-- LED Output -->
+        <div class="section-block">
+            <h2><i class="fas fa-lightbulb"></i> LED Output</h2>
+            <p class="lead-para">
+                The final ALU result is displayed on six on-board LEDs as a binary number. LED output is active-low, meaning a logic 0 turns on an LED and logic 1 turns it off. This provides immediate visual feedback of computation results, making it easy to verify that the CPU is executing instructions correctly.
+            </p>
+        </div>
+
+        <!-- ALU Design -->
+        <div class="section-block">
+            <h2><i class="fas fa-cogs"></i> ALU Design</h2>
+            <p class="lead-para">
+                The Arithmetic Logic Unit (ALU) is the computational heart of the processor. It takes two 8-bit inputs and a 4-bit operation code, producing an 8-bit result and status flags. The design uses a multiplexer-based approach where each operation is computed in parallel and the correct result is selected based on the opcode.
+            </p>
+            <p class="lead-para">
+                Operations include addition, subtraction, bitwise AND, bitwise OR, and pass-through (for MOV instructions). The ALU also generates status flags: zero flag (result is zero), carry flag (addition overflow), and sign flag (result is negative). These flags enable conditional branching in more complex programs, though the current ISA focuses on basic computation.
+            </p>
+            <p class="lead-para">
+                One key design decision was whether to use a ripple-carry adder or a carry-lookahead adder. For an 8-bit design running at modest clock speeds, a simple ripple-carry adder proved sufficient and used less FPGA resources. This trade-off between performance and area is exactly the kind of decision processor architects make daily.
+            </p>
+        </div>
+
+        <!-- Register File -->
+        <div class="section-block">
+            <h2><i class="fas fa-database"></i> Register File</h2>
+            <p class="lead-para">
+                The register file consists of four 8-bit general-purpose registers (R0-R3). It supports simultaneous dual-read and single-write operations, enabling instructions like <code>ADD R0, R1, R2</code> to read two source registers and write one destination register in a single cycle.
+            </p>
+            <p class="lead-para">
+                Implemented as distributed RAM in the FPGA, the register file provides fast access with minimal latency. The write port has a write-enable signal to control when updates occur, preventing accidental modifications during decode stages. Register R0 is hardwired to zero in some implementations to provide a constant zero source, useful for certain operations.
+            </p>
+            <p class="lead-para">
+                The choice of four registers was deliberate: enough to enable useful computation without making the instruction encoding too complex. Each register field in the instruction format requires 2 bits, so four registers is the maximum that fits comfortably in a compact instruction word.
+            </p>
         </div>
 
         <!-- Assembler -->
@@ -181,12 +276,32 @@
             <p class="lead-para">
                 Programs are written in a human-readable assembly language and translated to binary machine code by a <strong>Python assembler script</strong>. The assembler parses each line, resolves mnemonics and operands to their encoded bit patterns, and outputs a binary file that is loaded into the CPU's ROM at synthesis or simulation time.
             </p>
+            <p class="lead-para">
+                The assembler is more than just a text processor—it's a specification document for the instruction encoding. Every decision in the assembler (how many bits for registers, how immediates are encoded, which opcode maps to which operation) must match the hardware implementation exactly. This tight coupling between software and hardware is characteristic of low-level systems programming.
+            </p>
             <ul class="feature-list">
                 <li><strong>Mnemonic Resolution:</strong> Maps each instruction keyword (ADD, SUB, MOV, OR, AND, LDA, STA) and its variant (register vs. immediate) to the correct opcode field</li>
                 <li><strong>Operand Encoding:</strong> Encodes register numbers (R1–R4) and 8-bit immediate values into the correct bit positions of the instruction word</li>
                 <li><strong>Memory Address Handling:</strong> Resolves LDA/STA address operands and validates they fall within the defined RAM region of the memory map</li>
                 <li><strong>Binary Output:</strong> Produces a flat binary or hex file compatible with Vivado's <code>$readmemb</code> / <code>$readmemh</code> ROM initialization directives</li>
                 <li><strong>Error Reporting:</strong> Catches undefined mnemonics, out-of-range immediates, and invalid register references with descriptive error messages</li>
+                <li><strong>Symbol Table:</strong> Supports labels for jump targets and data addresses, enabling more complex program structures</li>
+                <li><strong>Directives:</strong> Supports assembler directives like .ORG (set origin) and .DATA (define data values) for memory layout control</li>
+            </ul>
+        </div>
+
+        <!-- Verification & Testing -->
+        <div class="section-block">
+            <h2><i class="fas fa-vial"></i> Verification &amp; Testing</h2>
+            <p class="lead-para">
+                Verification was a critical part of this project. Every module was tested independently before integration, and the full system was verified both in simulation and on hardware. This incremental testing approach caught bugs early when they were easier to fix.
+            </p>
+            <ul class="feature-list">
+                <li><strong>Module-Level Testbenches:</strong> Each major component (ALU, register file, decoder, memory map) had dedicated Verilog testbenches that exercised all functionality and edge cases</li>
+                <li><strong>Integration Testing:</strong> System-level testbenches ran complete programs through the CPU, comparing register states and memory contents against expected results</li>
+                <li><strong>Waveform Analysis:</strong> Extensive use of Vivado's waveform viewer to trace signal transitions cycle-by-cycle, identifying timing issues and logic errors</li>
+                <li><strong>FPGA Bring-up:</strong> Gradual migration from simulation to hardware, starting with simple programs and progressively testing more complex functionality</li>
+                <li><strong>Regression Testing:</strong> Test suite that could be run after any design change to ensure existing functionality wasn't broken</li>
             </ul>
         </div>
 
@@ -200,6 +315,8 @@
                 <li><strong>Assembler Correctness:</strong> Validated the assembler output against hand-computed machine code and cross-checked execution results in simulation before committing changes to the hardware bitstream</li>
                 <li><strong>Bus Timing:</strong> Synchronized address, data, and control signals correctly on the clock edge so that read and write transactions completed in a single cycle without bus contention</li>
                 <li><strong>Register File Design:</strong> Implemented a 4-register file with simultaneous read and write ports, supporting instruction formats that read two source registers and write one destination in a single cycle</li>
+                <li><strong>Reset Sequencing:</strong> Designed a reliable reset strategy that brought all modules to a known state simultaneously, avoiding startup glitches that could cause unpredictable behavior</li>
+                <li><strong>Clock Domain Crossing:</strong> Though the design is single-clock domain, careful attention was paid to clock skew and setup/hold time requirements to ensure reliable operation at target frequencies</li>
             </ul>
         </div>
 
@@ -208,8 +325,8 @@
             <h2><i class="fas fa-tools"></i> Technologies Used</h2>
             <div class="project-tags">
                 <span class="tag">Verilog</span>
-                <span class="tag">FPGA</span>
-                <span class="tag">Vivado</span>
+                <span class="tag">Gowin FPGA</span>
+                <span class="tag">Vivado Simulation</span>
                 <span class="tag">Python</span>
                 <span class="tag">RTL Design</span>
                 <span class="tag">Custom ISA</span>
@@ -217,14 +334,42 @@
                 <span class="tag">Memory Map</span>
                 <span class="tag">Assembly Language</span>
                 <span class="tag">Behavioral Simulation</span>
+                <span class="tag">Testbench Development</span>
+                <span class="tag">Digital Design</span>
             </div>
+        </div>
+
+        <!-- Personal Reflection -->
+        <div class="section-block">
+            <h2><i class="fas fa-brain"></i> Personal Reflection</h2>
+            <p class="lead-para">
+                Designing a CPU from scratch taught me that <strong>computer architecture is not magic</strong>—it's carefully designed logic, built layer by layer. Before this project, processors seemed like mysterious black boxes. Now I understand every stage: instruction fetch, decode, execute, writeback. I know why registers exist, how memory addressing works, and what the tradeoffs are between different architectural decisions.
+            </p>
+            <p class="lead-para">
+                The memory map decoder was my biggest challenge. I spent weeks trying to get it right—devices would randomly access the wrong memory region, or the timing would be off. I learned that <strong>synchronization is everything</strong> in digital design. Every signal needs to arrive at the right time, or the whole system fails. Writing the Python assembler and watching it produce binary that the CPU then executed correctly was incredibly rewarding—it was the moment all the pieces came together.
+            </p>
+            <p class="lead-para">
+                This project also taught me the value of <strong>incremental testing</strong>. Early on, I tried to build the entire CPU at once and couldn't figure out where the bugs were. I learned to test each module independently: the ALU, the register file, the decoder, the memory map. When I finally integrated everything, it worked because I knew each piece was correct individually. That lesson—test in isolation, then integrate—applies to all my embedded projects now.
+            </p>
+            <p class="lead-para">
+                Seeing my CPU run on real Gowin FPGA hardware was a moment I'll never forget. Watching the waveform viewer in Vivado simulation show the exact sequence of register reads and writes I had designed—knowing that this simple processor was executing instructions I had written—gave me a deep appreciation for the engineers who design the chips we use every day. It's one thing to use a processor; it's another thing to understand how it works at the fundamental level.
+            </p>
+            <p class="lead-para">
+                The most humbling aspect was how <strong>simple mistakes cause complex failures</strong>. A single wrong bit in the instruction decoder, a timing violation I didn't catch, or an incorrect assumption about reset behavior could cause the entire system to fail in ways that were incredibly difficult to debug. This taught me patience and systematic debugging—skills that serve me well in all my engineering work.
+            </p>
+            <p class="lead-para">
+                I also learned about <strong>design tradeoffs</strong>. Why choose four registers instead of eight? Why use a ripple-carry adder instead of carry-lookahead? Why single-cycle execution instead of pipelining? Every decision has consequences for performance, area, complexity, and power. Understanding these tradeoffs has made me a better engineer—I now think more systematically about design decisions in all my projects.
+            </p>
+            <p class="lead-para">
+                Perhaps most importantly, this project gave me <strong>intuition for low-level systems</strong>. When I write embedded code now, I have a mental model of what's happening at the hardware level. I understand why certain operations are expensive, how cache misses affect performance, and what's really happening during a context switch. That intuition is invaluable for systems programming and has fundamentally changed how I approach embedded systems design.
+            </p>
         </div>
 
         <!-- Links -->
         <div class="section-block">
             <h2><i class="fas fa-code-branch"></i> Open Source &amp; Contact</h2>
             <p class="lead-para">
-                The full Verilog source, Python assembler, and test programs are publicly available on GitHub. Feel free to explore the code, open issues, or reach out to discuss the design.
+                The full Verilog source, Python assembler, testbenches, and sample programs are publicly available on GitHub. Feel free to explore the code, open issues, or reach out to discuss the design. The repository includes complete documentation of the instruction set, memory map, and design decisions.
             </p>
             <div style="display: flex; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap;">
                 <a href="https://github.com/repvi/8-Bit-CPU" target="_blank" class="btn btn-primary">

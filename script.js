@@ -242,74 +242,45 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // ============================================
-    // Project Detail Overlay — loads project page via fetch
+    // Copy Email to Clipboard
     // ============================================
-    const overlay = document.getElementById('projectDetailOverlay');
-    const overlayContent = document.getElementById('overlayProjectContent');
-    const overlayClose = document.getElementById('overlayClose');
+    const copyEmailBtn = document.getElementById('copyEmailBtn');
+    const emailText = document.getElementById('emailText');
 
-    function openProjectDetail(url) {
-        if (!overlay || !overlayContent) return;
-
-        overlayContent.innerHTML = '<div class="overlay-loading"><i class="fas fa-circle-notch fa-spin"></i></div>';
-        overlay.classList.add('active');
-        document.body.style.overflow = 'hidden';
-
-        fetch(url)
-            .then(res => {
-                if (!res.ok) throw new Error('Failed to load project page');
-                return res.text();
-            })
-            .then(html => {
-                const parser = new DOMParser();
-                const doc = parser.parseFromString(html, 'text/html');
-                const content = doc.querySelector('.project-content');
-                const header = doc.querySelector('.project-header');
-
-                overlayContent.innerHTML = '';
-
-                if (header) {
-                    const headerClone = header.cloneNode(true);
-                    // Remove ::after pseudo-element issue by resetting position
-                    headerClone.style.paddingTop = '2rem';
-                    headerClone.style.paddingBottom = '2rem';
-                    overlayContent.appendChild(headerClone);
+    if (copyEmailBtn && emailText) {
+        copyEmailBtn.addEventListener('click', async () => {
+            const email = emailText.textContent.trim();
+            try {
+                await navigator.clipboard.writeText(email);
+                copyEmailBtn.classList.add('copied');
+                copyEmailBtn.innerHTML = '<i class="fas fa-check"></i>';
+                setTimeout(() => {
+                    copyEmailBtn.classList.remove('copied');
+                    copyEmailBtn.innerHTML = '<i class="fas fa-copy"></i>';
+                }, 2000);
+            } catch (err) {
+                // Fallback for older browsers
+                const textArea = document.createElement('textarea');
+                textArea.value = email;
+                textArea.style.position = 'fixed';
+                textArea.style.left = '-9999px';
+                document.body.appendChild(textArea);
+                textArea.select();
+                try {
+                    document.execCommand('copy');
+                    copyEmailBtn.classList.add('copied');
+                    copyEmailBtn.innerHTML = '<i class="fas fa-check"></i>';
+                    setTimeout(() => {
+                        copyEmailBtn.classList.remove('copied');
+                        copyEmailBtn.innerHTML = '<i class="fas fa-copy"></i>';
+                    }, 2000);
+                } catch (err) {
+                    console.error('Failed to copy email:', err);
                 }
-
-                if (content) {
-                    const contentClone = content.cloneNode(true);
-                    // Remove back buttons inside the overlay
-                    contentClone.querySelectorAll('.back-button').forEach(el => el.remove());
-                    overlayContent.appendChild(contentClone);
-                } else {
-                    overlayContent.innerHTML = '<p style="color:var(--text-secondary);padding:2rem;">Could not load project details.</p>';
-                }
-            })
-            .catch(() => {
-                overlayContent.innerHTML = '<p style="color:var(--text-secondary);padding:2rem;">Could not load project details.</p>';
-            });
-    }
-
-    function closeProjectDetail() {
-        if (overlay) {
-            overlay.classList.remove('active');
-            document.body.style.overflow = '';
-            setTimeout(() => { overlayContent.innerHTML = ''; }, 350);
-        }
-    }
-
-    if (overlayClose) overlayClose.addEventListener('click', closeProjectDetail);
-    if (overlay) overlay.addEventListener('click', (e) => { if (e.target === overlay) closeProjectDetail(); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeProjectDetail(); });
-
-    document.querySelectorAll('.btn-view-details').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            const url = btn.getAttribute('href');
-            if (url) openProjectDetail(url);
+                document.body.removeChild(textArea);
+            }
         });
-    });
+    }
 
     // ============================================
     // Lazy Image Fade-in

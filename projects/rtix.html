@@ -15,14 +15,14 @@
         <h1 class="my-heading">
             <i class="fas fa-microchip"></i> RTIX - Custom RTOS for ARM Architecture
         </h1>
-        <span class="proprietary-badge">
-            <i class="fas fa-lock"></i> Proprietary
+        <span class="proprietary-badge" style="background: rgba(201,169,110,0.18); border-color: rgba(201,169,110,0.4); color: var(--gold);">
+            <i class="fas fa-rocket"></i> Released March 2026
         </span>
         <p class="lead-para">
             Custom real-time operating system built from scratch for ARM Cortex-M processors. Features preemptive multitasking, priority-based scheduling, and efficient context switching.
         </p>
         <p class="highlight-text">
-            Expected Public Release: March 2026
+            Publicly Released: March 2026
         </p>
     </div>
 
@@ -34,7 +34,7 @@
         <div class="section-block">
             <h2><i class="fas fa-bullseye"></i> Project Overview</h2>
             <p class="lead-para">
-                <strong>Built from the ground up!</strong> A fully functional RTOS kernel designed specifically for ARM architecture, demonstrating deep understanding of low-level systems programming and real-time constraints. Currently in private development with public release planned for March 2026.
+                <strong>Built from the ground up!</strong> A fully functional RTOS kernel designed specifically for ARM architecture, demonstrating deep understanding of low-level systems programming and real-time constraints. <strong>Publicly released in March 2026</strong> and available on GitHub for use in embedded systems projects.
             </p>
         </div>
 
@@ -130,13 +130,29 @@
         </div>
 
         <div class="section-block">
+            <h2><i class="fas fa-brain"></i> Personal Reflection</h2>
+            <p class="lead-para">
+                Building RTIX changed how I think about embedded systems. Before this project, I used RTOS frameworks as black boxes—calling APIs, configuring tasks, but never understanding what happened under the hood. Now I know exactly how a context switch works, how the processor decides which task to run next, and what happens when an interrupt fires.
+            </p>
+            <p class="lead-para">
+                The most humbling moment was when I spent three days debugging a crash that turned out to be a single incorrect bit in the Program Status Register. I had written hundreds of lines of complex code, but one wrong bit in a 32-bit register brought the whole system down. That experience taught me <strong>attention to detail at the bit level</strong>—something I carry forward into every project now.
+            </p>
+            <p class="lead-para">
+                I also learned that <strong>simplicity is powerful</strong>. My early drafts of RTIX had features I thought were essential: complex memory protection, dynamic task creation, sophisticated scheduling algorithms. But as I tested on real hardware, I realized these features added complexity without proportional benefit. The final version is simpler but more reliable—sub-microsecond context switches with a kernel under 8KB. Sometimes the best engineering is about knowing what to leave out.
+            </p>
+            <p class="lead-para">
+                This project also taught me patience. There were times when I stared at gdb for hours, examining register states and memory dumps that made no sense, wondering if I'd ever get multitasking to work. But those moments of frustration made the breakthroughs more meaningful. When I finally saw two tasks seamlessly sharing the CPU with deterministic timing, I felt a sense of accomplishment I'd never experienced with high-level programming. That feeling—of making hardware do exactly what you want it to do—is what keeps me coming back to embedded systems.
+            </p>
+        </div>
+
+        <div class="section-block">
             <h2><i class="fas fa-envelope"></i> Get Involved</h2>
             <p class="lead-para">
-                RTIX is currently in private development. For early access, technical discussions, or collaboration opportunities, please get in touch.
+                RTIX is publicly released and available on GitHub. For technical discussions, collaboration opportunities, or to contribute to the project, please get in touch or open an issue on GitHub.
             </p>
             <div style="display: flex; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap;">
-                <a href="../index.html#contact" class="btn btn-primary">
-                    <i class="fas fa-lock"></i> Request Access
+                <a href="https://github.com/repvi/RTIX" target="_blank" class="btn btn-primary">
+                    <i class="fab fa-github"></i> View on GitHub
                 </a>
                 <a href="../index.html#contact" class="btn btn-outline">
                     <i class="fas fa-comments"></i> Technical Discussion

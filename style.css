@@ -84,43 +84,9 @@ body {
     position: relative;
 }
 
-/* Top gradient fade — creates soft edge between sections */
-.section-fade::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 120px;
-    background: linear-gradient(to bottom, var(--bg-primary), transparent);
-    pointer-events: none;
-    z-index: 1;
-}
-
-/* Bottom gradient fade */
-.section-fade::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 120px;
-    background: linear-gradient(to top, var(--bg-primary), transparent);
-    pointer-events: none;
-    z-index: 1;
-}
-
 /* Alternate section uses secondary bg */
 .section-alt {
     background: var(--bg-secondary);
-}
-
-.section-alt.section-fade::before {
-    background: linear-gradient(to bottom, var(--bg-secondary), transparent);
-}
-
-.section-alt.section-fade::after {
-    background: linear-gradient(to top, var(--bg-secondary), transparent);
 }
 
 /* ===== Typography ===== */
@@ -144,9 +110,9 @@ body {
 
 /* ===== Scroll Reveal ===== */
 .reveal {
-    opacity: 0;
-    transform: translateY(28px);
-    transition: opacity 0.8s var(--transition), transform 0.8s var(--transition);
+    opacity: 0.5;
+    transform: translateY(8px);
+    transition: opacity 0.4s var(--transition), transform 0.4s var(--transition);
 }
 
 .reveal.visible {
@@ -1596,5 +1562,323 @@ textarea:focus-visible {
     outline-offset: 3px;
 }
 
-/* Remove default link underlines that interfere */
-a { text-decoration: none; }
+/* Remove default link underlines that interfere
+a { text-decoration: none; color: inherit; }
+
+/* =============================
+   IMAGE PLACEHOLDERS
+   ============================= */
+.image-placeholder {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 220px;
+    border-radius: var(--radius);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    overflow: hidden;
+    isolation: isolate;
+    background:
+        radial-gradient(circle at 30% 20%, rgba(201, 169, 110, 0.10) 0%, transparent 45%),
+        radial-gradient(circle at 75% 85%, rgba(91, 143, 185, 0.08) 0%, transparent 50%),
+        linear-gradient(135deg, #181818 0%, #0f0f0f 100%);
+    color: var(--text-primary);
+}
+
+/* Subtle circuit / grid pattern overlay */
+.image-placeholder::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(201, 169, 110, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201, 169, 110, 0.06) 1px, transparent 1px);
+    background-size: 32px 32px;
+    background-position: center;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+    z-index: -1;
+    opacity: 0.6;
+}
+
+/* Soft inner glow */
+.image-placeholder::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.5);
+    pointer-events: none;
+    border-radius: inherit;
+    z-index: -1;
+}
+
+.image-placeholder i {
+    font-size: 3.25rem;
+    margin-bottom: 1.1rem;
+    color: var(--gold);
+    opacity: 0.92;
+    text-shadow: 0 0 28px rgba(201, 169, 110, 0.35);
+}
+
+.image-placeholder span {
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-primary);
+    max-width: 240px;
+    line-height: 1.45;
+}
+
+/* Thin gold accent line under the label */
+.image-placeholder span::after {
+    content: '';
+    display: block;
+    width: 36px;
+    height: 2px;
+    margin: 0.7rem auto 0;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0.7;
+}
+
+.hero-image .image-placeholder,
+.about-image .image-placeholder {
+    min-height: 300px;
+}
+
+.project-image .image-placeholder {
+    min-height: 280px;
+    border-radius: 0;
+}
+
+/* =============================
+   IMAGE ERROR HANDLING
+   ============================= */
+img {
+    background-color: var(--bg-card);
+}
+
+img[alt]:after {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--bg-card);
+    content: attr(alt);
+    text-align: center;
+    padding: 2rem;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* =============================
+   COPY BUTTON
+   ============================= */
+.contact-text {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.copy-btn {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    padding: 0.3rem 0.6rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all var(--transition);
+    font-size: 0.85rem;
+}
+
+.copy-btn:hover {
+    background: var(--bg-card-hover);
+    color: var(--gold);
+    border-color: var(--border-hover);
+}
+
+.copy-btn.copied {
+    background: var(--gold);
+    color: var(--bg-primary);
+    border-color: var(--gold);
+}
+
+/* =============================
+   STORY HOOKS
+   ============================= */
+.story-hook {
+    display: block;
+    margin-top: 0.5rem;
+    font-style: italic;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    border-left: 2px solid var(--gold-dim);
+    padding-left: 0.75rem;
+}
+
+/* =============================
+   MY JOURNEY SECTION
+   ============================= */
+.journey-content {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.journey-section {
+    margin-bottom: 4rem;
+}
+
+.journey-section:last-child {
+    margin-bottom: 0;
+}
+
+.journey-heading {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.journey-heading i {
+    font-size: 1.5rem;
+    opacity: 0.85;
+}
+
+.journey-text {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+}
+
+.journey-text:last-child {
+    margin-bottom: 0;
+}
+
+.journey-text strong {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+/* Challenge Cards */
+.challenge-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.challenge-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    transition: all var(--transition);
+}
+
+.challenge-card:hover {
+    border-color: var(--border-hover);
+    background: var(--bg-card-hover);
+    transform: translateY(-2px);
+}
+
+.challenge-card h4 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.challenge-card h4 i {
+    color: var(--gold);
+    font-size: 0.9rem;
+}
+
+.challenge-text {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+}
+
+.challenge-text strong {
+    color: var(--gold);
+    font-weight: 600;
+}
+
+/* Lessons Grid */
+.lessons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.lesson-item {
+    background: var(--bg-card);
+    border-left: 3px solid var(--gold);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    transition: all var(--transition);
+}
+
+.lesson-item:hover {
+    background: var(--bg-card-hover);
+    transform: translateX(4px);
+}
+
+.lesson-item h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.lesson-item h4 i {
+    color: #e74c3c;
+    font-size: 0.85rem;
+}
+
+.lesson-text {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+}
+
+.lesson-text strong {
+    color: var(--gold);
+    font-weight: 600;
+}
+
+/* Responsive for Journey Section */
+@media screen and (max-width: 768px) {
+    .challenge-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .lessons-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .journey-heading {
+        font-size: 1.5rem;
+    }
+}
+
+/* Remove default link underlines that interfere
+a { text-decoration: none; color: inherit; }
