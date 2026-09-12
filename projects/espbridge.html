@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MicroUSC - High-Performance UART Communication Protocol by Alejandro Ramirez">
+    <title>MicroUSC | Alejandro Ramirez</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/favicon-32x32.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../responsive.css">
+    <link rel="stylesheet" href="project-page.css">
+</head>
+<body>
+    <div class="project-header">
+        <h1 class="my-heading">
+            <i class="fas fa-exchange-alt"></i> MicroUSC
+        </h1>
+        <p class="lead-para">
+            Lightweight UART protocol (500+ cmds/sec). Cross-platform communication library for microcontrollers and computers.
+        </p>
+        <p class="highlight-text">
+            Fixed 4-byte binary frames &mdash; simple, predictable, reliable
+        </p>
+    </div>
+
+    <div class="project-content">
+        <a href="../index.html#projects" class="back-button">
+            <i class="fas fa-arrow-left"></i> Back to Portfolio
+        </a>
+
+        <div class="section-block">
+            <h2><i class="fas fa-rocket"></i> Project Overview</h2>
+            <p class="lead-para">
+                <strong>Lightning-fast inter-device communication!</strong> High-performance UART protocol enabling seamless communication between microcontrollers and computers.
+            </p>
+        </div>
+
+        <div class="section-block">
+            <h2><i class="fas fa-lightbulb"></i> Why I Built This</h2>
+            <p class="lead-para">
+                The purpose was simple: <strong>make device communication effortless</strong>. Too many projects struggle with unreliable UART communication or bloated protocols. I wanted a lightweight, binary protocol that just works—across all my projects and for other developers.
+            </p>
+            <p class="lead-para">
+                MicroUSC enables <strong>rapid prototyping and production deployment</strong> by providing a proven, reliable communication layer. Whether controlling an ESP32 from a Raspberry Pi or coordinating multiple microcontrollers, the protocol handles it with minimal overhead.
+            </p>
+            <p class="lead-para">
+                <strong>I was tired of reinventing the wheel.</strong> Every project needed device communication—Raspberry Pi talking to ESP32, STM32 controlling sensors, desktop apps managing hardware. But every time, I'd waste days debugging UART issues: garbled messages, timing problems, buffer overflows. Text-based protocols were easy to debug but wastefully slow. Binary protocols were fast but fragile. I needed something that combined the best of both worlds.
+            </p>
+            <p class="lead-para">
+                The solution came from understanding that <strong>simplicity is the ultimate reliability</strong>. Fixed 4-byte commands. No variable-length fields. No complex parsing. Every message has the same structure, making validation trivial and timing predictable. But simple doesn't mean stupid—I built in checksums, synchronization markers, and error recovery. The protocol detects corrupted packets, recovers from desynchronization, and reports errors gracefully.
+            </p>
+            <p class="lead-para">
+                That tradeoff—simplicity on the wire, robustness in the implementation—proved itself in practice. MicroUSC became my go-to solution across <strong>every project I build</strong>, because I know it won't let me down.
+            </p>
+        </div>
+
+        <div class="section-block">
+            <h2><i class="fas fa-exclamation-triangle"></i> Technical Challenges Solved</h2>
+            <p class="lead-para">
+                Creating a protocol that's both <strong>fast and bulletproof</strong> required careful engineering:
+            </p>
+            <ul class="feature-list">
+                <li><strong>Graceful Degradation:</strong> Built comprehensive error handling so communication continues even with noisy connections, partial packet loss, or timing issues</li>
+                <li><strong>Speed vs. Reliability:</strong> Achieved 500+ commands/sec while maintaining 99.9% success rate through optimized 4-byte binary format and validation</li>
+                <li><strong>Universal Compatibility:</strong> Designed protocol to work across ESP32, STM32, Arduino, Raspberry Pi, and desktop platforms without modification</li>
+                <li><strong>Memory Efficiency:</strong> Reduced footprint by 60% compared to text-based protocols—critical for resource-constrained microcontrollers</li>
+                <li><strong>Failure Recovery:</strong> Implemented automatic retry logic, packet validation, and synchronization recovery when communication drops</li>
+                <li><strong>Production Ready:</strong> Used in multiple real projects with graceful error handling ensuring system stability even when communication fails</li>
+            </ul>
+        </div>
+
+        <div class="section-block">
+            <h2><i class="fas fa-chart-line"></i> Performance Metrics</h2>
+            <div class="metrics-grid">
+                <div class="metric-item">
+                    <div class="value">500+/sec</div>
+                    <div class="label">Commands</div>
+                </div>
+                <div class="metric-item">
+                    <div class="value">&lt;1ms</div>
+                    <div class="label">Latency</div>
+                </div>
+                <div class="metric-item">
+                    <div class="value">99.9%</div>
+                    <div class="label">Reliability</div>
+                </div>
+                <div class="metric-item">
+                    <div class="value">&lt;2KB</div>
+                    <div class="label">RAM Footprint</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-block">
+            <h2><i class="fas fa-star"></i> Key Features</h2>
+            <ul class="feature-list">
+                <li>
+                    <strong>Blazing Fast:</strong> Process <span class="highlight-metric">500+ commands per second</span> with sub-millisecond latency for real-time control applications
+                </li>
+                <li>
+                    <strong>Rock Solid:</strong> <span class="highlight-metric">99.9% packet delivery</span> with built-in error detection and automatic recovery mechanisms
+                </li>
+                <li>
+                    <strong>Universal Compatibility:</strong> Works across <span class="highlight-metric">ESP32, STM32, Arduino, Raspberry Pi</span> and desktop platforms (Windows, Linux, macOS)
+                </li>
+                <li>
+                    <strong>Production Ready:</strong> <span class="highlight-metric">Fully documented</span> open-source library with examples for common integration scenarios
+                </li>
+                <li>
+                    <strong>Developer Friendly:</strong> Clean API with <span class="highlight-metric">comprehensive examples</span>, detailed documentation, and active community support
+                </li>
+                <li>
+                    <strong>Lightweight:</strong> Minimal resource footprint—<span class="highlight-metric">&lt;2KB RAM</span> on embedded targets, perfect for constrained systems
+                </li>
+                <li>
+                    <strong>Extensible:</strong> Modular architecture supports <span class="highlight-metric">custom commands</span>, binary data streaming, and protocol versioning
+                </li>
+            </ul>
+        </div>
+
+        <div class="section-block">
+            <h2><i class="fas fa-tools"></i> Technologies Used</h2>
+            <div class="project-tags">
+                <span class="tag">UART Protocol</span>
+                <span class="tag">ESP32</span>
+                <span class="tag">STM32</span>
+                <span class="tag">Python</span>
+                <span class="tag">C/C++</span>
+                <span class="tag">Cross-Platform</span>
+                <span class="tag">Real-Time</span>
+            </div>
+        </div>
+
+        <div class="section-block">
+            <h2><i class="fas fa-code-branch"></i> Open Source &amp; Documentation</h2>
+            <p class="lead-para">
+                MicroUSC is freely available with comprehensive documentation and examples. Perfect for robotics, IoT, industrial automation, and research projects.
+            </p>
+            <div style="display: flex; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap;">
+                <a href="https://github.com/repvi/MicroUSC" target="_blank" class="btn btn-primary">
+                    <i class="fab fa-github"></i> View on GitHub
+                </a>
+                <a href="../index.html#contact" class="btn btn-outline">
+                    <i class="fas fa-book"></i> Documentation
+                </a>
+                <a href="../index.html#contact" class="btn btn-outline">
+                    <i class="fas fa-comments"></i> Get Support
+                </a>
+            </div>
+        </div>
+
+        <a href="../index.html#projects" class="back-button" style="margin-top: 2rem;">
+            <i class="fas fa-arrow-left"></i> Back to Portfolio
+        </a>
+    </div>
+
+    <script src="../script.js"></script>
+</body>
+</html>

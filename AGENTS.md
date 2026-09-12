@@ -11,10 +11,10 @@ in `index.html` never breaks image references.
 | Project          | Image path                                       | Status      |
 | ---------------- | ------------------------------------------------ | ----------- |
 | 8-Bit CPU        | `assets/images/projects/8bit-cpu.jpg`            | ✅ present   |
-| RTIX RTOS        | `assets/images/projects/rtix.jpg`                | ⚠️ missing (placeholder shown) |
-| FPR (mesh card)  | `assets/images/projects/fpr-mesh.jpg`            | ⚠️ missing (placeholder shown) |
+| RTIX RTOS        | `assets/images/projects/rtix.jpg`                | ⚠️ missing (diagram placeholder shown) |
+| FPR              | `assets/images/projects/fpr.jpg`                 | ✅ present   |
 | Raminox          | `assets/images/projects/raminox.jpg`             | ✅ present   |
-| FPR (protocol)   | `assets/images/projects/fpr.jpg`                 | ✅ present   |
+| MicroUSC         | `assets/images/projects/microusc.jpg`            | ⚠️ missing (diagram placeholder shown) |
 | RetePulse / IoT  | `assets/images/projects/retepulse.jpg`           | ✅ present   |
 
 ### Other site images

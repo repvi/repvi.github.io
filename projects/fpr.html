@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="FPR - Fast Peer Router: Enterprise mesh networking for ESP32 by Alejandro Ramirez">
     <title>FPR - Fast Peer Router | Alejandro Ramirez</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/favicon-32x32.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
     <link rel="stylesheet" href="../style.css">
     <link rel="stylesheet" href="../responsive.css">
@@ -53,7 +54,7 @@
                 <strong>The journey started with a problem:</strong> I was working on multiple IoT projects that needed devices to talk to each other without relying on WiFi infrastructure. ESP-NOW was perfect—fast, efficient, low-power—but it lacked the security features needed for real deployments. I could have used a proprietary solution, but that felt wrong. The community deserves open tools that are both powerful and secure.
             </p>
             <p class="lead-para">
-                So I dove deep into ESP-NOW's internals, studying how devices discover each other, how messages are routed, and where the security gaps were. The breakthrough came when I realized I could layer a secure handshake protocol on top without sacrificing performance. It took weeks of experimentation—balancing encryption overhead against latency requirements, designing packet formats that wouldn't fragment, implementing peer management that scales gracefully. But seeing 150+ developers clone the repository every week? That validation makes every late night worth it.
+                So I dove deep into ESP-NOW's internals, studying how devices discover each other, how messages are routed, and where the security gaps were. The breakthrough came when I realized I could layer a secure handshake protocol on top without sacrificing performance. It took weeks of experimentation—balancing encryption overhead against latency requirements, designing packet formats that wouldn't fragment, implementing peer management that scales gracefully. Getting encrypted multi-hop routing to work reliably on real hardware made every late night worth it.
             </p>
             <p class="lead-para">
                 The project builds on ESP-IDF framework with ESP-NOW protocol, adding sophisticated networking patterns that mimic WiFi behavior. Devices have MAC-like identifiers, support broadcast and unicast messaging, handle network topology changes, and maintain security contexts. It's WiFi-like behavior without WiFi infrastructure.
@@ -181,7 +182,7 @@
                 The ESP-IDF integration was surprisingly challenging. I had to work within the ESP-IDF framework structure while building WiFi-like abstractions on top of ESP-NOW. There were times when framework updates broke my integration, or my modifications didn't follow ESP-IDF conventions. I learned to <strong>build clean abstraction layers</strong> that minimize coupling to the underlying framework. This made the integration more maintainable and easier to update.
             </p>
             <p class="lead-para">
-                The rapid adoption—150+ clones per week—was both exciting and terrifying. Exciting because it meant people found value in what I built. Terrifying because it meant bugs would affect real projects quickly. I learned to <strong>respond fast to issues</strong>. When someone reported a problem, I'd drop everything to fix it. That responsiveness built trust in the community and helped FPR improve rapidly.
+                Releasing FPR publicly was both exciting and terrifying—other people's projects would depend on my code, which meant bugs would affect real deployments quickly. I learned to <strong>respond fast to issues</strong>. When someone reported a problem, I'd drop everything to fix it. That responsiveness built trust in the community and helped FPR improve rapidly.
             </p>
             <p class="lead-para">
                 I also learned that <strong>open source requires different thinking</strong> than proprietary code. When you're building for yourself, you can make assumptions and take shortcuts. When you're building for others, you need to document everything, handle edge cases you'd never encounter, and design for extensibility. The open source nature of FPR forced me to be more thoughtful about design decisions and more thorough in my testing.

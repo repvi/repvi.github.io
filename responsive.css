@@ -176,12 +176,6 @@
         gap: 0.75rem;
     }
 
-    /* Section fades — reduce height on smaller screens */
-    .section-fade::before,
-    .section-fade::after {
-        height: 80px;
-    }
-
     /* Overlay */
     .overlay-content {
         width: 100%;
@@ -365,11 +359,6 @@
         background: white;
         color: black;
     }
-
-    .section-fade::before,
-    .section-fade::after {
-        display: none;
-    }
 }
 
 /* Reduced Motion */
@@ -382,9 +371,10 @@
 
     html { scroll-behavior: auto; }
 
-    .reveal {
-        opacity: 1;
-        transform: none;
+    .reveal,
+    .js .reveal {
+        opacity: 1 !important;
+        transform: none !important;
     }
 }
 
