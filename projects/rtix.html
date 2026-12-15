@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="RTIX - Custom Real-Time Operating System for ARM Cortex-M processors by Alejandro Ramirez">
-    <title>RTIX - Custom RTOS | Alejandro Ramirez</title>
+    <meta name="description" content="RTIX — Custom RTOS Kernel - Alejandro Ramirez embedded systems project">
+    <title>RTIX — Custom RTOS Kernel | Alejandro Ramirez</title>
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/favicon-32x32.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
     <link rel="stylesheet" href="../style.css">
@@ -14,16 +14,13 @@
 <body>
     <div class="project-header">
         <h1 class="my-heading">
-            <i class="fas fa-microchip"></i> RTIX - Custom RTOS for ARM Architecture
+            <i class="fas fa-layer-group"></i> RTIX — Custom RTOS Kernel
         </h1>
-        <span class="proprietary-badge" style="background: rgba(201,169,110,0.18); border-color: rgba(201,169,110,0.4); color: var(--gold);">
-            <i class="fas fa-rocket"></i> Released March 2026
-        </span>
         <p class="lead-para">
-            Custom real-time operating system built from scratch for ARM Cortex-M processors. Features preemptive multitasking, priority-based scheduling, and efficient context switching.
+            Custom ARM Cortex-M real-time kernel written in C and assembly.
         </p>
         <p class="highlight-text">
-            Publicly Released: March 2026
+            Priority-aware scheduling, task isolation primitives, and hand-written context switching
         </p>
     </div>
 
@@ -32,137 +29,73 @@
             <i class="fas fa-arrow-left"></i> Back to Portfolio
         </a>
 
+
         <div class="section-block">
-            <h2><i class="fas fa-bullseye"></i> Project Overview</h2>
+            <h2><i class="fas fa-rocket"></i> Project Overview</h2>
             <p class="lead-para">
-                <strong>Built from the ground up!</strong> A fully functional RTOS kernel designed specifically for ARM architecture, demonstrating deep understanding of low-level systems programming and real-time constraints. <strong>Publicly released in March 2026</strong> and available on GitHub for use in embedded systems projects.
+                RTIX is a custom RTOS kernel focused on understanding the machinery that commercial kernels hide: task creation, ready queues, blocking, delayed wakeups, context switching, syscall entry, and deterministic memory allocation.
+            </p>
+            <p class="lead-para">
+                The repository is organized as a real kernel rather than a demo loop: scheduler, task-control-block management, synchronization, memory pools, platform code, CMSIS integration, linker files, and an STM32H755 CM7 example.
             </p>
         </div>
 
         <div class="section-block">
-            <h2><i class="fas fa-lightbulb"></i> Why I Built This</h2>
-            <p class="lead-para">
-                Building an RTOS from scratch is the ultimate test of embedded systems knowledge. I wanted to deeply understand how operating systems work at the <strong>bare-metal level</strong>—from context switching to interrupt handling—rather than just using existing RTOS frameworks.
-            </p>
-            <p class="lead-para">
-                This project pushes the boundaries of what's possible on ARM Cortex-M microcontrollers, implementing features typically found in larger operating systems while maintaining the <strong>real-time guarantees</strong> critical for embedded applications.
-            </p>
-            <p class="lead-para">
-                <strong>The challenge was brutal from day one.</strong> Bare-metal ARM development means there's nothing beneath you—no libraries, no frameworks, no safety net. Just you, the processor, and a 1,000+ page ARM architecture manual. I started by hand-coding the boot sequence in assembly, setting up the stack pointer, initializing the vector table, and jumping into C. Sounds simple, but one wrong instruction and the chip just... sits there. Silent. No error messages. No debugger output. Just dead silicon.
-            </p>
-            <p class="lead-para">
-                Context switching was the real beast. I spent days poring over ARM documentation, understanding how to save and restore register states, manipulate the Program Status Register, and handle different execution modes. Every instruction matters when you're aiming for sub-microsecond switches. I wrote, tested, and rewrote the assembly code dozens of times, using a logic analyzer to measure actual timing. When I finally got preemptive multitasking working—watching multiple tasks seamlessly share the CPU with deterministic timing—it felt like magic. But it wasn't magic. It was understanding the architecture at a level most developers never need to reach.
-            </p>
+            <h2><i class="fas fa-sitemap"></i> Kernel Architecture</h2>
+<ul class="feature-list">
+                <li><strong>Priority-aware scheduler:</strong> per-priority ready queues with a bitmap fast path for selecting the highest-priority runnable task.</li>
+                <li><strong>Task lifecycle:</strong> creation, deletion, yield, delay, block/unblock, current-task query, and start/stop controls through public scheduler APIs.</li>
+                <li><strong>Task-control blocks:</strong> explicit state, priority, stack ownership, user data, and debug support rather than hidden globals.</li>
+                <li><strong>System-call boundary:</strong> unprivileged code requests kernel services through Cortex-M <code>SVC</code> entries instead of freely touching scheduler internals.</li>
+                <li><strong>Memory management:</strong> fixed-size pool allocator designed for deterministic allocation behavior and reduced heap fragmentation.</li>
+                <li><strong>Synchronization:</strong> binary/counting semaphore API, with mutex and queue interfaces scaffolded for continued development.</li>
+            </ul>
         </div>
 
         <div class="section-block">
-            <h2><i class="fas fa-exclamation-triangle"></i> Technical Challenges Solved</h2>
-            <p class="lead-para">
-                The <strong>bare-metal environment</strong> presents challenges that don't exist in application-level programming. There's no operating system beneath you, no standard library, no safety net—just you, the processor, and a thousand-page architecture manual.
-            </p>
-            <p class="lead-para">
-                <strong>Assembly-level programming was non-negotiable.</strong> Context switching, interrupt vectors, and stack management all had to be hand-coded in ARM assembly. I couldn't rely on C compilers to get this right—the timing was too critical, the register manipulation too precise. Every instruction had to be counted, every cycle accounted for. One wrong instruction in the context switch routine and tasks would corrupt each other's memory, causing crashes that were impossible to debug without hardware trace tools.
-            </p>
-            <p class="lead-para">
-                <strong>ARM architecture mastery became essential.</strong> I spent weeks studying the official ARM Cortex-M documentation, understanding exception handling, register banks, and the memory protection unit. The ARM architecture has subtle behaviors that only become apparent at the bare-metal level—like how the processor switches between thread and handler mode, or how the program status register affects instruction execution. These details don't matter when you're writing application code, but they're everything when you're writing the kernel itself.
-            </p>
-            <p class="lead-para">
-                <strong>Deterministic timing was the hardest constraint.</strong> Real-time systems require predictable behavior—a context switch must complete in the same amount of time every time, regardless of what tasks are running. I achieved sub-microsecond context switches through instruction-level optimization, understanding how the CPU pipeline works, and carefully choosing which registers to save and restore. I used a logic analyzer to measure actual timing on hardware, iterating on the assembly code until the timing was consistent and fast enough for real-time constraints.
-            </p>
-            <p class="lead-para">
-                <strong>Memory management required a completely different approach.</strong> In real-time systems, you can't use dynamic memory allocation with malloc and free—fragmentation will eventually cause allocation failures, and you can't predict how long allocation will take. I created a custom allocator with fixed-size pools and predictable timing. Every allocation takes the same amount of time, and there's no fragmentation. It's less flexible than general-purpose allocators, but it's deterministic—which is what matters in real-time systems.
-            </p>
-            <p class="lead-para">
-                <strong>Priority inversion was a subtle but critical problem.</strong> When a low-priority task holds a mutex that a high-priority task needs, the high-priority task gets blocked by the low-priority one—which violates real-time scheduling guarantees. I implemented priority inheritance: when a high-priority task blocks on a mutex held by a low-priority task, the low-priority task temporarily inherits the high priority. This ensures the high-priority task can run as soon as possible. It's a classic real-time systems problem, and implementing it correctly required deep understanding of both the scheduler and the synchronization primitives.
-            </p>
+            <h2><i class="fas fa-microchip"></i> Cortex-M Port</h2>
+<ul class="feature-list">
+                <li><strong>PendSV context switching:</strong> hand-written assembly saves and restores <code>r4-r11</code> around hardware-stacked exception frames.</li>
+                <li><strong>Floating-point awareness:</strong> optional lazy-stacking-aware save/restore of <code>s16-s31</code> when FP context is active.</li>
+                <li><strong>Interrupt hygiene:</strong> PendSV is assigned the lowest NVIC priority so context switching does not preempt real-time interrupt work.</li>
+                <li><strong>PSP/MSP split:</strong> tasks execute on the process stack while privileged exception handling uses the main stack.</li>
+                <li><strong>STM32H755 example:</strong> startup assembly, linker scripts, CMSIS integration, and CMake presets target a real dual-core STM32H755 MCU.</li>
+            </ul>
         </div>
 
         <div class="section-block">
-            <h2><i class="fas fa-chart-line"></i> Performance Metrics</h2>
-            <div class="metrics-grid">
-                <div class="metric-item">
-                    <div class="value">&lt;1&mu;s</div>
-                    <div class="label">Context Switch</div>
-                </div>
-                <div class="metric-item">
-                    <div class="value">Preemptive</div>
-                    <div class="label">Scheduler</div>
-                </div>
-                <div class="metric-item">
-                    <div class="value">&lt;8KB</div>
-                    <div class="label">Kernel Size</div>
-                </div>
-                <div class="metric-item">
-                    <div class="value">ARM</div>
-                    <div class="label">Architecture</div>
-                </div>
-            </div>
-        </div>
-
-        <div class="section-block">
-            <h2><i class="fas fa-star"></i> Core Features</h2>
+            <h2><i class="fas fa-compass"></i> Engineering Decisions</h2>
             <p class="lead-para">
-                <strong>Preemptive multitasking is the heart of RTIX.</strong> The scheduler uses priority-based algorithms to decide which task should run at any given moment, and it can interrupt lower-priority tasks when higher-priority ones become ready. What makes this challenging is the context switch—it has to happen in <span class="highlight-metric">sub-microsecond time</span> to maintain real-time guarantees. The scheduler saves the current task's register state, switches stacks, and restores the new task's state—all in hand-optimized assembly. The result is deterministic performance: you can calculate exactly when each task will run, which is essential for real-time systems like motor control or signal processing.
+                The design favors explicit kernel boundaries over convenience. Public scheduler calls check privilege before entering critical operations; memory allocation is centralized behind a pool API; and platform-specific behavior is isolated under <code>platform/cortex-m</code> rather than scattered through the scheduler.
             </p>
             <p class="lead-para">
-                <strong>ARM-native optimization gives RTIX its performance edge.</strong> Instead of writing portable C code and hoping the compiler optimizes it well, I wrote critical routines directly in ARM assembly, leveraging specific Cortex-M features like the automatic stacking of registers on interrupt entry. The context switch routine uses the processor's hardware support for task switching, avoiding unnecessary memory accesses. The interrupt handlers use the NVIC (Nested Vectored Interrupt Controller) for minimal latency. This architecture-specific optimization is what enables <span class="highlight-metric">sub-microsecond context switches</span>—you can't achieve this with generic C code alone.
-            </p>
-            <p class="lead-para">
-                <strong>The lightweight kernel design makes RTIX practical for resource-constrained systems.</strong> The entire kernel fits in <span class="highlight-metric">less than 8KB</span> of flash memory, which means it can run on microcontrollers with limited storage. I achieved this by carefully selecting which features to include and avoiding bloat. There's no dynamic memory allocation in the kernel itself, no complex configuration system, no unnecessary abstraction layers. Every byte of code serves a purpose. This minimal footprint means RTIX can run on low-cost ARM Cortex-M0+ chips while still providing full RTOS capabilities.
-            </p>
-            <p class="lead-para">
-                <strong>Task management provides the flexibility needed for real applications.</strong> Tasks can be created dynamically at runtime, deleted when no longer needed, and have their priorities adjusted based on system conditions. The scheduler uses efficient algorithms to manage the ready queue—O(1) for most operations—so adding more tasks doesn't slow down the system. This is important for applications that need to spawn tasks based on external events, like creating a new processing task when a network connection is established. The task management system also tracks task states (running, ready, blocked, suspended) and provides APIs for querying task status, which is essential for debugging and monitoring.
-            </p>
-            <p class="lead-para">
-                <strong>Synchronization primitives enable safe communication between tasks.</strong> RTIX provides semaphores for counting resources, mutexes for mutual exclusion, and event flags for signaling conditions. These primitives are <span class="highlight-metric">thread-safe</span> and integrate with the scheduler—when a task blocks on a semaphore, the scheduler automatically switches to another task. The mutex implementation includes priority inheritance to prevent priority inversion, which is critical for real-time systems. These primitives are implemented efficiently in assembly to minimize overhead, so synchronization doesn't become a bottleneck.
-            </p>
-            <p class="lead-para">
-                <strong>Interrupt handling is designed for minimal jitter and deterministic response.</strong> When an interrupt fires, RTIX saves the current task's state, runs the interrupt service routine (ISR), and then restores the task state—all with predictable timing. The ISR processing is optimized to be as fast as possible, with critical sections kept minimal. Interrupts can be nested, so high-priority interrupts can preempt lower-priority ones. The integration between interrupts and the scheduler is seamless: an ISR can signal a semaphore to wake a waiting task, and the scheduler will run that task immediately after the ISR completes. This enables event-driven real-time systems where external triggers (like sensor data arriving) can trigger immediate processing.
-            </p>
-            <p class="lead-para">
-                <strong>The custom memory allocator is designed specifically for real-time constraints.</strong> Unlike general-purpose allocators that can have unpredictable timing and fragmentation issues, RTIX's allocator uses fixed-size memory pools with <span class="highlight-metric">predictable allocation times</span>. Each pool contains blocks of a specific size, and allocation is just a matter of popping a block from a free list. Deallocation returns the block to the free list. There's no fragmentation because blocks are always returned to their original pool, and allocation time is constant regardless of system state. This predictability is essential for real-time systems, where you can't afford a malloc call to suddenly take milliseconds because of memory fragmentation.
+                That makes RTIX useful as a portfolio artifact even while parts are still evolving: it demonstrates the actual low-level mechanics of embedded operating systems, not just application-level use of an existing RTOS.
             </p>
         </div>
 
         <div class="section-block">
             <h2><i class="fas fa-tools"></i> Technologies Used</h2>
             <div class="project-tags">
+                <span class="tag">C</span>
+                <span class="tag">ARM Assembly</span>
+                <span class="tag">Cortex-M</span>
+                <span class="tag">STM32H755</span>
+                <span class="tag">PendSV</span>
+                <span class="tag">SVC</span>
                 <span class="tag">RTOS</span>
-                <span class="tag">ARM Cortex-M</span>
-                <span class="tag">C/Assembly</span>
-                <span class="tag">Preemptive Kernel</span>
-                <span class="tag">Low Latency</span>
-                <span class="tag">Embedded Systems</span>
+                <span class="tag">CMake</span>
+                <span class="tag">Memory Pools</span>
             </div>
         </div>
 
         <div class="section-block">
-            <h2><i class="fas fa-brain"></i> Personal Reflection</h2>
-            <p class="lead-para">
-                Building RTIX changed how I think about embedded systems. Before this project, I used RTOS frameworks as black boxes—calling APIs, configuring tasks, but never understanding what happened under the hood. Now I know exactly how a context switch works, how the processor decides which task to run next, and what happens when an interrupt fires.
-            </p>
-            <p class="lead-para">
-                The most humbling moment was when I spent three days debugging a crash that turned out to be a single incorrect bit in the Program Status Register. I had written hundreds of lines of complex code, but one wrong bit in a 32-bit register brought the whole system down. That experience taught me <strong>attention to detail at the bit level</strong>—something I carry forward into every project now.
-            </p>
-            <p class="lead-para">
-                I also learned that <strong>simplicity is powerful</strong>. My early drafts of RTIX had features I thought were essential: complex memory protection, dynamic task creation, sophisticated scheduling algorithms. But as I tested on real hardware, I realized these features added complexity without proportional benefit. The final version is simpler but more reliable—sub-microsecond context switches with a kernel under 8KB. Sometimes the best engineering is about knowing what to leave out.
-            </p>
-            <p class="lead-para">
-                This project also taught me patience. There were times when I stared at gdb for hours, examining register states and memory dumps that made no sense, wondering if I'd ever get multitasking to work. But those moments of frustration made the breakthroughs more meaningful. When I finally saw two tasks seamlessly sharing the CPU with deterministic timing, I felt a sense of accomplishment I'd never experienced with high-level programming. That feeling—of making hardware do exactly what you want it to do—is what keeps me coming back to embedded systems.
-            </p>
-        </div>
-
-        <div class="section-block">
-            <h2><i class="fas fa-envelope"></i> Get Involved</h2>
-            <p class="lead-para">
-                RTIX is publicly released and available on GitHub. For technical discussions, collaboration opportunities, or to contribute to the project, please get in touch or open an issue on GitHub.
-            </p>
+            <h2><i class="fas fa-code-branch"></i> Source and Documentation</h2>
             <div style="display: flex; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap;">
                 <a href="https://github.com/repvi/RTIX" target="_blank" class="btn btn-primary">
                     <i class="fab fa-github"></i> View on GitHub
                 </a>
-                <a href="../index.html#contact" class="btn btn-outline">
-                    <i class="fas fa-comments"></i> Technical Discussion
+                <a href="../index.html#projects" class="btn btn-outline">
+                    <i class="fas fa-arrow-left"></i> Back to Projects
                 </a>
             </div>
         </div>

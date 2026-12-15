@@ -60,7 +60,7 @@ Each project has a detail page in `projects/`:
 | Raminox      | `projects/raminox.html`      | (proprietary)                                    |
 | MicroUSC     | `projects/espbridge.html`    | https://github.com/repvi/MicroUSC                |
 | RetePulse    | `projects/iot-automation.html` | https://github.com/repvi/RetePulse / RetePulse-Connect |
-| STM32 Oscilloscope | `projects/stm32-oscilloscope.html` | (private/project writeup) |
+| STM32 Oscilloscope | `projects/stm32-oscilloscope.html` | https://github.com/repvi/STM32H755ZIx-Oscilloscope |
 
 > Note: `espbridge.html` is the historical filename for the MicroUSC/UART
 > protocol page. Renaming it would require updating the link in `index.html`.

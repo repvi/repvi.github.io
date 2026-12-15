@@ -3,7 +3,7 @@
 
 .project-header {
     background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
-    padding: 8rem 2rem 4rem;
+    padding: 4rem 2rem 3rem;
     text-align: center;
     border-bottom: 1px solid var(--border);
     position: relative;
@@ -15,7 +15,7 @@
     bottom: 0;
     left: 0;
     right: 0;
-    height: 80px;
+    height: 40px;
     background: linear-gradient(to bottom, transparent, var(--bg-primary));
     pointer-events: none;
 }
@@ -497,4 +497,14 @@ body {
 
 .timeline-body a:hover {
     text-decoration: underline;
+}
+
+.section-block code {
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 0.08rem 0.32rem;
 }

@@ -21,14 +21,14 @@
 
     --bg-primary: #0f0f0f;
     --bg-secondary: #161616;
-    --bg-card: rgba(255, 255, 255, 0.045);
-    --bg-card-hover: rgba(255, 255, 255, 0.07);
+    --bg-card: rgba(255, 255, 255, 0.055);
+    --bg-card-hover: rgba(255, 255, 255, 0.08);
 
-    --text-primary: #e8e4de;
-    --text-secondary: #b0aca5;
-    --text-muted: #8f8a83;
+    --text-primary: #ece8e1;
+    --text-secondary: #c0bbb3;
+    --text-muted: #a09a92;
 
-    --border: rgba(255, 255, 255, 0.1);
+    --border: rgba(255, 255, 255, 0.14);
     --border-hover: rgba(201, 169, 110, 0.3);
 
     --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -887,6 +887,17 @@ body {
     color: var(--text-secondary);
     line-height: 1.7;
     font-size: 0.93rem;
+}
+
+
+.project-description code {
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 0.08rem 0.32rem;
 }
 
 .project-note strong { color: var(--text-primary); }

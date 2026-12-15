@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="STM32 digital oscilloscope firmware project by Alejandro Ramirez">
-    <title>STM32 Digital Oscilloscope | Alejandro Ramirez</title>
+    <meta name="description" content="STM32H755 Digital Oscilloscope - Alejandro Ramirez embedded systems project">
+    <title>STM32H755 Digital Oscilloscope | Alejandro Ramirez</title>
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/favicon-32x32.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
     <link rel="stylesheet" href="../style.css">
@@ -14,10 +14,13 @@
 <body>
     <div class="project-header">
         <h1 class="my-heading">
-            <i class="fas fa-wave-square"></i> STM32 Digital Oscilloscope
+            <i class="fas fa-wave-square"></i> STM32H755 Digital Oscilloscope
         </h1>
         <p class="lead-para">
-            Embedded signal acquisition project combining an analog front end, DMA-based ADC capture, SPI display output, and UART control.
+            Timer-triggered ADC capture and waveform display firmware on STM32H755.
+        </p>
+        <p class="highlight-text">
+            Circular DMA acquisition, SPI display output, cache-aware transfers, and embedded debugging
         </p>
     </div>
 
@@ -26,56 +29,76 @@
             <i class="fas fa-arrow-left"></i> Back to Portfolio
         </a>
 
+
         <div class="section-block">
             <h2><i class="fas fa-rocket"></i> Project Overview</h2>
             <p class="lead-para">
-                This project implements a compact digital oscilloscope around an STM32 microcontroller. It integrates an analog front end with ADC firmware, synchronizes sampling, renders digitized waveforms on an SPI display, and keeps a UART console responsive for user commands.
+                This project implements the firmware foundation for a digital oscilloscope on the STM32H755. It combines timer-triggered ADC sampling, circular DMA capture, waveform rendering, and an ILI9486 SPI display.
             </p>
             <p class="lead-para">
-                The goal was to understand the complete measurement path: signal conditioning, sampling, data movement, waveform rendering, and validation against real bench equipment.
+                The repository is valuable because it exposes real embedded-system concerns: sampling clocks, DMA interrupts, cache coherence, software-controlled chip select, SPI transfer completion, and the split between acquisition and presentation.
             </p>
         </div>
 
         <div class="section-block">
-            <h2><i class="fas fa-wave-square"></i> Signal Path</h2>
-            <ul class="feature-list">
-                <li><strong>Analog front end:</strong> Conditions input signals before conversion so the ADC sees a usable voltage range.</li>
-                <li><strong>SPICE simulation:</strong> The signal-conditioning front end was simulated before firmware integration.</li>
-                <li><strong>STM32 ADC capture:</strong> Firmware synchronizes sampling and moves samples efficiently through the capture pipeline.</li>
-                <li><strong>DMA-based data movement:</strong> Removes blocking I/O from the acquisition loop so capture and display work can proceed continuously.</li>
-                <li><strong>SPI display output:</strong> Refreshes digitized signals on screen in real time.</li>
-                <li><strong>UART console:</strong> Accepts commands while acquisition continues rather than blocking the measurement path.</li>
+            <h2><i class="fas fa-water"></i> Acquisition Pipeline</h2>
+<ul class="feature-list">
+                <li><strong>MCU:</strong> STM32H755 dual-core platform, with the oscilloscope application centered on the CM7 core.</li>
+                <li><strong>ADC input:</strong> ADC1 channel 2 on PF11, configured for 12-bit resolution.</li>
+                <li><strong>Sampling trigger:</strong> TIM6 TRGO starts conversions, decoupling sample timing from software loop jitter.</li>
+                <li><strong>Data movement:</strong> ADC conversion data uses circular DMA so capture continues without per-sample CPU copies.</li>
+                <li><strong>Interrupt path:</strong> DMA stream interrupts and ADC/DMA linkage are explicitly initialized in the STM32 HAL layer.</li>
             </ul>
         </div>
 
         <div class="section-block">
-            <h2><i class="fas fa-check-double"></i> Validation</h2>
-            <p class="lead-para">
-                Signal integrity was verified with an oscilloscope while digitized data was cross-checked in GDB. Comparing the analog input, captured sample buffers, and displayed waveform exposed whether issues came from conditioning, sampling, memory movement, or rendering.
-            </p>
-            <p class="lead-para">
-                This split validation approach mattered because a waveform display can look plausible even when acquisition is wrong. Checking the electrical signal and the firmware data independently made the system much easier to debug.
-            </p>
+            <h2><i class="fas fa-display"></i> Display Pipeline</h2>
+<ul class="feature-list">
+                <li><strong>Panel:</strong> ILI9486 SPI display driven through SPI1.</li>
+                <li><strong>Pinout:</strong> PA5 SPI clock, PD7 MOSI, PA0 software chip-select, PA1 reset, and PA3 data/command select.</li>
+                <li><strong>DMA output:</strong> SPI transmit DMA is used for larger framebuffer chunks rather than byte-at-a-time blocking writes.</li>
+                <li><strong>Cache handling:</strong> CM7 D-cache maintenance is required before DMA transmit so the DMA engine sees the intended buffer contents.</li>
+                <li><strong>Transfer discipline:</strong> chip-select remains low for the complete transfer and rises only after DMA completion.</li>
+            </ul>
         </div>
 
         <div class="section-block">
-            <h2><i class="fas fa-exclamation-triangle"></i> Technical Challenge</h2>
+            <h2><i class="fas fa-compass"></i> Engineering Decisions</h2>
             <p class="lead-para">
-                The central challenge was concurrency. A naive implementation blocks while sampling, blocks again while drawing, and then misses UART input. Using DMA for the ADC capture pipeline and separating display refresh from acquisition removed those bottlenecks, allowing the screen to update while the command interface remained responsive.
+                The design treats timing and memory movement as first-class problems. Timer hardware starts conversions, DMA moves both acquisition and display data, and the CPU is left responsible for control and rendering decisions rather than manual transport loops.
+            </p>
+            <p class="lead-para">
+                The repository documentation reads like practical hardware notes: it records pin mappings, cache-clean requirements, CS/DCX sequencing, debug checklists, and concrete troubleshooting steps for a blank display. Those details are exactly what separate a board-level prototype from a block diagram.
             </p>
         </div>
 
         <div class="section-block">
             <h2><i class="fas fa-tools"></i> Technologies Used</h2>
             <div class="project-tags">
-                <span class="tag">STM32</span>
+                <span class="tag">STM32H755</span>
                 <span class="tag">ADC</span>
-                <span class="tag">DMA</span>
-                <span class="tag">SPI</span>
-                <span class="tag">UART</span>
-                <span class="tag">SPICE</span>
-                <span class="tag">GDB</span>
-                <span class="tag">Oscilloscope Validation</span>
+                <span class="tag">DMA Circular</span>
+                <span class="tag">TIM6</span>
+                <span class="tag">SPI1</span>
+                <span class="tag">ILI9486</span>
+                <span class="tag">FreeRTOS</span>
+                <span class="tag">C</span>
+                <span class="tag">CMake</span>
+            </div>
+        </div>
+
+        <div class="section-block">
+            <h2><i class="fas fa-code-branch"></i> Source and Documentation</h2>
+            <div style="display: flex; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap;">
+                <a href="https://github.com/repvi/STM32H755ZIx-Oscilloscope" target="_blank" class="btn btn-primary">
+                    <i class="fab fa-github"></i> View on GitHub
+                </a>
+                <a href="https://github.com/repvi/STM32H755ZIx-Oscilloscope/blob/main/Docs/SPI_USAGE.md" target="_blank" class="btn btn-outline">
+                    <i class="fas fa-book"></i> SPI Notes
+                </a>
+                <a href="../index.html#projects" class="btn btn-outline">
+                    <i class="fas fa-arrow-left"></i> Back to Projects
+                </a>
             </div>
         </div>
 

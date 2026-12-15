@@ -402,11 +402,8 @@
                     <img class="cover-fit" src="./assets/images/projects/raminox.jpg" alt="Raminox custom ESP32-S3 PCB 3D render">
                 </div>
                 <div class="project-info" data-project="2">
-                    <h3 class="project-title">
-                        <i class="fas fa-lock" style="color: var(--gold); margin-right: 0.5rem;"></i>
-                        Raminox — Custom ESP32-S3 Handheld Platform
-                        <span class="project-badge">Proprietary</span>
-                    </h3>
+                    <h3 class="project-title"><i class="fas fa-lock" style="color: var(--gold); margin-right: 0.5rem;"></i>Raminox — Custom ESP32-S3 Handheld Platform
+                        <span class="project-badge">Proprietary</span></h3>
                     <div class="metrics-summary">
                         <div class="metric-box">
                             <i class="fas fa-microchip metric-icon"></i>
@@ -414,7 +411,7 @@
                             <div class="metric-label">Custom PCB</div>
                         </div>
                         <div class="metric-box">
-                            <i class="fas fa-battery-three-quarters metric-icon"></i>
+                            <i class="fas fa-display metric-icon"></i>
                             <div class="metric-value">480×320</div>
                             <div class="metric-label">TFT + Touch</div>
                         </div>
@@ -443,20 +440,17 @@
                         <span class="tag">Python Automation</span>
                     </div>
                     <p class="project-description">
-                        Custom ESP32-S3 handheld platform combining a 3.5-inch 480×320 ILI9488 TFT, XPT2046 resistive touch, Li-ion power path, MAX98357A I²S audio, Wi-Fi/OTA, and ESP-NOW peer play. <em class="story-hook">Designed as a complete hardware/firmware platform, not a dev-board prototype.</em>
+                        Custom ESP32-S3 handheld platform combining a 3.5-inch 480×320 ILI9488 TFT, XPT2046 resistive touch, Li-ion power path, MAX98357A I²S audio, Wi-Fi/OTA, and ESP-NOW peer play.
                     </p>
                     <p class="project-description">
-                        The repo treats hardware/firmware sync as a hard gate: pin intent lives in one manifest and is checked against Kconfig, firmware code, generated documentation, the KiCad schematic, and PCB connectivity. The verification flow also includes KiCad DRC/ERC, fabrication outputs, SPICE power-tree benches, host/fuzz tests, timing checks, and physical-board validation.
+                        The repository treats hardware/firmware synchronization as a hard gate: one pin manifest is checked against Kconfig, firmware code, generated documentation, the KiCad schematic, and PCB connectivity. Verification also includes DRC/ERC, fabrication outputs, SPICE power-tree benches, host/fuzz tests, timing checks, and physical-board validation.
                     </p>
                     <div class="project-links">
                         <a href="./projects/raminox.html" class="btn-small btn-view-details">
                             <i class="fas fa-eye"></i> View Platform Details
                         </a>
-                        <a href="#contact" class="btn-small request-details" data-subject="Raminox Project - Request Technical Discussion">
+                        <a href="#contact" class="btn-small">
                             <i class="fas fa-comments"></i> Discuss Hardware
-                        </a>
-                        <a href="#contact" class="btn-small request-details" data-subject="Raminox - Request Demo or Walkthrough">
-                            <i class="fas fa-video"></i> Request Walkthrough
                         </a>
                     </div>
                 </div>
@@ -466,123 +460,110 @@
                 <div class="project-image" data-project="6">
                     <div class="image-placeholder placeholder-microusc">
                         <svg class="placeholder-diagram" viewBox="0 0 200 80" aria-hidden="true">
-                            <polyline points="0,40 15,40 25,15 38,65 52,25 70,52 88,40 110,40 125,10 142,70 160,35 200,40"
-                                fill="none" stroke="currentColor" stroke-width="2"/>
-                            <line x1="0" y1="40" x2="200" y2="40" stroke="currentColor" stroke-width="1" opacity="0.25"/>
-                            <line x1="100" y1="0" x2="100" y2="80" stroke="currentColor" stroke-width="1" opacity="0.2"/>
+                            <polyline points="0,40 15,40 25,15 38,65 52,25 70,52 88,40 110,40 125,10 142,70 160,35 200,40" fill="none" stroke="currentColor" stroke-width="2"/><line x1="0" y1="40" x2="200" y2="40" stroke="currentColor" stroke-width="1" opacity="0.25"/>
                         </svg>
                         <span>STM32 Oscilloscope</span>
                     </div>
                 </div>
                 <div class="project-info" data-project="6">
-                    <h3 class="project-title">STM32 Digital Oscilloscope</h3>
+                    <h3 class="project-title">STM32H755 Digital Oscilloscope</h3>
                     <div class="metrics-summary">
                         <div class="metric-box">
                             <i class="fas fa-wave-square metric-icon"></i>
-                            <div class="metric-value">ADC</div>
-                            <div class="metric-label">Capture Path</div>
+                            <div class="metric-value">12-bit</div>
+                            <div class="metric-label">ADC Capture</div>
                         </div>
                         <div class="metric-box">
                             <i class="fas fa-bolt metric-icon"></i>
-                            <div class="metric-value">DMA</div>
-                            <div class="metric-label">Non-blocking</div>
+                            <div class="metric-value">Circular</div>
+                            <div class="metric-label">DMA Buffer</div>
                         </div>
                         <div class="metric-box">
                             <i class="fas fa-display metric-icon"></i>
-                            <div class="metric-value">SPI</div>
-                            <div class="metric-label">Display</div>
+                            <div class="metric-value">ILI9486</div>
+                            <div class="metric-label">SPI Display</div>
                         </div>
                         <div class="metric-box">
-                            <i class="fas fa-terminal metric-icon"></i>
-                            <div class="metric-value">GDB</div>
-                            <div class="metric-label">Verified</div>
+                            <i class="fas fa-microchip metric-icon"></i>
+                            <div class="metric-value">STM32H755</div>
+                            <div class="metric-label">Dual-Core MCU</div>
                         </div>
                     </div>
                     <div class="project-tags">
-                        <span class="tag">STM32</span>
+                        <span class="tag">STM32H755</span>
                         <span class="tag">ADC</span>
-                        <span class="tag">DMA</span>
-                        <span class="tag">SPI Display</span>
-                        <span class="tag">SPICE</span>
-                        <span class="tag">GDB</span>
+                        <span class="tag">DMA Circular</span>
+                        <span class="tag">Timer Trigger</span>
+                        <span class="tag">SPI1</span>
+                        <span class="tag">ILI9486</span>
+                        <span class="tag">C</span>
+                        <span class="tag">CMake</span>
                     </div>
                     <p class="project-description">
-                        Embedded digital oscilloscope integrating an analog front end with STM32 ADC firmware. I synchronized sampling, verified signal integrity with an oscilloscope, cross-checked digitized data in GDB, and simulated the signal-conditioning front end in SPICE.
+                        Digital oscilloscope firmware for the STM32H755 using timer-triggered 12-bit ADC acquisition into a circular DMA buffer, with waveform rendering on an ILI9486 SPI display.
                     </p>
                     <p class="project-description">
-                        The firmware uses a DMA-based ADC capture pipeline and SPI display, removing blocking I/O so digitized signals refresh in real time while the UART console remains available for commands.
+                        The project also covers the practical embedded details that make acquisition systems work: DMA interrupt wiring, cache coherence for SPI transfers, software chip-select timing, and separation of capture, rendering, and control paths.
                     </p>
                     <div class="project-links">
                         <a href="./projects/stm32-oscilloscope.html" class="btn-small btn-view-details">
                             <i class="fas fa-eye"></i> View Details
                         </a>
-                        <a href="#contact" class="btn-small request-details" data-subject="STM32 Oscilloscope - Technical Discussion">
-                            <i class="fas fa-comments"></i> Discuss Project
+                        <a href="https://github.com/repvi/STM32H755ZIx-Oscilloscope" target="_blank" class="btn-small">
+                            <i class="fab fa-github"></i> View on GitHub
                         </a>
                     </div>
                 </div>
             </div>
 
-<div class="project-card reveal" data-project="0">
+            <div class="project-card reveal" data-project="0">
                 <div class="project-image" data-project="0">
-                    <div class="image-placeholder placeholder-rtix">
+                    <div class="image-placeholder placeholder-microusc">
                         <svg class="placeholder-diagram" viewBox="0 0 200 80" aria-hidden="true">
-                            <rect x="10" y="12" width="70" height="10" rx="2" fill="currentColor" opacity="0.9"/>
-                            <rect x="85" y="12" width="30" height="10" rx="2" fill="currentColor" opacity="0.25"/>
-                            <rect x="120" y="12" width="70" height="10" rx="2" fill="currentColor" opacity="0.9"/>
-                            <rect x="10" y="34" width="40" height="10" rx="2" fill="currentColor" opacity="0.25"/>
-                            <rect x="55" y="34" width="80" height="10" rx="2" fill="currentColor" opacity="0.7"/>
-                            <rect x="140" y="34" width="50" height="10" rx="2" fill="currentColor" opacity="0.25"/>
-                            <rect x="10" y="56" width="25" height="10" rx="2" fill="currentColor" opacity="0.25"/>
-                            <rect x="40" y="56" width="55" height="10" rx="2" fill="currentColor" opacity="0.55"/>
-                            <rect x="100" y="56" width="90" height="10" rx="2" fill="currentColor" opacity="0.25"/>
-                            <line x1="80" y1="6" x2="80" y2="74" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity="0.5"/>
-                            <line x1="135" y1="6" x2="135" y2="74" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity="0.5"/>
+                            <rect x="10" y="12" width="70" height="10" rx="2" fill="currentColor" opacity="0.9"/><rect x="85" y="12" width="30" height="10" rx="2" fill="currentColor" opacity="0.25"/><rect x="120" y="12" width="70" height="10" rx="2" fill="currentColor" opacity="0.9"/><rect x="10" y="34" width="40" height="10" rx="2" fill="currentColor" opacity="0.25"/><rect x="55" y="34" width="80" height="10" rx="2" fill="currentColor" opacity="0.7"/><rect x="140" y="34" width="50" height="10" rx="2" fill="currentColor" opacity="0.25"/><line x1="80" y1="6" x2="80" y2="74" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity="0.5"/><line x1="135" y1="6" x2="135" y2="74" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity="0.5"/>
                         </svg>
                         <span>RTIX RTOS</span>
                     </div>
                 </div>
                 <div class="project-info" data-project="0">
-                    <h3 class="project-title">
-                        <i class="fas fa-rocket" style="color: var(--gold); margin-right: 0.5rem;"></i>
-                        RTIX — Custom RTOS Kernel for ARM
-                        <span class="project-badge" style="background: rgba(201,169,110,0.18); border-color: rgba(201,169,110,0.4); color: var(--gold);">Released March 2026</span>
-                    </h3>
+                    <h3 class="project-title">RTIX — Custom RTOS Kernel for ARM</h3>
                     <div class="metrics-summary">
                         <div class="metric-box">
-                            <i class="fas fa-clock metric-icon"></i>
-                            <div class="metric-value">&lt;1&mu;s</div>
-                            <div class="metric-label">Context Switch</div>
+                            <i class="fas fa-microchip metric-icon"></i>
+                            <div class="metric-value">Cortex-M</div>
+                            <div class="metric-label">ARM Port</div>
                         </div>
                         <div class="metric-box">
                             <i class="fas fa-layer-group metric-icon"></i>
-                            <div class="metric-value">Preemptive</div>
+                            <div class="metric-value">Priority</div>
                             <div class="metric-label">Scheduler</div>
                         </div>
                         <div class="metric-box">
-                            <i class="fas fa-memory metric-icon"></i>
-                            <div class="metric-value">&lt;8KB</div>
-                            <div class="metric-label">Kernel Size</div>
+                            <i class="fas fa-random metric-icon"></i>
+                            <div class="metric-value">PendSV</div>
+                            <div class="metric-label">Context Switch</div>
                         </div>
                         <div class="metric-box">
-                            <i class="fas fa-code metric-icon"></i>
-                            <div class="metric-value">ARM</div>
-                            <div class="metric-label">Architecture</div>
+                            <i class="fas fa-memory metric-icon"></i>
+                            <div class="metric-value">Fixed</div>
+                            <div class="metric-label">Memory Pools</div>
                         </div>
                     </div>
                     <div class="project-tags">
-                        <span class="tag">RTOS</span>
-                        <span class="tag">ARM Cortex-M</span>
-                        <span class="tag">C/Assembly</span>
-                        <span class="tag">Preemptive Kernel</span>
-                        <span class="tag">Low Latency</span>
-                        <span class="tag">Embedded Systems</span>
+                        <span class="tag">C</span>
+                        <span class="tag">ARM Assembly</span>
+                        <span class="tag">STM32H755</span>
+                        <span class="tag">PendSV</span>
+                        <span class="tag">SVC</span>
+                        <span class="tag">Memory Pools</span>
+                        <span class="tag">Semaphores</span>
+                        <span class="tag">CMake</span>
                     </div>
                     <p class="project-description">
-                        Preemptive real-time operating system kernel built in ARM assembly with round-robin scheduling, context switching, and cycle-accurate interrupt handling. <strong>Publicly released March 2026.</strong> <em class="story-hook">Built from bare metal — hand-coded assembly, no libraries, just me and the ARM architecture manual.</em>
+                        Custom RTOS kernel for ARM Cortex-M written in C and assembly. The kernel implements a priority-aware preemptive scheduler, task lifecycle management, delay/block/unblock primitives, fixed memory pools, semaphores, and a system-call boundary.
                     </p>
                     <p class="project-description">
-                        I verified deterministic timing under load and profiled task execution time, context-switch latency, and scheduler performance with the DWT cycle counter under heavy interrupt load across 8 concurrent tasks. Building the kernel from bare metal forced a deep understanding of ARM Cortex-M exception handling, register state, and real-time scheduling.
+                        The Cortex-M port uses hand-written PendSV context-switch assembly that saves and restores callee-saved registers and optionally handles floating-point state. The repo includes an STM32H755 CM7 example and linker/startup integration rather than only a simulator model.
                     </p>
                     <div class="project-links">
                         <a href="./projects/rtix.html" class="btn-small btn-view-details">
@@ -591,19 +572,16 @@
                         <a href="https://github.com/repvi/RTIX" target="_blank" class="btn-small">
                             <i class="fab fa-github"></i> View on GitHub
                         </a>
-                        <a href="#contact" class="btn-small request-details" data-subject="RTIX - Technical Discussion">
-                            <i class="fas fa-comments"></i> Technical Details
-                        </a>
                     </div>
                 </div>
             </div>
 
-<div class="project-card reverse reveal" data-project="5">
+            <div class="project-card reverse reveal" data-project="5">
                 <div class="project-image" data-project="5">
-                    <img src="./assets/images/projects/8bit-cpu.jpg" alt="8-Bit CPU in Verilog">
+                    <img src="./assets/images/projects/8bit-cpu.jpg" alt="8-Bit CPU waveform verification">
                 </div>
                 <div class="project-info" data-project="5">
-                    <h3 class="project-title">8-Bit CPU &mdash; Custom Verilog Processor</h3>
+                    <h3 class="project-title">8-Bit CPU — Custom Verilog Processor</h3>
                     <div class="metrics-summary">
                         <div class="metric-box">
                             <i class="fas fa-microchip metric-icon"></i>
@@ -612,7 +590,7 @@
                         </div>
                         <div class="metric-box">
                             <i class="fas fa-list-ol metric-icon"></i>
-                            <div class="metric-value">14+</div>
+                            <div class="metric-value">14</div>
                             <div class="metric-label">Instructions</div>
                         </div>
                         <div class="metric-box">
@@ -621,25 +599,25 @@
                             <div class="metric-label">Memory Regions</div>
                         </div>
                         <div class="metric-box">
-                            <i class="fas fa-check-circle metric-icon"></i>
-                            <div class="metric-value">FPGA</div>
-                            <div class="metric-label">HW Verified</div>
+                            <i class="fas fa-code metric-icon"></i>
+                            <div class="metric-value">4</div>
+                            <div class="metric-label">Registers</div>
                         </div>
                     </div>
                     <div class="project-tags">
                         <span class="tag">Verilog</span>
                         <span class="tag">FPGA</span>
-                        <span class="tag">Vivado</span>
-                        <span class="tag">Python</span>
+                        <span class="tag">Gowin</span>
+                        <span class="tag">Python Assembler</span>
                         <span class="tag">RTL Design</span>
                         <span class="tag">Custom ISA</span>
-                        <span class="tag">Assembly</span>
+                        <span class="tag">Testbench</span>
                     </div>
                     <p class="project-description">
-                        Fully custom 8-bit CPU in Verilog with a Python assembler, ROM/RAM/IO memory map, 4 general-purpose registers, and a complete ISA. Verified in Vivado simulation and on real FPGA hardware. <em class="story-hook">Built to understand processors at the register-transfer level — from instruction fetch through ALU execution.</em>
+                        Fully custom 8-bit CPU in Verilog with a clocked Fetch/Decode/Execute state machine, 16-bit address bus, four general-purpose registers, ALU flags, and separate ROM/RAM/IO memory regions.
                     </p>
                     <p class="project-description">
-                        Most developers use CPUs as black boxes, but I wanted to understand what happens at the register-transfer level—how an instruction moves from ROM, through the decoder, into the ALU, and back to a register. I designed the complete instruction set architecture, implemented it in Verilog, wrote a Python assembler, and verified the design both in simulation and on real Gowin FPGA hardware. The memory map decoder was especially revealing—the moment you need to choose between ROM, RAM, and I/O based on an address, you realize exactly why modern architectures dedicate silicon to bus arbitration. Watching hand-written assembly produce binary that the CPU then executes correctly end-to-end—from text file to waveform—was the payoff for every late debugging session.
+                        The accompanying Python assembler emits <code>$readmemh()</code>-compatible hex and includes a self-test for every instruction encoding. The design targets a Gowin FPGA flow with ROM contents initialized at synthesis time.
                     </p>
                     <div class="project-links">
                         <a href="./projects/8bit-cpu.html" class="btn-small btn-view-details">
@@ -648,58 +626,58 @@
                         <a href="https://github.com/repvi/8-Bit-CPU" target="_blank" class="btn-small">
                             <i class="fab fa-github"></i> View on GitHub
                         </a>
-                        <a href="#contact" class="btn-small request-details" data-subject="8-Bit CPU Project - Technical Discussion Request">
-                            <i class="fas fa-comments"></i> Discuss Design
-                        </a>
                     </div>
                 </div>
             </div>
 
-<div class="project-card reveal" data-project="1">
+            <div class="project-card reveal" data-project="1">
                 <div class="project-image" data-project="1">
-                    <img src="./assets/images/projects/fpr.jpg" alt="FPR - Fast Peer Router secure mesh networking for ESP32">
+                    <div class="image-placeholder placeholder-fpr">
+                        <svg class="placeholder-diagram" viewBox="0 0 200 80" aria-hidden="true">
+                            <circle cx="35" cy="40" r="7" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="100" cy="18" r="7" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="100" cy="62" r="7" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="165" cy="40" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M42 40h45M100 25v30M107 20l51 15M107 60l51-15" stroke="currentColor" stroke-width="1.5" opacity="0.55"/>
+                        </svg>
+                        <span>FPR Peer Mesh</span>
+                    </div>
                 </div>
                 <div class="project-info" data-project="1">
-                    <h3 class="project-title">
-                        FPR - Fast Peer Router
-                        <span class="project-badge">v1.0.0 LTS</span>
-                    </h3>
+                    <h3 class="project-title">FPR — Fast Peer Router</h3>
                     <div class="metrics-summary">
                         <div class="metric-box">
-                            <i class="fas fa-lock metric-icon"></i>
-                            <div class="metric-value">AES-128</div>
-                            <div class="metric-label">Encryption</div>
-                        </div>
-                        <div class="metric-box">
-                            <i class="fas fa-bolt metric-icon"></i>
-                            <div class="metric-value">&lt;100ms</div>
-                            <div class="metric-label">Latency</div>
+                            <i class="fas fa-code-branch metric-icon"></i>
+                            <div class="metric-value">v1.0.0</div>
+                            <div class="metric-label">LTS Release</div>
                         </div>
                         <div class="metric-box">
                             <i class="fas fa-network-wired metric-icon"></i>
-                            <div class="metric-value">20+ Devices</div>
-                            <div class="metric-label">Mesh Scale</div>
+                            <div class="metric-value">ESP-NOW</div>
+                            <div class="metric-label">Transport</div>
+                        </div>
+                        <div class="metric-box">
+                            <i class="fas fa-shield-alt metric-icon"></i>
+                            <div class="metric-value">4-way</div>
+                            <div class="metric-label">Handshake</div>
                         </div>
                         <div class="metric-box">
                             <i class="fas fa-route metric-icon"></i>
-                            <div class="metric-value">Multi-Hop</div>
-                            <div class="metric-label">Routing</div>
+                            <div class="metric-value">50–200m</div>
+                            <div class="metric-label">Line-of-Sight</div>
                         </div>
                     </div>
                     <div class="project-tags">
                         <span class="tag">ESP32</span>
                         <span class="tag">ESP-IDF</span>
                         <span class="tag">ESP-NOW</span>
-                        <span class="tag">Mesh Network</span>
-                        <span class="tag">Security</span>
-                        <span class="tag">Zero Infrastructure</span>
-                        <span class="tag">Open Source</span>
+                        <span class="tag">Host Mode</span>
+                        <span class="tag">Client Mode</span>
+                        <span class="tag">Fragmentation</span>
+                        <span class="tag">Protocol Versioning</span>
+                        <span class="tag">C</span>
                     </div>
                     <p class="project-description">
-                        Secure mesh networking for ESP32 built on ESP-NOW—zero infrastructure, multi-hop routing to 200m+, and enterprise-grade security. <em class="story-hook">Layering AES-128 encryption and device authentication onto ESP-NOW's insecure foundation without sacrificing its speed.</em>
+                        Zero-infrastructure peer networking for ESP32 built on ESP-NOW. FPR provides automatic discovery, host/client connection flows, manual approval, broadcast messaging, packet fragmentation, diagnostics, and protocol versioning.
                     </p>
                     <p class="project-description">
-                        ESP-NOW is incredibly fast but has no security—anyone can send messages to your devices. I added AES-128 encryption, device authentication, and access control on top. The network supports 20+ devices with Host/Client modes and auto-discovery, shipped as a proper ESP-IDF component with a clean API. The hard part was balancing cryptographic overhead against latency—careful algorithm selection keeps round-trips under 100ms while providing real protection.
+                        Version 1.0.0 LTS makes Host and Client modes stable; Extender/mesh relay mode is still under development. Security centers on a WPA2-style four-way PWK/LWK handshake that authenticates both peers before data exchange.
                     </p>
                     <div class="project-links">
                         <a href="./projects/fpr.html" class="btn-small btn-view-details">
@@ -708,134 +686,122 @@
                         <a href="https://github.com/repvi/fpr" target="_blank" class="btn-small">
                             <i class="fab fa-github"></i> View on GitHub
                         </a>
-                        <a href="#contact" class="btn-small request-details" data-subject="FPR Mesh Network - Commercial Inquiry">
-                            <i class="fas fa-handshake"></i> Commercial Use
-                        </a>
-                        <a href="#contact" class="btn-small request-details" data-subject="FPR - Technical Discussion Request">
-                            <i class="fas fa-comments"></i> Discuss Project
-                        </a>
                     </div>
                 </div>
             </div>
 
-<div class="project-card reverse reveal" data-project="4">
+            <div class="project-card reverse reveal" data-project="4">
                 <div class="project-image" data-project="4">
-                    <img src="./assets/images/projects/retepulse.jpg" alt="IoT Platform">
+                    <img src="./assets/images/projects/retepulse.jpg" alt="RetePulse IoT dashboard">
                 </div>
                 <div class="project-info" data-project="4">
-                    <h3 class="project-title">Self-Contained IoT</h3>
+                    <h3 class="project-title">RetePulse — ESP32 Monitoring + OTA Prototype</h3>
                     <div class="metrics-summary">
                         <div class="metric-box">
-                            <i class="fas fa-cloud-upload-alt metric-icon"></i>
-                            <div class="metric-value">A/B OTA</div>
-                            <div class="metric-label">Rollback-Safe</div>
+                            <i class="fas fa-flask metric-icon"></i>
+                            <div class="metric-value">Prototype</div>
+                            <div class="metric-label">Status</div>
+                        </div>
+                        <div class="metric-box">
+                            <i class="fas fa-react metric-icon"></i>
+                            <div class="metric-value">React</div>
+                            <div class="metric-label">Frontend</div>
                         </div>
                         <div class="metric-box">
                             <i class="fas fa-server metric-icon"></i>
-                            <div class="metric-value">20+ Devices</div>
-                            <div class="metric-label">Concurrent</div>
+                            <div class="metric-value">Flask</div>
+                            <div class="metric-label">Backend</div>
                         </div>
                         <div class="metric-box">
                             <i class="fas fa-paper-plane metric-icon"></i>
-                            <div class="metric-value">500+/sec</div>
-                            <div class="metric-label">MQTT Msgs</div>
-                        </div>
-                        <div class="metric-box">
-                            <i class="fas fa-gauge-high metric-icon"></i>
-                            <div class="metric-value">95+</div>
-                            <div class="metric-label">Lighthouse</div>
+                            <div class="metric-value">MQTT</div>
+                            <div class="metric-label">Device Link</div>
                         </div>
                     </div>
                     <div class="project-tags">
-                        <span class="tag">ESP32</span>
-                        <span class="tag">Raspberry Pi</span>
-                        <span class="tag">WiFi</span>
                         <span class="tag">React</span>
-                        <span class="tag">Python</span>
+                        <span class="tag">Vite</span>
+                        <span class="tag">Flask</span>
                         <span class="tag">MQTT</span>
+                        <span class="tag">Socket.IO</span>
+                        <span class="tag">ESP32</span>
+                        <span class="tag">ESP-IDF</span>
+                        <span class="tag">OTA Upload</span>
                     </div>
                     <p class="project-description">
-                        Full-stack IoT platform with secure OTA updates and real-time monitoring. <strong>Rollback-safe A/B partitioned updates.</strong> React + Flask + MQTT architecture. <em class="story-hook">Complete IoT ecosystem — from bare-metal firmware to cloud infrastructure, proving full-stack capabilities beyond just embedded.</em>
+                        Educational full-stack prototype for monitoring ESP32 devices and uploading OTA firmware. The system combines a Vite/React dashboard, Flask backend, MQTT device communication, Socket.IO status updates, and firmware-upload workflows.
                     </p>
                     <p class="project-description">
-                        Building the full stack forced me to think differently—most developers specialize in either embedded or web development, but real IoT systems don't respect those boundaries. When a user presses a button in the web interface, that event travels through React state management, WebSocket connections, MQTT brokers, network protocols, and finally triggers an interrupt on an ESP32. Every layer has to work perfectly. Early OTA attempts bricked devices mid-update, so I rebuilt the update path around A/B partitioning, checksums, and automatic rollback. The system maintains sub-500ms latency from button press to device response, demonstrating that I can build complete production-ready systems, not just firmware.
+                        RetePulse-Connect is the companion ESP-IDF firmware template with Wi-Fi connection management, MQTT publish/subscribe handling, and a lightweight key-value hashmap. The repository presents the system honestly as a learning prototype, with a clear path toward production hardening.
                     </p>
                     <div class="project-links">
                         <a href="./projects/iot-automation.html" class="btn-small btn-view-details">
                             <i class="fas fa-eye"></i> View Details
                         </a>
                         <a href="https://github.com/repvi/RetePulse" target="_blank" class="btn-small">
-                            <i class="fab fa-github"></i> Website Code
+                            <i class="fab fa-github"></i> Backend + UI
                         </a>
                         <a href="https://github.com/repvi/RetePulse-Connect" target="_blank" class="btn-small">
-                            <i class="fab fa-github"></i> Firmware Code
-                        </a>
-                        <a href="#contact" class="btn-small request-details" data-subject="RetePulse IoT Platform - Collaboration Inquiry">
-                            <i class="fas fa-info-circle"></i> Collaborate
+                            <i class="fab fa-github"></i> Firmware Template
                         </a>
                     </div>
                 </div>
             </div>
 
-<div class="project-card reveal" data-project="3">
+            <div class="project-card reveal" data-project="3">
                 <div class="project-image" data-project="3">
                     <div class="image-placeholder placeholder-microusc">
                         <svg class="placeholder-diagram" viewBox="0 0 200 80" aria-hidden="true">
-                            <polyline points="0,60 20,60 20,20 45,20 45,60 70,60 70,20 95,20 95,60 120,60 120,20 145,20 145,60 170,60 170,20 200,20"
-                                fill="none" stroke="currentColor" stroke-width="2"/>
-                            <line x1="0" y1="70" x2="200" y2="70" stroke="currentColor" stroke-width="1" opacity="0.3"/>
-                            <circle cx="20" cy="20" r="3" fill="currentColor"/>
-                            <circle cx="70" cy="20" r="3" fill="currentColor"/>
-                            <circle cx="120" cy="20" r="3" fill="currentColor"/>
-                            <circle cx="170" cy="20" r="3" fill="currentColor"/>
+                            <polyline points="0,60 20,60 20,20 45,20 45,60 70,60 70,20 95,20 95,60 120,60 120,20 145,20 145,60 170,60 170,20 200,20" fill="none" stroke="currentColor" stroke-width="2"/><line x1="0" y1="70" x2="200" y2="70" stroke="currentColor" stroke-width="1" opacity="0.3"/>
                         </svg>
                         <span>MicroUSC UART</span>
                     </div>
                 </div>
                 <div class="project-info" data-project="3">
-                    <h3 class="project-title">MicroUSC - UART Communication Protocol</h3>
+                    <h3 class="project-title">MicroUSC — 4-byte UART Control Framework</h3>
                     <div class="metrics-summary">
                         <div class="metric-box">
-                            <i class="fas fa-rocket metric-icon"></i>
-                            <div class="metric-value">500+/sec</div>
-                            <div class="metric-label">Commands</div>
-                        </div>
-                        <div class="metric-box">
-                            <i class="fas fa-check-circle metric-icon"></i>
-                            <div class="metric-value">99.9%</div>
-                            <div class="metric-label">Reliability</div>
-                        </div>
-                        <div class="metric-box">
                             <i class="fas fa-compress-arrows-alt metric-icon"></i>
-                            <div class="metric-value">60%</div>
-                            <div class="metric-label">Less Memory</div>
+                            <div class="metric-value">4-byte</div>
+                            <div class="metric-label">Fixed Command</div>
                         </div>
                         <div class="metric-box">
                             <i class="fas fa-microchip metric-icon"></i>
-                            <div class="metric-value">4-byte</div>
-                            <div class="metric-label">Fixed Frame</div>
+                            <div class="metric-value">ESP32/S3</div>
+                            <div class="metric-label">Targets</div>
+                        </div>
+                        <div class="metric-box">
+                            <i class="fas fa-plug metric-icon"></i>
+                            <div class="metric-value">UART</div>
+                            <div class="metric-label">Transport</div>
+                        </div>
+                        <div class="metric-box">
+                            <i class="fas fa-memory metric-icon"></i>
+                            <div class="metric-value">Low</div>
+                            <div class="metric-label">Footprint</div>
                         </div>
                     </div>
                     <div class="project-tags">
                         <span class="tag">UART</span>
                         <span class="tag">Binary Protocol</span>
                         <span class="tag">ESP32</span>
-                        <span class="tag">STM32</span>
-                        <span class="tag">C/C++</span>
-                        <span class="tag">Cross-Platform</span>
+                        <span class="tag">ESP32-S3</span>
+                        <span class="tag">C</span>
+                        <span class="tag">ESP-IDF</span>
+                        <span class="tag">Embedded Control</span>
                     </div>
                     <p class="project-description">
-                        Lightweight 4-byte binary UART protocol for reliable MCU-to-MCU and MCU-to-PC communication. <strong>500+ commands/sec with sub-millisecond latency</strong>, checksums, sync markers, and automatic error recovery. <em class="story-hook">Born from frustration — every project needed device communication, and every time I was reinventing UART handling from scratch.</em>
+                        Lightweight UART framework for controlling an ESP32 with fixed 4-byte binary commands. MicroUSC handles low-level UART setup, command reception, memory management, and synchronization while leaving command meanings completely application-defined.
+                    </p>
+                    <p class="project-description">
+                        The design avoids string-parsing overhead and gives developers a small foundation for GPIO control, sensor requests, configuration updates, actuator control, status reporting, and multi-device coordination.
                     </p>
                     <div class="project-links">
                         <a href="./projects/espbridge.html" class="btn-small btn-view-details">
                             <i class="fas fa-eye"></i> View Details
                         </a>
                         <a href="https://github.com/repvi/MicroUSC" target="_blank" class="btn-small">
-                            <i class="fab fa-github"></i> Code
-                        </a>
-                        <a href="#contact" class="btn-small request-details" data-subject="MicroUSC UART Protocol - Technical Discussion Request">
-                            <i class="fas fa-info-circle"></i> Discuss Project
+                            <i class="fab fa-github"></i> View on GitHub
                         </a>
                     </div>
                 </div>
