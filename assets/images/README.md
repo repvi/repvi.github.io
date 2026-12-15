@@ -108,3 +108,10 @@ If you need help creating or editing images:
 - Use free tools like [Canva](https://canva.com) for graphics
 - [GIMP](https://gimp.org) for photo editing (free Photoshop alternative)
 - [Photopea](https://photopea.com) - Online photo editor
+
+## Raminox PCB captures
+
+- `projects/raminox.jpg` — KiCad 3D board render used as the main Raminox project image.
+- `projects/raminox-pcb/top-layer.jpg` — top copper layer capture.
+- `projects/raminox-pcb/bottom-layer.jpg` — bottom copper layer capture.
+- `projects/raminox-pcb/layer-overlay.jpg` — combined copper overlay capture.

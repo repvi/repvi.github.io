@@ -714,6 +714,10 @@ body {
     transition: transform 0.5s ease;
 }
 
+.project-image img.cover-fit {
+    object-fit: cover;
+}
+
 .project-info {
     padding: 2.25rem;
     display: flex;

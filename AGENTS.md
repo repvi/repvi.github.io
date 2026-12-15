@@ -14,6 +14,9 @@ in `index.html` never breaks image references.
 | RTIX RTOS        | `assets/images/projects/rtix.jpg`                | ⚠️ missing (diagram placeholder shown) |
 | FPR              | `assets/images/projects/fpr.jpg`                 | ✅ present   |
 | Raminox          | `assets/images/projects/raminox.jpg`             | ✅ present   |
+| Raminox PCB top  | `assets/images/projects/raminox-pcb/top-layer.jpg` | ✅ present   |
+| Raminox PCB bottom | `assets/images/projects/raminox-pcb/bottom-layer.jpg` | ✅ present   |
+| Raminox PCB overlay | `assets/images/projects/raminox-pcb/layer-overlay.jpg` | ✅ present   |
 | MicroUSC         | `assets/images/projects/microusc.jpg`            | ⚠️ missing (diagram placeholder shown) |
 | RetePulse / IoT  | `assets/images/projects/retepulse.jpg`           | ✅ present   |
 
@@ -57,6 +60,7 @@ Each project has a detail page in `projects/`:
 | Raminox      | `projects/raminox.html`      | (proprietary)                                    |
 | MicroUSC     | `projects/espbridge.html`    | https://github.com/repvi/MicroUSC                |
 | RetePulse    | `projects/iot-automation.html` | https://github.com/repvi/RetePulse / RetePulse-Connect |
+| STM32 Oscilloscope | `projects/stm32-oscilloscope.html` | (private/project writeup) |
 
 > Note: `espbridge.html` is the historical filename for the MicroUSC/UART
 > protocol page. Renaming it would require updating the link in `index.html`.

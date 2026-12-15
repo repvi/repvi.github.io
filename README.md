@@ -1,6 +1,6 @@
 # repvi - Embedded Systems Portfolio
 
-A professional portfolio website showcasing embedded systems projects, with a focus on ESP32 firmware development and IoT solutions.
+A professional portfolio website showcasing Alejandro Ramirez's hardware engineering and embedded systems work, including custom PCB design, STM32/ESP32 firmware, hardware-in-the-loop testing, and validation automation.
 
 🌐 **Live Site**: [https://repvi.github.io](https://repvi.github.io)
 
@@ -8,7 +8,7 @@ A professional portfolio website showcasing embedded systems projects, with a fo
 
 - **Responsive Design**: Fully responsive layout that works on all devices
 - **Modern UI**: Clean, professional design with embedded systems theme
-- **Project Showcase**: Dedicated section to display your ESP32 and IoT projects
+- **Project Showcase**: Dedicated section for PCB design, embedded firmware, RTOS, and test-system projects
 - **Skills Section**: Comprehensive display of technical skills and expertise
 - **Contact Form**: Interactive contact form for inquiries
 - **Smooth Animations**: Subtle animations and transitions for better UX

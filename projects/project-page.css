@@ -451,3 +451,50 @@ body {
     color: var(--text-primary);
     min-height: 100vh;
 }
+
+/* PCB design gallery */
+.pcb-hero-image img,
+.pcb-gallery img {
+    width: 100%;
+    display: block;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--bg-secondary);
+}
+
+.pcb-hero-image {
+    margin-bottom: 1.5rem;
+}
+
+.image-caption,
+.pcb-gallery figcaption {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    line-height: 1.5;
+    margin-top: 0.65rem;
+}
+
+.pcb-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.pcb-gallery figure {
+    margin: 0;
+}
+
+@media (max-width: 800px) {
+    .pcb-gallery {
+        grid-template-columns: 1fr;
+    }
+}
+
+.timeline-body a {
+    color: var(--gold);
+    text-decoration: none;
+}
+
+.timeline-body a:hover {
+    text-decoration: underline;
+}

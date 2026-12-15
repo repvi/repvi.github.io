@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="STM32 digital oscilloscope firmware project by Alejandro Ramirez">
+    <title>STM32 Digital Oscilloscope | Alejandro Ramirez</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/favicon-32x32.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../responsive.css">
+    <link rel="stylesheet" href="project-page.css">
+</head>
+<body>
+    <div class="project-header">
+        <h1 class="my-heading">
+            <i class="fas fa-wave-square"></i> STM32 Digital Oscilloscope
+        </h1>
+        <p class="lead-para">
+            Embedded signal acquisition project combining an analog front end, DMA-based ADC capture, SPI display output, and UART control.
+        </p>
+    </div>
+
+    <div class="project-content">
+        <a href="../index.html#projects" class="back-button">
+            <i class="fas fa-arrow-left"></i> Back to Portfolio
+        </a>
+
+        <div class="section-block">
+            <h2><i class="fas fa-rocket"></i> Project Overview</h2>
+            <p class="lead-para">
+                This project implements a compact digital oscilloscope around an STM32 microcontroller. It integrates an analog front end with ADC firmware, synchronizes sampling, renders digitized waveforms on an SPI display, and keeps a UART console responsive for user commands.
+            </p>
+            <p class="lead-para">
+                The goal was to understand the complete measurement path: signal conditioning, sampling, data movement, waveform rendering, and validation against real bench equipment.
+            </p>
+        </div>
+
+        <div class="section-block">
+            <h2><i class="fas fa-wave-square"></i> Signal Path</h2>
+            <ul class="feature-list">
+                <li><strong>Analog front end:</strong> Conditions input signals before conversion so the ADC sees a usable voltage range.</li>
+                <li><strong>SPICE simulation:</strong> The signal-conditioning front end was simulated before firmware integration.</li>
+                <li><strong>STM32 ADC capture:</strong> Firmware synchronizes sampling and moves samples efficiently through the capture pipeline.</li>
+                <li><strong>DMA-based data movement:</strong> Removes blocking I/O from the acquisition loop so capture and display work can proceed continuously.</li>
+                <li><strong>SPI display output:</strong> Refreshes digitized signals on screen in real time.</li>
+                <li><strong>UART console:</strong> Accepts commands while acquisition continues rather than blocking the measurement path.</li>
+            </ul>
+        </div>
+
+        <div class="section-block">
+            <h2><i class="fas fa-check-double"></i> Validation</h2>
+            <p class="lead-para">
+                Signal integrity was verified with an oscilloscope while digitized data was cross-checked in GDB. Comparing the analog input, captured sample buffers, and displayed waveform exposed whether issues came from conditioning, sampling, memory movement, or rendering.
+            </p>
+            <p class="lead-para">
+                This split validation approach mattered because a waveform display can look plausible even when acquisition is wrong. Checking the electrical signal and the firmware data independently made the system much easier to debug.
+            </p>
+        </div>
+
+        <div class="section-block">
+            <h2><i class="fas fa-exclamation-triangle"></i> Technical Challenge</h2>
+            <p class="lead-para">
+                The central challenge was concurrency. A naive implementation blocks while sampling, blocks again while drawing, and then misses UART input. Using DMA for the ADC capture pipeline and separating display refresh from acquisition removed those bottlenecks, allowing the screen to update while the command interface remained responsive.
+            </p>
+        </div>
+
+        <div class="section-block">
+            <h2><i class="fas fa-tools"></i> Technologies Used</h2>
+            <div class="project-tags">
+                <span class="tag">STM32</span>
+                <span class="tag">ADC</span>
+                <span class="tag">DMA</span>
+                <span class="tag">SPI</span>
+                <span class="tag">UART</span>
+                <span class="tag">SPICE</span>
+                <span class="tag">GDB</span>
+                <span class="tag">Oscilloscope Validation</span>
+            </div>
+        </div>
+
+        <a href="../index.html#projects" class="back-button" style="margin-top: 2rem;">
+            <i class="fas fa-arrow-left"></i> Back to Portfolio
+        </a>
+    </div>
+
+    <script src="../script.js"></script>
+</body>
+</html>
