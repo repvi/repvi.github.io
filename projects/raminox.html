@@ -3,202 +3,379 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Raminox custom ESP32-S3 PCB and embedded display platform by Alejandro Ramirez">
-    <title>Raminox | Alejandro Ramirez</title>
+    <meta name="description" content="Raminox custom ESP32-S3 handheld hardware and firmware platform by Alejandro Ramirez">
+    <title>Raminox Hardware Case Study | Alejandro Ramirez</title>
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/favicon-32x32.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
     <link rel="stylesheet" href="../style.css">
     <link rel="stylesheet" href="../responsive.css">
     <link rel="stylesheet" href="project-page.css">
 </head>
-<body>
-    <div class="project-header">
-        <h1 class="my-heading">
-            <i class="fas fa-microchip"></i> Raminox
-        </h1>
-        <span class="proprietary-badge">
-            <i class="fas fa-lock"></i> Proprietary Project
-        </span>
-        <p class="lead-para">
-            Custom ESP32-S3 handheld platform: PCB design, power architecture, display/touch firmware, audio, networking, and validation automation.
-        </p>
-    </div>
+<body class="raminox-page">
+    <header class="raminox-hero">
+        <div class="raminox-hero-inner">
+            <div class="hero-copy">
+                <div class="case-eyebrow">
+                    <i class="fas fa-microchip"></i> Flagship Hardware Case Study
+                </div>
+                <h1>Raminox</h1>
+                <p class="hero-lede">
+                    A custom ESP32-S3 handheld console platform designed end to end: PCB, power architecture, display and touch firmware, audio, peer networking, signed updates, and validation automation.
+                </p>
+                <div class="hero-badges" aria-label="Project attributes">
+                    <span><i class="fas fa-lock"></i> Proprietary</span>
+                    <span><i class="fas fa-pen-ruler"></i> Custom PCB</span>
+                    <span><i class="fas fa-shield-alt"></i> Signed OTA</span>
+                    <span><i class="fas fa-vial"></i> Hardware Verification</span>
+                </div>
+                <div class="hero-actions">
+                    <a href="#hardware" class="btn btn-primary">
+                        <i class="fas fa-layer-group"></i> Explore the System
+                    </a>
+                    <a href="../index.html#contact" class="btn btn-outline">
+                        <i class="fas fa-comments"></i> Discuss the Hardware
+                    </a>
+                </div>
+            </div>
+            <figure class="hero-visual">
+                <img src="../assets/images/projects/raminox.jpg" alt="Raminox custom ESP32-S3 PCB 3D render">
+                <figcaption>KiCad 3D render of the custom board</figcaption>
+            </figure>
+        </div>
+    </header>
 
-    <div class="project-content">
+    <nav class="raminox-nav" aria-label="Raminox sections">
+        <a href="#overview">Overview</a>
+        <a href="#hardware">Hardware</a>
+        <a href="#firmware">Firmware</a>
+        <a href="#verification">Verification</a>
+        <a href="#decisions">Decisions</a>
+        <a href="#gallery">PCB Gallery</a>
+    </nav>
+
+    <main class="raminox-content">
         <a href="../index.html#projects" class="back-button">
             <i class="fas fa-arrow-left"></i> Back to Portfolio
         </a>
 
-        <div class="section-block">
-            <h2><i class="fas fa-images"></i> PCB Design Gallery</h2>
-            <div class="pcb-hero-image">
-                <img src="../assets/images/projects/raminox.jpg" alt="Raminox custom ESP32-S3 PCB 3D render">
-                <p class="image-caption">KiCad 3D render of the custom Raminox board, including USB-C, the display/touch connector, MAX98357A audio circuitry, power input, and expansion headers.</p>
+        <section class="case-section case-overview" id="overview">
+            <div class="overview-copy">
+                <div class="section-kicker">System Overview</div>
+                <h2>Built as a product platform, not a dev-board demo</h2>
+                <p>
+                    Raminox integrates a 3.5-inch 480×320 ILI9488 TFT, XPT2046 resistive touch, Li-ion charging and OR-FET power-path circuitry, MAX98357A I²S audio, Wi-Fi, ESP-NOW peer play, USB-C host access, and signed A/B firmware updates on a custom ESP32-S3 board.
+                </p>
+                <p>
+                    The distinguishing engineering scope is synchronization: hardware pin intent, firmware configuration, generated documentation, PCB connectivity, simulation benches, and test evidence are deliberately kept aligned as the design evolves.
+                </p>
+                <div class="project-role-strip">
+                    <div>
+                        <span>Role</span>
+                        <strong>Hardware + Firmware</strong>
+                    </div>
+                    <div>
+                        <span>Tools</span>
+                        <strong>KiCad · ESP-IDF · SPICE · Python</strong>
+                    </div>
+                    <div>
+                        <span>Focus</span>
+                        <strong>Product-quality validation</strong>
+                    </div>
+                </div>
             </div>
-            <div class="pcb-gallery">
+            <figure class="overview-visual">
+                <img src="../assets/images/projects/raminox-pcb/layer-overlay.jpg" alt="Raminox PCB top and bottom copper overlay">
+                <figcaption>Top and bottom copper overlay from the routed PCB</figcaption>
+            </figure>
+        </section>
+
+        <section class="case-section" id="system">
+            <div class="section-kicker">At a Glance</div>
+            <h2>One board, several interdependent subsystems</h2>
+            <div class="raminox-stat-grid">
+                <div class="raminox-stat">
+                    <i class="fas fa-microchip"></i>
+                    <strong>ESP32-S3-WROOM-1</strong>
+                    <span>Dual-core Xtensa LX7 · 8 MB flash</span>
+                </div>
+                <div class="raminox-stat">
+                    <i class="fas fa-display"></i>
+                    <strong>480×320 ILI9488</strong>
+                    <span>3.5-inch TFT over shared SPI2</span>
+                </div>
+                <div class="raminox-stat">
+                    <i class="fas fa-hand-pointer"></i>
+                    <strong>XPT2046 Touch</strong>
+                    <span>PENIRQ + calibration in NVS</span>
+                </div>
+                <div class="raminox-stat">
+                    <i class="fas fa-volume-up"></i>
+                    <strong>MAX98357A</strong>
+                    <span>I²S class-D audio output</span>
+                </div>
+                <div class="raminox-stat">
+                    <i class="fas fa-network-wired"></i>
+                    <strong>FPR / ESP-NOW</strong>
+                    <span>Peer-to-peer wireless play</span>
+                </div>
+                <div class="raminox-stat">
+                    <i class="fas fa-shield-alt"></i>
+                    <strong>ECDSA-P256 OTA</strong>
+                    <span>Signed manifest + A/B partitions</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="case-section" id="hardware">
+            <div class="section-kicker">Hardware Architecture</div>
+            <h2>Power, display, input, audio, and debug designed together</h2>
+            <div class="system-flow" aria-label="Raminox hardware system flow">
+                <div class="flow-chain">
+                    <div class="flow-node flow-input"><span>Li-ion / USB-C</span><small>keyed J7 + native USB-C</small></div>
+                    <div class="flow-connector"><i class="fas fa-arrow-right"></i></div>
+                    <div class="flow-node flow-power"><span>Power management</span><small>MCP73831 charge · OR-FET path · battery sense</small></div>
+                    <div class="flow-connector"><i class="fas fa-arrow-right"></i></div>
+                    <div class="flow-node flow-core"><span>ESP32-S3</span><small>application processor + wireless radio</small></div>
+                </div>
+                <div class="flow-branches">
+                    <div><i class="fas fa-display"></i><span>SPI2 display + touch</span></div>
+                    <div><i class="fas fa-volume-up"></i><span>I²S class-D audio</span></div>
+                    <div><i class="fas fa-wifi"></i><span>Wi-Fi / ESP-NOW / OTA</span></div>
+                    <div><i class="fas fa-terminal"></i><span>RXL1 host link</span></div>
+                </div>
+            </div>
+            <div class="hardware-grid">
+                <article class="hardware-card">
+                    <div class="hardware-icon"><i class="fas fa-battery-three-quarters"></i></div>
+                    <h3>Power architecture</h3>
+                    <p>Keyed J7 battery input, MCP73831 charging, OR-FET power path, and a gated 10k/10k battery-sense divider on ADC1.</p>
+                    <ul>
+                        <li>USB presence, charging behavior, and battery-only operation represented in power simulation benches</li>
+                        <li>Charge, hot-plug, brownout, surge, ESD, and load-step corners included in simulation</li>
+                    </ul>
+                </article>
+                <article class="hardware-card">
+                    <div class="hardware-icon"><i class="fas fa-display"></i></div>
+                    <h3>Display and touch</h3>
+                    <p>ILI9488 TFT and XPT2046 resistive touch share the SPI2 bus to conserve pins while preserving separate control signals.</p>
+                    <ul>
+                        <li>Touch interrupt through PENIRQ</li>
+                        <li>Calibration blob stored in NVS</li>
+                        <li>Display pipeline isolated behind a panel port</li>
+                    </ul>
+                </article>
+                <article class="hardware-card">
+                    <div class="hardware-icon"><i class="fas fa-volume-up"></i></div>
+                    <h3>Audio path</h3>
+                    <p>MAX98357A converts the ESP32-S3 I²S stream directly into speaker-level class-D audio.</p>
+                    <ul>
+                        <li>Optional analog SD-mode mux on revisions that populate it</li>
+                        <li>Audio synth, music sequencing, and transport logic covered by host tests</li>
+                    </ul>
+                </article>
+                <article class="hardware-card">
+                    <div class="hardware-icon"><i class="fas fa-plug"></i></div>
+                    <h3>Host link and expansion</h3>
+                    <p>Native USB-Serial-JTAG provides programming, console access, RXL1 diagnostics, screen mirroring, and touch injection.</p>
+                    <ul>
+                        <li>Zero-build browser control panel mirrors the firmware scene</li>
+                        <li>I²C expansion access remains documented while the touchscreen stays the primary UI input</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <section class="case-section" id="interfaces">
+            <div class="section-kicker">Interface Evidence</div>
+            <h2>Pin intent is explicit and machine-checkable</h2>
+            <p class="section-intro">
+                The generated hardware interface reference comes from <code>firmware/tools/pins.json</code>. These are the manifest-declared signal assignments used to check firmware configuration, generated documentation, schematic connectivity, and PCB wiring for drift.
+            </p>
+            <div class="table-wrap">
+                <table class="interface-table">
+                    <thead>
+                        <tr>
+                            <th>Subsystem</th>
+                            <th>Signal map</th>
+                            <th>Design note</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>ILI9488 display</td>
+                            <td><code>CS 9 · MOSI 11 · SCK 12 · MISO 13 · D/C 21 · RST 14 · BL 8</code></td>
+                            <td>SPI2 display bus with panel control and backlight ownership</td>
+                        </tr>
+                        <tr>
+                            <td>XPT2046 touch</td>
+                            <td><code>CS 10 · DOUT 13 · PENIRQ 18</code></td>
+                            <td>Shares SPI2 at lower touch-controller speed; calibration persists in NVS</td>
+                        </tr>
+                        <tr>
+                            <td>MAX98357A audio</td>
+                            <td><code>BCLK 39 · LRC 40 · DIN 38 · SD 42 · DFM 41</code></td>
+                            <td>I²S class-D output; analog mux support depends on board population</td>
+                        </tr>
+                        <tr>
+                            <td>Battery sense</td>
+                            <td><code>ADC GPIO1 · gate GPIO2</code></td>
+                            <td>Gated divider reduces unnecessary battery drain</td>
+                        </tr>
+                        <tr>
+                            <td>OLED expansion</td>
+                            <td><code>I²C GPIO47/48</code></td>
+                            <td>Header remains available although the SSD1306 firmware driver is retired</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="case-section" id="firmware">
+            <div class="section-kicker">Firmware Architecture</div>
+            <h2>Explicit composition keeps a growing system inspectable</h2>
+            <div class="firmware-layout">
+                <div class="layer-diagram" aria-label="Raminox firmware layer diagram">
+                    <div class="layer layer-top"><span>app_main</span><small>only composition root · owns startup, task creation, large buffers</small></div>
+                    <div class="layer-arrow"><i class="fas fa-arrow-down"></i></div>
+                    <div class="layer"><span>Pages · Games · Services</span><small>product behavior and user experience</small></div>
+                    <div class="layer-arrow"><i class="fas fa-arrow-down"></i></div>
+                    <div class="layer"><span>Injected Role Ports</span><small>settings, display, audio, peer link, system services</small></div>
+                    <div class="layer-arrow"><i class="fas fa-arrow-down"></i></div>
+                    <div class="layer"><span>Drivers · Protocol Cores · Storage</span><small>C boundaries, pure host-testable logic, fixed formats</small></div>
+                    <div class="layer-arrow"><i class="fas fa-arrow-down"></i></div>
+                    <div class="layer layer-bottom"><span>ESP-IDF · FreeRTOS · Hardware</span><small>platform foundation</small></div>
+                </div>
+                <div class="firmware-copy">
+                    <p>
+                        Dependencies flow downward only. <code>app_main</code> is the sole orchestrator: components do not initialize themselves from constructors or hidden linker tricks, and the layer graph is checked against CMake dependencies for cycles.
+                    </p>
+                    <p>
+                        C is reserved for drivers, ISRs, fixed wire/storage formats, and pure host-testable cores. C++ is used for UI, games, services, ports, and composition. Pages consume injected role ports rather than ESP-IDF APIs directly, so core behavior can run in host tests.
+                    </p>
+                    <p>
+                        Memory ownership is part of the design. Mutually exclusive foreground tasks share a foreground slot, large buffers are owned by <code>app_main</code> and injected, and owned firmware allocates through a project memory facade rather than unrestricted heap calls.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="case-section" id="verification">
+            <div class="section-kicker">Verification Pipeline</div>
+            <h2>Validation is part of the architecture, not an afterthought</h2>
+            <div class="verification-pipeline">
+                <article>
+                    <span>01</span>
+                    <h3>Declare</h3>
+                    <p><code>pins.json</code> is the shared pin manifest and generated interface reference source.</p>
+                </article>
+                <article>
+                    <span>02</span>
+                    <h3>Synchronize</h3>
+                    <p>Kconfig defaults, sdkconfig overrides, firmware code, generated docs, schematic, and PCB netlist are checked for drift.</p>
+                </article>
+                <article>
+                    <span>03</span>
+                    <h3>Gate the PCB</h3>
+                    <p>Generated design rules, kicad-cli DRC/ERC, schematic/layout parity, library lint, custom checks, and fabrication outputs.</p>
+                </article>
+                <article>
+                    <span>04</span>
+                    <h3>Simulate risk</h3>
+                    <p>KiCad netlists feed ngspice/LTspice benches for power-tree, charge, hot-plug, brownout, surge, ESD, load-step, and absolute-maximum cases.</p>
+                </article>
+                <article>
+                    <span>05</span>
+                    <h3>Test firmware</h3>
+                    <p>Host tests, fuzzing, timing checks, audio-render gates, software-in-the-loop peripheral exercise, and verification-matrix evidence.</p>
+                </article>
+                <article>
+                    <span>06</span>
+                    <h3>Validate hardware</h3>
+                    <p>Physical-board tests use the RXL1 host link for screen mirroring, touch injection, diagnostics, and bench evidence.</p>
+                </article>
+            </div>
+            <div class="risk-note">
+                <i class="fas fa-shield-alt"></i>
+                <p><strong>Risk policy:</strong> realistic board-damaging faults are hard gates. Out-of-scope misuse is documented as an accepted limit instead of driving unnecessary cost into the design.</p>
+            </div>
+        </section>
+
+        <section class="case-section" id="decisions">
+            <div class="section-kicker">Engineering Decisions</div>
+            <h2>Design choices made for system-level reasons</h2>
+            <div class="decision-grid">
+                <article>
+                    <h3>Single pin manifest</h3>
+                    <p>Prevents documentation, firmware, schematic, and PCB pin assignments from drifting apart.</p>
+                    <span>Cost: every pin change must update the manifest and pass the audit.</span>
+                </article>
+                <article>
+                    <h3>Shared SPI2 display/touch bus</h3>
+                    <p>Conserves ESP32-S3 pins while supporting a large display and resistive touch.</p>
+                    <span>Cost: chip-select, speed, and bus ownership must be explicit.</span>
+                </article>
+                <article>
+                    <h3>Foreground task slot</h3>
+                    <p>Keeps mutually exclusive games and tools from each carrying a permanent stack allocation.</p>
+                    <span>Cost: foreground tasks need disciplined park/resume behavior.</span>
+                </article>
+                <article>
+                    <h3>Injected ports over direct IDF calls</h3>
+                    <p>Makes page, game, and service logic host-testable and isolates platform dependencies.</p>
+                    <span>Cost: more upfront interface design.</span>
+                </article>
+                <article>
+                    <h3>USB-C RXL1 host link</h3>
+                    <p>Turns the native USB interface into a practical verification and debugging tool.</p>
+                    <span>Cost: protocol versioning and command handling become product surface area.</span>
+                </article>
+                <article>
+                    <h3>Signed OTA with A/B partitions</h3>
+                    <p>Makes update integrity and rollback behavior part of the firmware platform.</p>
+                    <span>Cost: manifest signing, key handling, and release tooling must stay disciplined.</span>
+                </article>
+            </div>
+        </section>
+
+        <section class="case-section" id="gallery">
+            <div class="section-kicker">PCB Gallery</div>
+            <h2>Board evidence</h2>
+            <div class="pcb-gallery raminox-pcb-gallery">
                 <figure>
                     <img src="../assets/images/projects/raminox-pcb/top-layer.jpg" alt="Raminox PCB top copper layer">
-                    <figcaption>Top copper routing and component placement</figcaption>
+                    <figcaption><strong>Top layer</strong><span>Component placement and copper routing</span></figcaption>
                 </figure>
                 <figure>
                     <img src="../assets/images/projects/raminox-pcb/bottom-layer.jpg" alt="Raminox PCB bottom copper layer">
-                    <figcaption>Bottom copper routing and return paths</figcaption>
+                    <figcaption><strong>Bottom layer</strong><span>Return paths and secondary routing</span></figcaption>
                 </figure>
                 <figure>
                     <img src="../assets/images/projects/raminox-pcb/layer-overlay.jpg" alt="Raminox PCB top and bottom copper overlay">
-                    <figcaption>Combined copper view used for connectivity review</figcaption>
+                    <figcaption><strong>Overlay</strong><span>Combined connectivity review</span></figcaption>
                 </figure>
             </div>
-        </div>
+        </section>
 
-        <div class="section-block">
-            <h2><i class="fas fa-rocket"></i> Project Overview</h2>
-            <p class="lead-para">
-                Raminox is a custom ESP32-S3 handheld console platform designed as a complete hardware system rather than a development-board prototype. The board integrates a 3.5-inch 480×320 ILI9488 TFT, XPT2046 resistive touch, USB-C native host connectivity, Li-ion charging and OR-FET power-path circuitry, and a MAX98357A I²S class-D audio amplifier.
+        <section class="case-section case-closing" id="discussion">
+            <div class="section-kicker">Why It Matters</div>
+            <h2>A complete hardware-engineering work sample</h2>
+            <p>
+                Raminox demonstrates the full hardware-product chain: schematic and PCB design, power-path reasoning, firmware architecture, interface discipline, simulation, test automation, release integrity, and physical validation.
             </p>
-            <p class="lead-para">
-                The firmware is just as important as the board: a page-based UI and game framework, Wi-Fi and signed OTA updates, ESP-NOW peer-to-peer play through the FPR protocol, NVS-backed settings, and an RXL1 host link for screen mirroring, touch injection, diagnostics, and hardware verification. The result is a platform for studying real product constraints: power, pin budgeting, RF, memory, real-time display work, audio timing, and maintainable firmware architecture.
+            <p>
+                The strongest technical discussion points are the hardware/firmware synchronization gate, HWSIM power-risk policy, RXL1 host-link verification, memory ownership model, and the tradeoffs behind signed OTA and peer networking.
             </p>
-        </div>
-
-        <div class="section-block">
-            <h2><i class="fas fa-microchip"></i> Hardware Architecture</h2>
-            <ul class="feature-list">
-                <li><strong>ESP32-S3-WROOM-1 processing platform:</strong> Dual-core Xtensa LX7, 8 MB flash, native USB-Serial-JTAG, Wi-Fi, and enough compute for display, input, audio, storage, networking, and application firmware.</li>
-                <li><strong>USB-C native host link:</strong> Programming, console access, RXL1 screen mirroring, touch injection, and diagnostics over the ESP32-S3 USB-Serial-JTAG interface.</li>
-                <li><strong>Li-ion power system:</strong> Keyed J7 battery input, MCP73831 charging, OR-FET power path, gated 10k/10k battery-sense divider on ADC1, and careful attention to USB-powered versus battery-powered behavior.</li>
-                <li><strong>Display and touch interfaces:</strong> ILI9488 480×320 TFT over SPI2 with the XPT2046 resistive touch controller sharing the bus, plus PENIRQ and touch calibration stored in NVS.</li>
-                <li><strong>MAX98357A audio path:</strong> I²S digital audio into a class-D amplifier, with an optional analog SD-mode mux on board revisions that populate it.</li>
-                <li><strong>Expansion and debugging:</strong> OLED/expansion headers, test access, native USB diagnostics, and a web control panel that can mirror the firmware scene without reading pixels back from the TFT.</li>
-            </ul>
-        </div>
-
-        <div class="section-block">
-            <h2><i class="fas fa-layer-group"></i> Firmware Architecture Decisions</h2>
-            <p class="lead-para">
-                The firmware uses explicit composition rather than hidden initialization: <code>app_main</code> is the only place components are initialized and tasks are started. Dependencies flow downward through a gated layer graph, so drivers, services, pages, games, and UI code cannot turn into circular dependencies as the system grows.
-            </p>
-            <p class="lead-para">
-                The C/C++ split is deliberate. C is used for drivers, ISRs, fixed wire/storage formats, and host-testable pure cores; C++ is used for UI, games, services, ports, and composition. Interfaces are injected from <code>main</code>, which keeps page and game logic independent of ESP-IDF calls and makes much of the firmware host-testable.
-            </p>
-            <p class="lead-para">
-                Memory decisions are part of the architecture: mutually exclusive foreground tasks share a foreground slot instead of every game carrying its own stack, big buffers are owned by <code>app_main</code> and injected, and owned firmware allocates through a project memory facade rather than unrestricted libc heap calls.
-            </p>
-            <p class="lead-para">
-                Product features sit on top of that foundation: a page-based UI and utility apps, a game framework, Wi-Fi credential management, signed ECDSA-P256 OTA manifests with A/B partitions, NVS settings storage, and FPR peer-to-peer networking over ESP-NOW.
-            </p>
-        </div>
-
-        <div class="section-block">
-            <h2><i class="fas fa-check-double"></i> Verification Workflow</h2>
-            <p class="lead-para">
-                The hardware audit is built around a single source of truth: <code>firmware/tools/pins.json</code>. Generated interface documentation, Kconfig defaults, sdkconfig overrides, firmware code, the KiCad schematic, and the PCB netlist are checked against that manifest. When layers disagree, the KiCad schematic is treated as the hardware authority and the other layers are synchronized to it unless the drawn wiring cannot work.
-            </p>
-            <p class="lead-para">
-                The simulation flow goes beyond a one-off SPICE schematic. The KiCad netlist feeds ngspice/LTspice benches for the power tree, battery sensing, charge cycle, hot-plug behavior, brownout, audio rail, load steps, surge/ESD cases, and component absolute-maximum checks. A defect ledger separates board-damaging faults from accepted out-of-scope misuse instead of hiding residual risk.
-            </p>
-            <p class="lead-para">
-                The PCB gate combines generated design rules, kicad-cli DRC and ERC, schematic/layout parity, footprint-library lint, custom checks, and a baseline ratchet. Fabrication output includes JLCPCB gerbers, drill files, and an interactive BOM. On the firmware side, the verification matrix maps each subsystem to host tests, fuzzing, hardware simulation, timing checks, and physical-bench evidence.
-            </p>
-            <p class="lead-para">
-                The hardware-risk policy is explicit: faults that can damage the board in realistic normal use are hard gates, while user-inflicted misuse outside the design target is documented as an accepted limit. That keeps protection focused on hot-plug behavior, ESD exposure, supply sag, strap contention, and other faults the board can actually meet—without overdesigning for one-in-a-lifetime abuse.
-            </p>
-        </div>
-
-        <div class="section-block">
-            <h2><i class="fas fa-chart-line"></i> Engineering Highlights</h2>
-            <div class="metrics-grid">
-                <div class="metric-item">
-                    <div class="value">ESP32-S3</div>
-                    <div class="label">Custom Platform</div>
-                </div>
-                <div class="metric-item">
-                    <div class="value">ILI9488</div>
-                    <div class="label">480×320 TFT</div>
-                </div>
-                <div class="metric-item">
-                    <div class="value">XPT2046</div>
-                    <div class="label">Resistive Touch</div>
-                </div>
-                <div class="metric-item">
-                    <div class="value">MAX98357A</div>
-                    <div class="label">I²S Class-D Audio</div>
-                </div>
-                <div class="metric-item">
-                    <div class="value">ECDSA</div>
-                    <div class="label">Signed OTA</div>
-                </div>
-                <div class="metric-item">
-                    <div class="value">HWSIM</div>
-                    <div class="label">SPICE Power Benches</div>
-                </div>
-            </div>
-        </div>
-
-        <div class="section-block">
-            <h2><i class="fas fa-exclamation-triangle"></i> Design Challenges</h2>
-            <p class="lead-para">
-                The hard part was not any single subsystem—it was fitting several interdependent subsystems onto one compact board without creating power, routing, or firmware-integration problems. USB-C, battery charging, display routing, audio, user input, and expansion all compete for board area and microcontroller pins.
-            </p>
-            <p class="lead-para">
-                Power design required reading beyond the schematic symbols: regulator behavior, charge-path constraints, enable logic, protection devices, and the implications of battery-powered versus USB-powered operation. Display and touch routing required careful connector planning because a small footprint mistake can make an expensive display assembly unusable.
-            </p>
-            <p class="lead-para">
-                Firmware integration added another constraint: every pin assignment had to satisfy the ESP32-S3's electrical and muxing limitations while remaining understandable to the software. That is why the project includes automated interface documentation and consistency checks rather than relying on memory or handwritten tables.
-            </p>
-        </div>
-
-        <div class="section-block">
-            <h2><i class="fas fa-tools"></i> Technologies Used</h2>
-            <div class="project-tags">
-                <span class="tag">KiCad</span>
-                <span class="tag">ESP32-S3</span>
-                <span class="tag">USB-C</span>
-                <span class="tag">Li-ion Charging</span>
-                <span class="tag">Power-Path Design</span>
-                <span class="tag">MAX98357A I²S</span>
-                <span class="tag">ILI9488 TFT</span>
-                <span class="tag">XPT2046 Touch</span>
-                <span class="tag">SPICE</span>
-                <span class="tag">Python</span>
-                <span class="tag">DRC</span>
-                <span class="tag">Gerber Output</span>
-                <span class="tag">ESP-NOW / FPR</span>
-                <span class="tag">Signed OTA</span>
-                <span class="tag">RXL1 Host Link</span>
-                <span class="tag">FreeRTOS</span>
-            </div>
-        </div>
-
-        <div class="section-block">
-            <h2><i class="fas fa-brain"></i> What I Learned</h2>
-            <p class="lead-para">
-                Raminox taught me that hardware design is systems engineering. A correct schematic is not enough: the board has to route cleanly, the mechanical connectors have to make sense, the power tree has to behave correctly in every operating mode, and the firmware architecture has to remain maintainable while the hardware evolves.
-            </p>
-            <p class="lead-para">
-                It also reinforced the value of automation and explicit decisions. The most reliable design document is generated from source data, the most reliable pin map is checked by a tool every time the design changes, and the most reliable firmware architecture is one where ownership, layering, memory, and test boundaries are deliberate. That mindset now carries into my hardware-in-the-loop work at Revyr Labs.
-            </p>
-        </div>
-
-        <div class="section-block">
-            <h2><i class="fas fa-info-circle"></i> Project Status</h2>
-            <p class="lead-para">
-                Raminox is a proprietary hardware and firmware platform. Detailed schematics, firmware internals, and design documents are available for technical discussion in the right professional context.
-            </p>
-            <div style="display: flex; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap;">
+            <div class="closing-actions">
                 <a href="../index.html#contact" class="btn btn-primary">
-                    <i class="fas fa-envelope"></i> Contact for Details
+                    <i class="fas fa-envelope"></i> Contact for Technical Walkthrough
                 </a>
-                <a href="../index.html#contact" class="btn btn-outline">
-                    <i class="fas fa-comments"></i> Request Hardware Walkthrough
+                <a href="../index.html#projects" class="btn btn-outline">
+                    <i class="fas fa-arrow-left"></i> Back to Projects
                 </a>
             </div>
-        </div>
-
-        <a href="../index.html#projects" class="back-button" style="margin-top: 2rem;">
-            <i class="fas fa-arrow-left"></i> Back to Portfolio
-        </a>
-    </div>
+        </section>
+    </main>
 
     <script src="../script.js"></script>
 </body>
