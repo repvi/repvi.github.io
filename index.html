@@ -404,7 +404,7 @@
                 <div class="project-info" data-project="2">
                     <h3 class="project-title">
                         <i class="fas fa-lock" style="color: var(--gold); margin-right: 0.5rem;"></i>
-                        Raminox — Custom ESP32-S3 Embedded Display Platform
+                        Raminox — Custom ESP32-S3 Handheld Platform
                         <span class="project-badge">Proprietary</span>
                     </h3>
                     <div class="metrics-summary">
@@ -415,18 +415,18 @@
                         </div>
                         <div class="metric-box">
                             <i class="fas fa-battery-three-quarters metric-icon"></i>
-                            <div class="metric-value">Li-ion</div>
-                            <div class="metric-label">Power Path</div>
+                            <div class="metric-value">480×320</div>
+                            <div class="metric-label">TFT + Touch</div>
                         </div>
                         <div class="metric-box">
                             <i class="fas fa-volume-up metric-icon"></i>
-                            <div class="metric-value">I2S</div>
-                            <div class="metric-label">Audio Amp</div>
+                            <div class="metric-value">MAX98357A</div>
+                            <div class="metric-label">I²S Audio</div>
                         </div>
                         <div class="metric-box">
                             <i class="fas fa-check-double metric-icon"></i>
-                            <div class="metric-value">DRC + SPICE</div>
-                            <div class="metric-label">Verified</div>
+                            <div class="metric-value">Signed OTA</div>
+                            <div class="metric-label">A/B Updates</div>
                         </div>
                     </div>
                     <div class="project-tags">
@@ -434,20 +434,23 @@
                         <span class="tag">ESP32-S3</span>
                         <span class="tag">USB-C</span>
                         <span class="tag">Li-ion Charging</span>
-                        <span class="tag">Display + Touch</span>
-                        <span class="tag">I2S Audio</span>
+                        <span class="tag">ILI9488 TFT</span>
+                        <span class="tag">XPT2046 Touch</span>
+                        <span class="tag">MAX98357A</span>
+                        <span class="tag">FPR / ESP-NOW</span>
+                        <span class="tag">Signed OTA</span>
                         <span class="tag">SPICE</span>
                         <span class="tag">Python Automation</span>
                     </div>
                     <p class="project-description">
-                        Custom ESP32-S3 PCB integrating USB-C programming, Li-ion charging and power-path circuitry, display/touch interfaces, and an I2S audio amplifier. <em class="story-hook">Designed as a complete hardware platform, not a dev-board prototype.</em>
+                        Custom ESP32-S3 handheld platform combining a 3.5-inch 480×320 ILI9488 TFT, XPT2046 resistive touch, Li-ion power path, MAX98357A I²S audio, Wi-Fi/OTA, and ESP-NOW peer play. <em class="story-hook">Designed as a complete hardware/firmware platform, not a dev-board prototype.</em>
                     </p>
                     <p class="project-description">
-                        I verified schematic-to-PCB connectivity, component pin mappings, and power-tree behavior using KiCad DRC, datasheet analysis, and SPICE simulation, then prepared Gerber and drill outputs for fabrication. I also automated hardware-firmware consistency checks in Python, verifying GPIO assignments against KiCad connectivity, configuration defaults, and generated interface documentation.
+                        The repo treats hardware/firmware sync as a hard gate: pin intent lives in one manifest and is checked against Kconfig, firmware code, generated documentation, the KiCad schematic, and PCB connectivity. The verification flow also includes KiCad DRC/ERC, fabrication outputs, SPICE power-tree benches, host/fuzz tests, timing checks, and physical-board validation.
                     </p>
                     <div class="project-links">
                         <a href="./projects/raminox.html" class="btn-small btn-view-details">
-                            <i class="fas fa-eye"></i> View PCB Details
+                            <i class="fas fa-eye"></i> View Platform Details
                         </a>
                         <a href="#contact" class="btn-small request-details" data-subject="Raminox Project - Request Technical Discussion">
                             <i class="fas fa-comments"></i> Discuss Hardware

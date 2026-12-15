@@ -20,7 +20,7 @@
             <i class="fas fa-lock"></i> Proprietary Project
         </span>
         <p class="lead-para">
-            Custom ESP32-S3 embedded display platform: PCB design, power architecture, firmware integration, and validation automation.
+            Custom ESP32-S3 handheld platform: PCB design, power architecture, display/touch firmware, audio, networking, and validation automation.
         </p>
     </div>
 
@@ -33,7 +33,7 @@
             <h2><i class="fas fa-images"></i> PCB Design Gallery</h2>
             <div class="pcb-hero-image">
                 <img src="../assets/images/projects/raminox.jpg" alt="Raminox custom ESP32-S3 PCB 3D render">
-                <p class="image-caption">KiCad 3D render of the custom Raminox board, including USB-C, display/touch interface, audio circuitry, power input, and expansion headers.</p>
+                <p class="image-caption">KiCad 3D render of the custom Raminox board, including USB-C, the display/touch connector, MAX98357A audio circuitry, power input, and expansion headers.</p>
             </div>
             <div class="pcb-gallery">
                 <figure>
@@ -54,35 +54,54 @@
         <div class="section-block">
             <h2><i class="fas fa-rocket"></i> Project Overview</h2>
             <p class="lead-para">
-                Raminox is a custom ESP32-S3 embedded display platform designed as a complete hardware system rather than a development-board prototype. The board integrates USB-C programming, Li-ion charging and power-path circuitry, display and touch interfaces, and an I2S audio amplifier.
+                Raminox is a custom ESP32-S3 handheld console platform designed as a complete hardware system rather than a development-board prototype. The board integrates a 3.5-inch 480×320 ILI9488 TFT, XPT2046 resistive touch, USB-C native host connectivity, Li-ion charging and OR-FET power-path circuitry, and a MAX98357A I²S class-D audio amplifier.
             </p>
             <p class="lead-para">
-                The project combines schematic capture, PCB layout, component selection, firmware integration, and validation automation. It demonstrates the full hardware-engineering workflow: translating system requirements into a schematic, routing the board in KiCad, checking electrical connectivity, preparing fabrication outputs, and automating consistency checks between the PCB and firmware.
+                The firmware is just as important as the board: a page-based UI and game framework, Wi-Fi and signed OTA updates, ESP-NOW peer-to-peer play through the FPR protocol, NVS-backed settings, and an RXL1 host link for screen mirroring, touch injection, diagnostics, and hardware verification. The result is a platform for studying real product constraints: power, pin budgeting, RF, memory, real-time display work, audio timing, and maintainable firmware architecture.
             </p>
         </div>
 
         <div class="section-block">
             <h2><i class="fas fa-microchip"></i> Hardware Architecture</h2>
             <ul class="feature-list">
-                <li><strong>ESP32-S3 processing platform:</strong> Native USB programming and debugging, wireless capability, and sufficient compute for display, input, audio, storage, and application firmware.</li>
-                <li><strong>USB-C interface:</strong> Modern programming and power input path with the required configuration-channel circuitry and connector integration.</li>
-                <li><strong>Li-ion power system:</strong> Charging and power-path circuitry for battery-powered operation, with careful attention to supply sequencing and power-tree behavior.</li>
-                <li><strong>Display and touch interfaces:</strong> Dedicated high-pin-count routing for the embedded display and touch controller, designed around signal length, connector orientation, and manufacturability.</li>
-                <li><strong>I2S audio amplifier:</strong> Digital audio output path for speaker drive without relying on low-quality PWM audio.</li>
-                <li><strong>Expansion and debugging:</strong> Header access for development, testpoints, and future hardware iteration.</li>
+                <li><strong>ESP32-S3-WROOM-1 processing platform:</strong> Dual-core Xtensa LX7, 8 MB flash, native USB-Serial-JTAG, Wi-Fi, and enough compute for display, input, audio, storage, networking, and application firmware.</li>
+                <li><strong>USB-C native host link:</strong> Programming, console access, RXL1 screen mirroring, touch injection, and diagnostics over the ESP32-S3 USB-Serial-JTAG interface.</li>
+                <li><strong>Li-ion power system:</strong> Keyed J7 battery input, MCP73831 charging, OR-FET power path, gated 10k/10k battery-sense divider on ADC1, and careful attention to USB-powered versus battery-powered behavior.</li>
+                <li><strong>Display and touch interfaces:</strong> ILI9488 480×320 TFT over SPI2 with the XPT2046 resistive touch controller sharing the bus, plus PENIRQ and touch calibration stored in NVS.</li>
+                <li><strong>MAX98357A audio path:</strong> I²S digital audio into a class-D amplifier, with an optional analog SD-mode mux on board revisions that populate it.</li>
+                <li><strong>Expansion and debugging:</strong> OLED/expansion headers, test access, native USB diagnostics, and a web control panel that can mirror the firmware scene without reading pixels back from the TFT.</li>
             </ul>
+        </div>
+
+        <div class="section-block">
+            <h2><i class="fas fa-layer-group"></i> Firmware Architecture Decisions</h2>
+            <p class="lead-para">
+                The firmware uses explicit composition rather than hidden initialization: <code>app_main</code> is the only place components are initialized and tasks are started. Dependencies flow downward through a gated layer graph, so drivers, services, pages, games, and UI code cannot turn into circular dependencies as the system grows.
+            </p>
+            <p class="lead-para">
+                The C/C++ split is deliberate. C is used for drivers, ISRs, fixed wire/storage formats, and host-testable pure cores; C++ is used for UI, games, services, ports, and composition. Interfaces are injected from <code>main</code>, which keeps page and game logic independent of ESP-IDF calls and makes much of the firmware host-testable.
+            </p>
+            <p class="lead-para">
+                Memory decisions are part of the architecture: mutually exclusive foreground tasks share a foreground slot instead of every game carrying its own stack, big buffers are owned by <code>app_main</code> and injected, and owned firmware allocates through a project memory facade rather than unrestricted libc heap calls.
+            </p>
+            <p class="lead-para">
+                Product features sit on top of that foundation: a page-based UI and utility apps, a game framework, Wi-Fi credential management, signed ECDSA-P256 OTA manifests with A/B partitions, NVS settings storage, and FPR peer-to-peer networking over ESP-NOW.
+            </p>
         </div>
 
         <div class="section-block">
             <h2><i class="fas fa-check-double"></i> Verification Workflow</h2>
             <p class="lead-para">
-                I verified schematic-to-PCB connectivity, component pin mappings, and power-tree behavior using KiCad design rule checks, datasheet analysis, and SPICE simulation. This review caught the kinds of integration errors that are expensive after fabrication: wrong pin ordering, inconsistent net naming, missing passive components, and power-rail mistakes.
+                The hardware audit is built around a single source of truth: <code>firmware/tools/pins.json</code>. Generated interface documentation, Kconfig defaults, sdkconfig overrides, firmware code, the KiCad schematic, and the PCB netlist are checked against that manifest. When layers disagree, the KiCad schematic is treated as the hardware authority and the other layers are synchronized to it unless the drawn wiring cannot work.
             </p>
             <p class="lead-para">
-                After layout review, I prepared Gerber and drill outputs for fabrication. The design review included copper routing, component footprints, connector orientation, mounting holes, keep-out regions, silkscreen references, and manufacturing export consistency.
+                The simulation flow goes beyond a one-off SPICE schematic. The KiCad netlist feeds ngspice/LTspice benches for the power tree, battery sensing, charge cycle, hot-plug behavior, brownout, audio rail, load steps, surge/ESD cases, and component absolute-maximum checks. A defect ledger separates board-damaging faults from accepted out-of-scope misuse instead of hiding residual risk.
             </p>
             <p class="lead-para">
-                The most important validation piece is automation: Python tooling checks firmware GPIO assignments against KiCad connectivity, configuration defaults, and generated interface documentation. That reduces the common embedded failure mode where the firmware and hardware slowly drift apart as the board evolves.
+                The PCB gate combines generated design rules, kicad-cli DRC and ERC, schematic/layout parity, footprint-library lint, custom checks, and a baseline ratchet. Fabrication output includes JLCPCB gerbers, drill files, and an interactive BOM. On the firmware side, the verification matrix maps each subsystem to host tests, fuzzing, hardware simulation, timing checks, and physical-bench evidence.
+            </p>
+            <p class="lead-para">
+                The hardware-risk policy is explicit: faults that can damage the board in realistic normal use are hard gates, while user-inflicted misuse outside the design target is documented as an accepted limit. That keeps protection focused on hot-plug behavior, ESD exposure, supply sag, strap contention, and other faults the board can actually meet—without overdesigning for one-in-a-lifetime abuse.
             </p>
         </div>
 
@@ -94,24 +113,24 @@
                     <div class="label">Custom Platform</div>
                 </div>
                 <div class="metric-item">
-                    <div class="value">USB-C</div>
-                    <div class="label">Programming + Power</div>
+                    <div class="value">ILI9488</div>
+                    <div class="label">480×320 TFT</div>
                 </div>
                 <div class="metric-item">
-                    <div class="value">Li-ion</div>
-                    <div class="label">Charging + Power Path</div>
+                    <div class="value">XPT2046</div>
+                    <div class="label">Resistive Touch</div>
                 </div>
                 <div class="metric-item">
-                    <div class="value">I2S</div>
-                    <div class="label">Audio Amplifier</div>
+                    <div class="value">MAX98357A</div>
+                    <div class="label">I²S Class-D Audio</div>
                 </div>
                 <div class="metric-item">
-                    <div class="value">DRC</div>
-                    <div class="label">Connectivity Checks</div>
+                    <div class="value">ECDSA</div>
+                    <div class="label">Signed OTA</div>
                 </div>
                 <div class="metric-item">
-                    <div class="value">Python</div>
-                    <div class="label">Hardware/Firmware Checks</div>
+                    <div class="value">HWSIM</div>
+                    <div class="label">SPICE Power Benches</div>
                 </div>
             </div>
         </div>
@@ -137,22 +156,27 @@
                 <span class="tag">USB-C</span>
                 <span class="tag">Li-ion Charging</span>
                 <span class="tag">Power-Path Design</span>
-                <span class="tag">I2S Audio</span>
-                <span class="tag">Display + Touch</span>
+                <span class="tag">MAX98357A I²S</span>
+                <span class="tag">ILI9488 TFT</span>
+                <span class="tag">XPT2046 Touch</span>
                 <span class="tag">SPICE</span>
                 <span class="tag">Python</span>
                 <span class="tag">DRC</span>
                 <span class="tag">Gerber Output</span>
+                <span class="tag">ESP-NOW / FPR</span>
+                <span class="tag">Signed OTA</span>
+                <span class="tag">RXL1 Host Link</span>
+                <span class="tag">FreeRTOS</span>
             </div>
         </div>
 
         <div class="section-block">
             <h2><i class="fas fa-brain"></i> What I Learned</h2>
             <p class="lead-para">
-                Raminox taught me that hardware design is systems engineering. A correct schematic is not enough: the board has to route cleanly, the mechanical connectors have to make sense, the power tree has to behave correctly in every operating mode, and the firmware has to agree with the hardware exactly.
+                Raminox taught me that hardware design is systems engineering. A correct schematic is not enough: the board has to route cleanly, the mechanical connectors have to make sense, the power tree has to behave correctly in every operating mode, and the firmware architecture has to remain maintainable while the hardware evolves.
             </p>
             <p class="lead-para">
-                It also reinforced the value of automation. The most reliable design document is one generated from source data, and the most reliable pin map is one checked by a tool every time the design changes. That mindset now carries into my hardware-in-the-loop work at Revyr Labs.
+                It also reinforced the value of automation and explicit decisions. The most reliable design document is generated from source data, the most reliable pin map is checked by a tool every time the design changes, and the most reliable firmware architecture is one where ownership, layering, memory, and test boundaries are deliberate. That mindset now carries into my hardware-in-the-loop work at Revyr Labs.
             </p>
         </div>
 
