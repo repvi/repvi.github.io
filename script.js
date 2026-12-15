@@ -136,6 +136,12 @@ document.addEventListener('DOMContentLoaded', () => {
     // Contact Form (Formspree)
     // ============================================
     const contactForm = document.getElementById('contactForm');
+    const requestedSubject = new URLSearchParams(window.location.search).get('subject');
+
+    if (contactForm && requestedSubject) {
+        const subjectInput = contactForm.querySelector('input[name="subject"]');
+        if (subjectInput) subjectInput.value = requestedSubject;
+    }
 
     if (contactForm) {
         contactForm.addEventListener('submit', (e) => {
