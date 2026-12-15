@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="STM32H755 digital oscilloscope firmware using timer-triggered 12-bit ADC capture, circular DMA, ILI9486 SPI waveform rendering, and cache-aware embedded design.">
+    <link rel="canonical" href="https://repvi.github.io/projects/stm32-oscilloscope.html">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://repvi.github.io/projects/stm32-oscilloscope.html">
+    <meta property="og:title" content="STM32H755 Digital Oscilloscope | Alejandro Ramirez">
+    <meta property="og:description" content="STM32H755 digital oscilloscope firmware using timer-triggered 12-bit ADC capture, circular DMA, ILI9486 SPI waveform rendering, and cache-aware embedded design.">
+    <meta property="og:image" content="https://repvi.github.io/assets/images/og-image.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="STM32H755 Digital Oscilloscope | Alejandro Ramirez">
+    <meta name="twitter:description" content="STM32H755 digital oscilloscope firmware using timer-triggered 12-bit ADC capture, circular DMA, ILI9486 SPI waveform rendering, and cache-aware embedded design.">
+    <meta name="twitter:image" content="https://repvi.github.io/assets/images/og-image.jpg">
+    <title>STM32H755 Digital Oscilloscope | Alejandro Ramirez</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/favicon-32x32.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../responsive.css">
+    <link rel="stylesheet" href="project-page.css">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <main id="main-content" tabindex="-1">
+    <div class="project-header">
+        <h1 class="my-heading">
+            <i class="fas fa-wave-square"></i> STM32H755 Digital Oscilloscope
+        </h1>
+        <p class="lead-para">
+            Timer-triggered ADC capture and waveform display firmware on STM32H755.
+        </p>
+        <p class="highlight-text">
+            Circular DMA acquisition, SPI display output, cache-aware transfers, and embedded debugging
+        </p>
+    </div>
+
+    <div class="project-content">
+        <a href="../index.html#projects" class="back-button">
+            <i class="fas fa-arrow-left"></i> Back to Portfolio
+        </a>
+
+
+        <div class="section-block">
+            <h2><i class="fas fa-rocket"></i> Project Overview</h2>
+            <p class="lead-para">
+                This project implements the firmware foundation for a digital oscilloscope on the STM32H755. It combines timer-triggered ADC sampling, circular DMA capture, waveform rendering, and an ILI9486 SPI display.
+            </p>
+            <p class="lead-para">
+                The design exposes real embedded-system concerns: sampling clocks, DMA interrupts, cache coherence, software-controlled chip select, SPI transfer completion, and the split between acquisition and presentation.
+            </p>
+        </div>
+
+        <div class="section-block">
+            <h2><i class="fas fa-water"></i> Acquisition Pipeline</h2>
+<ul class="feature-list">
+                <li><strong>MCU:</strong> STM32H755 dual-core platform, with the oscilloscope application centered on the CM7 core.</li>
+                <li><strong>ADC input:</strong> ADC1 channel 2 on PF11, configured for 12-bit resolution.</li>
+                <li><strong>Sampling trigger:</strong> TIM6 TRGO starts conversions, decoupling sample timing from software loop jitter.</li>
+                <li><strong>Data movement:</strong> ADC conversion data uses circular DMA so capture continues without per-sample CPU copies.</li>
+                <li><strong>Interrupt path:</strong> DMA stream interrupts and ADC/DMA linkage are explicitly initialized in the STM32 HAL layer.</li>
+            </ul>
+        </div>
+
+        <div class="section-block">
+            <h2><i class="fas fa-display"></i> Display Pipeline</h2>
+<ul class="feature-list">
+                <li><strong>Panel:</strong> ILI9486 SPI display driven through SPI1.</li>
+                <li><strong>Pinout:</strong> PA5 SPI clock, PD7 MOSI, PA0 software chip-select, PA1 reset, and PA3 data/command select.</li>
+                <li><strong>DMA output:</strong> SPI transmit DMA is used for larger framebuffer chunks rather than byte-at-a-time blocking writes.</li>
+                <li><strong>Cache handling:</strong> CM7 D-cache maintenance is required before DMA transmit so the DMA engine sees the intended buffer contents.</li>
+                <li><strong>Transfer discipline:</strong> chip-select remains low for the complete transfer and rises only after DMA completion.</li>
+            </ul>
+        </div>
+
+        <div class="section-block">
+            <h2><i class="fas fa-compass"></i> Engineering Decisions</h2>
+            <p class="lead-para">
+                The design treats timing and memory movement as first-class problems. Timer hardware starts conversions, DMA moves both acquisition and display data, and the CPU is left responsible for control and rendering decisions rather than manual transport loops.
+            </p>
+            <p class="lead-para">
+                The documentation captures practical hardware details: pin mappings, cache-clean requirements, CS/DCX sequencing, debug checklists, and concrete troubleshooting steps for a blank display. Those details separate a board-level prototype from a block diagram.
+            </p>
+        </div>
+
+        <div class="section-block">
+            <h2><i class="fas fa-tools"></i> Technologies Used</h2>
+            <div class="project-tags">
+                <span class="tag">STM32H755</span>
+                <span class="tag">ADC</span>
+                <span class="tag">DMA Circular</span>
+                <span class="tag">TIM6</span>
+                <span class="tag">SPI1</span>
+                <span class="tag">ILI9486</span>
+                <span class="tag">FreeRTOS</span>
+                <span class="tag">C</span>
+                <span class="tag">CMake</span>
+            </div>
+        </div>
+
+        <div class="section-block">
+            <h2><i class="fas fa-code-branch"></i> Source and Documentation</h2>
+            <p class="lead-para">
+                The source repository is currently private. This page summarizes the implementation details and hardware notes that are relevant for review.
+            </p>
+            <div style="display: flex; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap;">
+                <a href="../index.html#contact" class="btn btn-primary">
+                    <i class="fas fa-envelope"></i> Request Repository Access
+                </a>
+                <a href="../index.html#projects" class="btn btn-outline">
+                    <i class="fas fa-arrow-left"></i> Back to Projects
+                </a>
+            </div>
+        </div>
+
+        <a href="../index.html#projects" class="back-button" style="margin-top: 2rem;">
+            <i class="fas fa-arrow-left"></i> Back to Portfolio
+        </a>
+    </div>
+
+    </main>
+
+    <script src="../script.js"></script>
+</body>
+</html>

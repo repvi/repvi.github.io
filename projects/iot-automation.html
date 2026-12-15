@@ -3,21 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="IoT Home Automation - Full-Stack Smart Home System by Alejandro Ramirez">
-    <title>IoT Home Automation | Alejandro Ramirez</title>
+    <meta name="description" content="Educational ESP32 monitoring prototype exploring device telemetry, OTA update flow, backend integration, and fleet-management architecture without overstating deployment readiness.">
+    <link rel="canonical" href="https://repvi.github.io/projects/iot-automation.html">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://repvi.github.io/projects/iot-automation.html">
+    <meta property="og:title" content="RetePulse | Alejandro Ramirez">
+    <meta property="og:description" content="Educational ESP32 monitoring prototype exploring device telemetry, OTA update flow, backend integration, and fleet-management architecture without overstating deployment readiness.">
+    <meta property="og:image" content="https://repvi.github.io/assets/images/og-image.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="RetePulse | Alejandro Ramirez">
+    <meta name="twitter:description" content="Educational ESP32 monitoring prototype exploring device telemetry, OTA update flow, backend integration, and fleet-management architecture without overstating deployment readiness.">
+    <meta name="twitter:image" content="https://repvi.github.io/assets/images/og-image.jpg">
+    <title>RetePulse | Alejandro Ramirez</title>
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/favicon-32x32.png">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA==" crossorigin="anonymous" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="../style.css">
     <link rel="stylesheet" href="../responsive.css">
     <link rel="stylesheet" href="project-page.css">
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <main id="main-content" tabindex="-1">
     <div class="project-header">
         <h1 class="my-heading">
-            <i class="fas fa-home"></i> IoT Home Automation
+            <i class="fas fa-cloud-upload-alt"></i> RetePulse
         </h1>
         <p class="lead-para">
-            Full-stack home automation with ESP32 firmware, web/mobile UI, cloud integration, and rollback-safe OTA updates.
+            Educational ESP32 monitoring and OTA-update prototype.
+        </p>
+        <p class="highlight-text">
+            React dashboard, Flask backend, MQTT device communication, and companion ESP-IDF firmware
         </p>
     </div>
 
@@ -26,169 +41,75 @@
             <i class="fas fa-arrow-left"></i> Back to Portfolio
         </a>
 
+
         <div class="section-block">
             <h2><i class="fas fa-rocket"></i> Project Overview</h2>
             <p class="lead-para">
-                <strong>Complete Smart Home Solution!</strong> End-to-end IoT ecosystem featuring custom ESP32 firmware, responsive web/mobile interfaces, and robust cloud infrastructure. Demonstrates full-stack embedded development capabilities from hardware to cloud.
+                RetePulse is a full-stack learning prototype for monitoring ESP32 devices and experimenting with OTA firmware-update workflows. It combines a Vite/React frontend, a Flask backend, MQTT messaging, Socket.IO status updates, and a firmware-upload interface.
+            </p>
+            <p class="lead-para">
+                RetePulse is an educational prototype, not a production fleet-management platform. The project demonstrates architecture and integration without overstating deployment readiness.
             </p>
         </div>
 
         <div class="section-block">
-            <h2><i class="fas fa-lightbulb"></i> Why I Built This</h2>
-            <p class="lead-para">
-                I wanted to prove I could build a <strong>complete IoT system</strong>—not just firmware or backend, but the entire stack from bare-metal ESP32 code to polished user interface. This project demonstrates full-stack capabilities: embedded firmware, cloud infrastructure, web development, and DevOps.
-            </p>
-            <p class="lead-para">
-                The goal was creating a <strong>production-ready platform</strong> that could actually be deployed and maintained, with proper OTA updates, monitoring, and error handling—not just a prototype.
-            </p>
-            <p class="lead-para">
-                <strong>Building the full stack forced me to think differently.</strong> Most developers specialize—they're either embedded engineers or web developers or DevOps specialists. But real IoT systems don't care about those boundaries. When a user presses a button in the web interface, that event needs to travel through React state management, WebSocket connections, MQTT brokers, network protocols, and finally trigger an interrupt on an ESP32. Every layer has to work perfectly, or the whole system fails.
-            </p>
-            <p class="lead-para">
-                The hardest part? <strong>Making devices stay connected.</strong> WiFi drops. MQTT brokers restart. Backend services crash. Firmware has bugs. In development, you can restart everything and call it a day. In production, devices are embedded in walls, mounted in ceilings, scattered across buildings. I couldn't just "turn it off and on again." So I built resilience into every layer: automatic reconnection with exponential backoff, state synchronization that survives network partitions, health checks that detect problems before users notice them.
-            </p>
-            <p class="lead-para">
-                OTA updates were particularly brutal. Early attempts were unreliable—devices would brick mid-update, rollbacks would fail, version mismatches would cause chaos. I spent weeks studying ESP32 partition tables, implementing checksums, building resume-on-failure logic, and adding failsafes. When devices started surviving hundreds of consecutive updates across real deployments, I knew I'd built something production-worthy. This isn't a demo. It's a <strong>real platform that could run a smart building</strong>—and does.
-            </p>
-        </div>
-
-        <div class="section-block">
-            <h2><i class="fas fa-exclamation-triangle"></i> Technical Challenges Solved</h2>
-            <p class="lead-para">
-                The hardest part was achieving <strong>reliable device connectivity</strong> across the entire stack. In a lab environment, everything works—devices stay connected, messages arrive instantly, updates complete successfully. But in production, deployed across real buildings with real networks, things break constantly. The challenge was building a system that keeps working despite failures.
-            </p>
-            <p class="lead-para">
-                <strong>Device-cloud communication had to be rock-solid.</strong> MQTT is designed for unreliable networks, but implementing it correctly is non-trivial. I established connections with automatic reconnection that handles network interruptions gracefully—when WiFi drops, the ESP32 reconnects automatically; when the MQTT broker restarts, devices reconnect with exponential backoff; when sessions expire, devices resubscribe to their topics. TLS encryption secures all communication, preventing eavesdropping or man-in-the-middle attacks. The connection logic handles edge cases: what happens when the device boots but the network isn't ready? What happens when the broker is temporarily unavailable? What happens when the device switches between WiFi access points? The answer to all of these is: the device keeps trying, with intelligent backoff and state preservation, until connection succeeds.
-            </p>
-            <p class="lead-para">
-                <strong>Real-time synchronization across the entire stack was deceptively difficult.</strong> When a user presses a button in the web interface, that event needs to travel through React state management, WebSocket connections, MQTT brokers, network protocols, and finally trigger an interrupt on an ESP32—all within 500ms. Achieving this required optimizing every layer: React state updates use efficient diffing to minimize re-renders, WebSocket connections use binary protocols for minimal overhead, MQTT brokers use quality-of-service settings for reliable delivery, and ESP32 firmware uses interrupt-driven processing for immediate response. The system includes end-to-end timing monitoring to measure latency from button press to device response, allowing me to identify and optimize bottlenecks. When the system is working correctly, the 500ms target is consistently met, making the UI feel responsive.
-            </p>
-            <p class="lead-para">
-                <strong>OTA reliability was critical—devices can't afford to brick.</strong> Early OTA attempts were unreliable—devices would fail mid-update, rollbacks wouldn't work, version mismatches would cause chaos. Making it dependable required understanding ESP32 partition tables, implementing checksums for firmware validation, building resume-on-failure logic for interrupted downloads, and adding failsafes for recovery when things go wrong. The OTA system uses A/B partitioning: firmware is written to an inactive partition, validated after download, and only then marked as bootable. If validation fails, the device boots from the previous partition. If the device crashes after boot, a watchdog timer triggers rollback to the previous version. This multi-layered approach ensures that even if something goes wrong, the device remains functional. The result is an OTA system that can update dozens of devices hundreds of times with minimal failures.
-            </p>
-            <p class="lead-para">
-                <strong>Connection resilience ensures the system remains partially functional during failures.</strong> In any distributed system, components will fail—WiFi routers will restart, MQTT brokers will go down, backend services will crash. Rather than letting these failures break the entire system, I implemented graceful degradation at every layer. When WiFi disconnects, devices continue to function locally, queuing commands for when connectivity returns. When the MQTT broker is unavailable, the web UI shows connection status but remains functional for local operations. When backend services fail, devices continue operating with their last known configuration. This resilience means that even when things go wrong, the system keeps working—it might not have full functionality, but it doesn't completely fail. For a home automation system, this is essential—you don't want lights to become unresponsive just because the internet is down.
-            </p>
-            <p class="lead-para">
-                <strong>State synchronization across the entire stack is a fundamental distributed systems problem.</strong> The device has state (is the light on?), the backend database has state (what does the database say?), and the frontend UI has state (what does the UI show?). These three need to stay in sync even when connectivity is intermittent. I solved this through a combination of techniques: the device is the source of truth for physical state, the database is the source of truth for user configuration, and the UI derives its state from both with conflict resolution for when they disagree. When connectivity is lost, the device continues operating with local state, and the UI shows last-known state with indicators that the data might be stale. When connectivity returns, the system synchronizes—device state is pushed to the database, database state is pulled to the device, and the UI updates to reflect the authoritative state. This approach handles network partitions, temporary outages, and concurrent updates without data loss or inconsistency.
-            </p>
-            <p class="lead-para">
-                <strong>Multi-device coordination required building a scalable backend.</strong> Managing 10+ concurrent devices means handling message routing, conflict resolution, and load balancing. When multiple devices need to coordinate—like turning off all lights when a security sensor triggers—the backend needs to send commands to multiple devices simultaneously and handle partial failures gracefully. I built the backend using Node.js with MQTT integration, WebSocket support for real-time UI updates, and a database for persistent state. The backend handles device registration, authentication, and authorization—ensuring that only legitimate devices can connect and that users can only control their own devices. Message routing ensures that commands reach the right devices, and conflict resolution handles cases where multiple users try to control the same device simultaneously. The backend is designed to scale horizontally, so adding more devices doesn't require architectural changes.
-            </p>
-            <p class="lead-para">
-                <strong>Production deployment required a complete CI/CD pipeline.</strong> Deploying firmware to devices in the wild is different from deploying web applications—you can't just push an update and hope for the best. I created a pipeline that includes automated testing of firmware changes, firmware signing to ensure only authorized updates are installed, monitoring infrastructure to track device health and update success rates, and rollback capabilities for when things go wrong. The pipeline runs on every commit: firmware is built, tests are executed, the binary is signed, and it's staged for deployment. When deploying to devices, the system updates devices in batches to minimize risk—if a batch fails, deployment stops before affecting more devices. Monitoring provides visibility into the deployment: which devices updated successfully, which failed, and why. This production-grade deployment process ensures that updates can be delivered confidently, with minimal risk to users.
-            </p>
-        </div>
-
-        <div class="section-block">
-            <h2><i class="fas fa-chart-line"></i> System Metrics</h2>
-            <div class="metrics-grid">
-                <div class="metric-item">
-                    <div class="value">A/B</div>
-                    <div class="label">OTA Partitioning</div>
-                </div>
-                <div class="metric-item">
-                    <div class="value">&lt;500ms</div>
-                    <div class="label">Response Time</div>
-                </div>
-                <div class="metric-item">
-                    <div class="value">24/7</div>
-                    <div class="label">Uptime</div>
-                </div>
-                <div class="metric-item">
-                    <div class="value">Full Stack</div>
-                    <div class="label">Architecture</div>
-                </div>
-            </div>
-        </div>
-
-        <div class="section-block">
-            <h2><i class="fas fa-star"></i> Core Features</h2>
-            <p class="lead-para">
-                <strong>Full-stack development from bare metal to cloud.</strong> Most IoT projects focus on one layer—either the embedded firmware, or the backend, or the frontend. This project demonstrates the entire stack: <span class="highlight-metric">bare-metal firmware</span> on ESP32 handling hardware interfaces and real-time constraints, a cloud backend built with Node.js managing device communication and data persistence, and modern web/mobile interfaces using React providing user interaction and visualization. Building the full stack required understanding each layer's constraints and how they interact—firmware limitations affect backend design, backend capabilities influence frontend features, and frontend requirements drive firmware functionality. This full-stack expertise is rare and valuable, as it enables end-to-end optimization rather than layer-by-layer thinking.
-            </p>
-            <p class="lead-para">
-                <strong>Reliable OTA updates with bulletproof reliability.</strong> Over-the-air firmware updates are essential for IoT devices—you can't physically access devices to update them. But OTA updates are risky: a failed update can brick a device, leaving it unrecoverable. I implemented OTA updates with <span class="highlight-metric">multiple layers of protection</span> so a failed update never bricks a device. The system uses A/B partitioning, where firmware is written to an inactive partition and validated before being marked as bootable. Checksums ensure firmware integrity before installation. Resume-on-failure logic handles interrupted downloads. Watchdog timers trigger automatic rollback if the device crashes after an update. The update process is staged—devices update in batches to minimize risk, and deployment can be rolled back if issues are detected. This reliability means updates can be deployed confidently, even to devices deployed in inaccessible locations.
-            </p>
-            <p class="lead-para">
-                <strong>Real-time control with sub-500ms device response.</strong> Home automation systems need to feel responsive—when a user presses a button, the effect should be immediate. Achieving this required optimizing the entire communication path: <span class="highlight-metric">WebSocket communication</span> between the frontend and backend for low-latency bidirectional messaging, MQTT for efficient device communication, and interrupt-driven firmware processing on ESP32 for immediate response to commands. The system includes end-to-end timing monitoring to measure latency from user action to device response, allowing identification and optimization of bottlenecks. When working correctly, button presses result in device actions within 500ms, making the system feel responsive rather than laggy. This real-time performance is what separates a prototype from a product users will actually want to use.
-            </p>
-            <p class="lead-para">
-                <strong>Cloud integration with security and reliability.</strong> The cloud backend provides the central coordination point for the entire system. An MQTT broker handles device communication with <span class="highlight-metric">TLS encryption</span> for security, device authentication to prevent unauthorized access, and quality-of-service settings for reliable message delivery. A database persists device state, user configurations, and automation rules, providing durability and queryability. The backend exposes REST APIs for external integrations and WebSocket endpoints for real-time UI updates. Cloud integration enables features that would be impossible with local-only systems: remote access from anywhere, historical data logging and analysis, and integration with other services and platforms. The cloud infrastructure is designed for reliability—with automatic failover, backup, and monitoring to ensure 24/7 availability.
-            </p>
-            <p class="lead-para">
-                <strong>Modern UI/UX with responsive design.</strong> The user interface is built with React, providing a modern, responsive experience across desktop and mobile. The <span class="highlight-metric">mobile app</span> provides touch-optimized controls for on-the-go management, while the desktop interface offers more detailed monitoring and configuration. Dark mode support ensures comfort in different lighting conditions. The UI is designed for intuitiveness—controls are clearly labeled, status is prominently displayed, and navigation follows familiar patterns. Animations provide visual feedback for user actions, making the interface feel polished and responsive. This attention to UI/UX makes the system accessible to non-technical users, not just engineers. Good design is invisible—users should be able to control their home without thinking about the technology behind it.
-            </p>
-            <p class="lead-para">
-                <strong>Smart automation with condition-based triggers and scheduling.</strong> The power of home automation is in automation—devices should respond intelligently without manual intervention. The system supports condition-based triggers where actions occur when specific conditions are met: turn on lights when motion is detected, adjust thermostat when temperature changes, send alerts when sensors detect unusual activity. <span class="highlight-metric">Scheduling</span> enables time-based automation: turn off lights at bedtime, adjust thermostat based on time of day, run scenes for different times of day or activities. Scene management allows users to create presets that control multiple devices simultaneously—movie mode dims lights and adjusts temperature, away mode turns off all devices and enables security monitoring. These automation features transform the system from a remote control into an intelligent assistant that manages the home automatically.
-            </p>
-            <p class="lead-para">
-                <strong>Production-ready with comprehensive error handling and monitoring.</strong> A prototype works when everything goes right; a production system works when things go wrong. This system includes comprehensive error handling at every layer: firmware handles network disconnections gracefully, backend services retry failed operations with exponential backoff, frontend shows meaningful error messages to users, and all layers include <span class="highlight-metric">logging</span> for debugging. Monitoring infrastructure tracks system health: device connectivity, message throughput, error rates, and resource utilization. Alerts notify operators of issues before they become outages. This production readiness is what distinguishes a demo from a deployable system. The system is designed to run 24/7 with minimal intervention, handling failures gracefully and providing visibility into its operation.
-            </p>
-        </div>
-
-        <div class="section-block">
-            <h2><i class="fas fa-layer-group"></i> Technology Stack</h2>
-            <div class="project-tags">
-                <span class="tag">ESP32</span>
-                <span class="tag">React</span>
-                <span class="tag">Node.js</span>
-                <span class="tag">MQTT</span>
-                <span class="tag">WebSocket</span>
-                <span class="tag">OTA Updates</span>
-                <span class="tag">Cloud</span>
-                <span class="tag">Mobile App</span>
-            </div>
-        </div>
-
-        <div class="section-block">
-            <h2><i class="fas fa-microchip"></i> Technical Highlights</h2>
-            <p class="lead-para">
-                This project showcases the complete IoT development lifecycle:
-            </p>
-            <ul class="feature-list">
-                <li>
-                    <strong>Embedded Firmware:</strong> Custom ESP32 firmware with FreeRTOS task management, WiFi stack optimization, and peripheral drivers
-                </li>
-                <li>
-                    <strong>Backend Infrastructure:</strong> Node.js backend with MQTT broker, REST API, database management, and authentication
-                </li>
-                <li>
-                    <strong>Frontend Applications:</strong> Responsive web dashboard and React Native mobile app with real-time updates
-                </li>
-                <li>
-                    <strong>DevOps:</strong> CI/CD pipeline, automated testing, OTA deployment system, and monitoring infrastructure
-                </li>
+            <h2><i class="fas fa-sitemap"></i> System Architecture</h2>
+<ul class="feature-list">
+                <li><strong>Frontend:</strong> Vite/React routes for login, registration, dashboard, and firmware upload.</li>
+                <li><strong>Backend:</strong> modular Flask application with authentication, dashboard routes, SQLAlchemy models, MQTT services, and OTA upload services.</li>
+                <li><strong>Device registry:</strong> MQTT connection messages create or update device records with model, status, sensor type, and last-updated metadata.</li>
+                <li><strong>Live updates:</strong> Socket.IO emits device updates and status changes to connected dashboard clients.</li>
+                <li><strong>OTA workflow:</strong> uploaded firmware files are validated by extension, stored server-side, and followed by an MQTT OTA command.</li>
+                <li><strong>Device control:</strong> backend helpers can send reconfigure and GPIO command messages over MQTT.</li>
             </ul>
         </div>
 
         <div class="section-block">
-            <h2><i class="fas fa-brain"></i> Personal Reflection</h2>
+            <h2><i class="fas fa-microchip"></i> Companion Firmware</h2>
             <p class="lead-para">
-                This IoT automation project was my first experience building a truly full-stack system. Before this, I had worked on embedded firmware, backend APIs, and frontend apps separately. Integrating them all into a cohesive system was eye-opening. I learned that <strong>system integration is harder than component development</strong>—getting each piece working individually is straightforward, but making them work together reliably requires careful design and lots of testing.
+                RetePulse-Connect is the companion ESP-IDF project template. It demonstrates Wi-Fi connection management, MQTT client setup, publish/subscribe handling, event processing, and a lightweight hashmap for key-value data.
             </p>
             <p class="lead-para">
-                The biggest challenge was <strong>reliability in production</strong>. In development, when something fails, you can just restart it. In a real home automation system running 24/7, failures need to be handled gracefully. I spent weeks designing error recovery mechanisms: automatic reconnection logic, state synchronization after network drops, graceful degradation when services are unavailable. The system had to keep working even when things went wrong.
-            </p>
-            <p class="lead-para">
-                I also learned about <strong>security in IoT</strong>. Early versions had basic authentication, but I realized that wasn't enough for a system controlling physical devices. I added end-to-end encryption, secure key management, and access control. Security isn't a feature you add at the end—it has to be designed in from the start.
-            </p>
-            <p class="lead-para">
-                The most valuable lesson was about <strong>user experience in IoT</strong>. Technical features don't matter if users can't use them. I watched family members struggle with the interface and redesigned it multiple times. The final version had simple, intuitive controls that anyone could use. That taught me that <strong>good engineering serves users, not just specifications</strong>.
+                The firmware is intentionally template-like: it gives ESP32 devices a starting point for connecting into the RetePulse backend rather than pretending to be a finished commercial device agent.
             </p>
         </div>
 
         <div class="section-block">
-            <h2><i class="fas fa-handshake"></i> Collaboration &amp; Consultation</h2>
-            <p class="lead-para">
-                This full-stack IoT project demonstrates end-to-end development capabilities across embedded systems, cloud infrastructure, and modern web technologies. Available for similar projects and technical consultation.
-            </p>
+            <h2><i class="fas fa-lightbulb"></i> Engineering Lessons</h2>
+<ul class="feature-list">
+                <li><strong>Full-stack integration:</strong> connects browser UI, REST-ish backend routes, persistent device state, MQTT messaging, and embedded firmware.</li>
+                <li><strong>Asynchronous boundaries:</strong> MQTT callbacks enqueue messages for background processing instead of doing database work directly in the network callback.</li>
+                <li><strong>Prototype honesty:</strong> public credentials and simplified configuration are documented as educational, highlighting why production IoT systems need stronger secret management and provisioning.</li>
+                <li><strong>Iteration path:</strong> the structure is modular enough to evolve toward hardened authentication, firmware versioning, signed images, rollback logic, and fleet observability.</li>
+            </ul>
+        </div>
+
+        <div class="section-block">
+            <h2><i class="fas fa-tools"></i> Technologies Used</h2>
+            <div class="project-tags">
+                <span class="tag">React</span>
+                <span class="tag">Vite</span>
+                <span class="tag">Flask</span>
+                <span class="tag">MQTT</span>
+                <span class="tag">Socket.IO</span>
+                <span class="tag">SQLAlchemy</span>
+                <span class="tag">ESP32</span>
+                <span class="tag">ESP-IDF</span>
+                <span class="tag">OTA Upload</span>
+            </div>
+        </div>
+
+        <div class="section-block">
+            <h2><i class="fas fa-code-branch"></i> Source and Documentation</h2>
             <div style="display: flex; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap;">
-                <a href="../index.html#contact" class="btn btn-primary">
-                    <i class="fas fa-envelope"></i> Discuss Your Project
+                <a href="https://github.com/repvi/RetePulse" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                    <i class="fab fa-github"></i> RetePulse Backend + UI
                 </a>
-                <a href="../index.html#contact" class="btn btn-outline">
-                    <i class="fas fa-lightbulb"></i> Technical Consultation
+                <a href="https://github.com/repvi/RetePulse-Connect" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                    <i class="fab fa-github"></i> RetePulse Connect Firmware
+                </a>
+                <a href="../index.html#projects" class="btn btn-outline">
+                    <i class="fas fa-arrow-left"></i> Back to Projects
                 </a>
             </div>
         </div>
@@ -197,6 +118,8 @@
             <i class="fas fa-arrow-left"></i> Back to Portfolio
         </a>
     </div>
+
+    </main>
 
     <script src="../script.js"></script>
 </body>

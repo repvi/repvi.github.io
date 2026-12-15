@@ -1,2 +1,0 @@
-[      70ms] [ERROR] Failed to load resource: the server responded with a status of 404 (File not found) @ http://localhost:9001/assets/images/site.webmanifest:0
-[      71ms] [ERROR] Manifest fetch from http://localhost:9001/assets/images/site.webmanifest failed, code 404 @ http://localhost:9001/:0

@@ -3,178 +3,390 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Raminox - ESP32 Handheld Computer by Alejandro Ramirez">
-    <title>Raminox | Alejandro Ramirez</title>
+    <meta name="description" content="Raminox custom ESP32-S3 handheld hardware and firmware platform: KiCad PCB design, power architecture, display/touch/audio firmware, signed OTA, peer networking, and validation automation.">
+    <link rel="canonical" href="https://repvi.github.io/projects/raminox.html">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://repvi.github.io/projects/raminox.html">
+    <meta property="og:title" content="Raminox Hardware Case Study | Alejandro Ramirez">
+    <meta property="og:description" content="Raminox custom ESP32-S3 handheld hardware and firmware platform: KiCad PCB design, power architecture, display/touch/audio firmware, signed OTA, peer networking, and validation automation.">
+    <meta property="og:image" content="https://repvi.github.io/assets/images/og-image.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Raminox Hardware Case Study | Alejandro Ramirez">
+    <meta name="twitter:description" content="Raminox custom ESP32-S3 handheld hardware and firmware platform: KiCad PCB design, power architecture, display/touch/audio firmware, signed OTA, peer networking, and validation automation.">
+    <meta name="twitter:image" content="https://repvi.github.io/assets/images/og-image.jpg">
+    <title>Raminox Hardware Case Study | Alejandro Ramirez</title>
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/favicon-32x32.png">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA==" crossorigin="anonymous" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="../style.css">
     <link rel="stylesheet" href="../responsive.css">
     <link rel="stylesheet" href="project-page.css">
 </head>
-<body>
-    <div class="project-header">
-        <h1 class="my-heading">
-            <i class="fas fa-microchip"></i> Raminox
-        </h1>
-        <span class="proprietary-badge">
-            <i class="fas fa-lock"></i> Proprietary Project
-        </span>
-        <p class="lead-para">
-            ESP32-based handheld computing platform with custom graphics engine. Professional hardware/software integration.
-        </p>
-    </div>
+<body class="raminox-page">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="raminox-hero">
+        <div class="raminox-hero-inner">
+            <div class="hero-copy">
+                <div class="case-eyebrow">
+                    <i class="fas fa-microchip"></i> Flagship Hardware Case Study
+                </div>
+                <h1>Raminox</h1>
+                <p class="hero-lede">
+                    A custom ESP32-S3 handheld console platform designed end to end: PCB, power architecture, display and touch firmware, audio, peer networking, signed updates, and validation automation.
+                </p>
+                <div class="hero-badges" aria-label="Project attributes">
+                    <span><i class="fas fa-lock"></i> Proprietary</span>
+                    <span><i class="fas fa-pen-ruler"></i> Custom PCB</span>
+                    <span><i class="fas fa-shield-alt"></i> Signed OTA</span>
+                    <span><i class="fas fa-vial"></i> Hardware Verification</span>
+                </div>
+                <div class="hero-actions">
+                    <a href="#hardware" class="btn btn-primary">
+                        <i class="fas fa-layer-group"></i> Explore the System
+                    </a>
+                    <a href="../index.html?subject=Raminox%20hardware%20platform%20inquiry#contact" class="btn btn-outline">
+                        <i class="fas fa-comments"></i> Discuss the Hardware
+                    </a>
+                </div>
+            </div>
+            <figure class="hero-visual">
+                <img src="../assets/images/projects/raminox.jpg" width="1300" height="605" decoding="async" alt="Raminox custom ESP32-S3 PCB 3D render">
+                <figcaption>KiCad 3D render of the custom board</figcaption>
+            </figure>
+        </div>
+    </header>
 
-    <div class="project-content">
+    <nav class="raminox-nav" aria-label="Raminox sections">
+        <a href="#overview">Overview</a>
+        <a href="#hardware">Hardware</a>
+        <a href="#firmware">Firmware</a>
+        <a href="#verification">Verification</a>
+        <a href="#decisions">Decisions</a>
+        <a href="#gallery">PCB Gallery</a>
+    </nav>
+
+    <main class="raminox-content" id="main-content" tabindex="-1">
         <a href="../index.html#projects" class="back-button">
             <i class="fas fa-arrow-left"></i> Back to Portfolio
         </a>
 
-        <div class="section-block">
-            <h2><i class="fas fa-rocket"></i> Project Overview</h2>
-            <p class="lead-para">
-                <strong>Proprietary Development Project.</strong> A powerful ESP32-based handheld device featuring custom-built graphics engine and application framework. Currently in active development with advanced power management and UI systems.
-            </p>
-        </div>
-
-        <div class="section-block">
-            <h2><i class="fas fa-lightbulb"></i> Why I Built This</h2>
-            <p class="lead-para">
-                I wanted to create a <strong>battery-powered handheld device</strong> that could do it all—high-performance graphics, mesh networking, and multiple applications—while running on severe hardware constraints. The challenge was integrating my <strong>FPR mesh communication project</strong> with a custom UI framework on resource-limited hardware.
-            </p>
-            <p class="lead-para">
-                Raminox is a testbed for pushing ESP32 to its limits, demonstrating that with careful optimization, you can build <strong>professional-grade portable devices</strong> with impressive capabilities on affordable hardware.
-            </p>
-            <p class="lead-para">
-                <strong>This project became an exercise in controlled chaos.</strong> Imagine trying to coordinate a graphics engine demanding consistent frame timing, a mesh network that needs to respond within milliseconds, an audio system that can't tolerate buffer underruns, and a responsive UI—all competing for CPU time and memory on a battery-powered device that needs to run for hours, not minutes.
-            </p>
-            <p class="lead-para">
-                Early prototypes were disasters. The UI would lag when mesh packets arrived. Graphics would stutter during network activity. Audio would glitch under heavy load. I realized I needed to think like an orchestra conductor, not just a programmer. I spent weeks tuning FreeRTOS priorities, implementing smart buffering strategies, and designing subsystems that could gracefully degrade when resources were tight. The graphics engine got double-buffering and dirty rectangle tracking to minimize redraws. The FPR networking stack got optimized for burst processing. Power management became predictive, ramping down components before they were needed.
-            </p>
-            <p class="lead-para">
-                The breakthrough was treating <strong>failure as a feature, not a bug</strong>. What happens when the mesh network drops? The device keeps working. Low battery? Non-essential features shut down gracefully. Memory pressure? Apps get notified before crashes happen. It's not just about making features work—it's about making them work together, even when things go wrong.
-            </p>
-        </div>
-
-        <div class="section-block">
-            <h2><i class="fas fa-exclamation-triangle"></i> Technical Challenges Solved</h2>
-            <p class="lead-para">
-                The complexity comes from integrating <strong>multiple demanding subsystems</strong> on battery-powered hardware. Each subsystem has different requirements: graphics needs consistent frame timing, networking needs millisecond response times, audio can't tolerate buffer underruns, and the UI must feel responsive. Coordinating all of this on a single ESP32 with limited power budget required rethinking how embedded systems are architected.
-            </p>
-            <p class="lead-para">
-                <strong>System integration was the overarching challenge.</strong> A custom graphics engine, FPR mesh networking, audio system, and UI framework—all running concurrently on one microcontroller. Each subsystem wants CPU time, memory, and power, but there's only so much to go around. The graphics engine needs to redraw the screen at 60 FPS, which means it has strict timing requirements. The mesh networking stack needs to respond to incoming packets within milliseconds or connections drop. The audio system needs to feed samples to the DAC continuously or audio glitches. The UI needs to respond to touch input instantly or the device feels sluggish. I had to design an architecture where these subsystems cooperate rather than compete—sharing resources, signaling each other, and gracefully handling contention.
-            </p>
-            <p class="lead-para">
-                <strong>Power constraints forced aggressive optimization.</strong> The device needs to run for hours on battery, but early prototypes consumed 50+ mA at idle—draining a battery in hours, not days. I achieved ~12mA idle consumption through aggressive power management: putting unused peripherals to sleep, gating clocks to inactive subsystems, using light sleep instead of deep sleep for faster wake-up, and optimizing code to spend more time in low-power states. The challenge was maintaining instant wake-up and responsive UI while minimizing power. If the device goes too deep into sleep, wake-up latency increases and the UI feels sluggish. If it doesn't sleep enough, battery life suffers. I found a balance using light sleep with carefully chosen wake-up sources, so the device responds instantly to touch or network events while consuming minimal power when idle.
-            </p>
-            <p class="lead-para">
-                <strong>Graphics performance on ESP32 is non-trivial.</strong> Rendering to a 128×64 OLED at 60 FPS means redrawing 8,192 pixels 60 times per second—nearly 500,000 pixels per second. ESP32 doesn't have a dedicated GPU, so all rendering is CPU-bound. I achieved 60 FPS through double-buffering to prevent tearing, custom blitting algorithms that minimize memory copies, and pixel-perfect memory management that avoids unnecessary allocations. The graphics engine uses dirty rectangle tracking—only redrawing the portions of the screen that actually changed. Sprite rendering uses optimized routines that handle transparency and scaling efficiently. The display driver uses DMA to offload pixel data transfer from the CPU. These optimizations collectively enable smooth 60 FPS rendering despite the lack of hardware acceleration.
-            </p>
-            <p class="lead-para">
-                <strong>Multitasking with FreeRTOS required careful priority balancing.</strong> The networking task needs high priority to respond to packets quickly. The graphics task needs consistent timing to maintain 60 FPS. The audio task needs to feed the DAC continuously. The UI task needs to respond to user input. If priorities are wrong, high-priority tasks can starve low-priority ones, or critical tasks get blocked by non-critical ones. I spent weeks tuning task priorities, using FreeRTOS features like priority inheritance for mutexes, and implementing cooperative yielding where appropriate. The key insight was that not all tasks need equal priority—networking gets high priority for responsiveness, graphics gets medium priority for consistency, and background tasks get low priority. This priority scheme ensures the device feels responsive while maintaining smooth graphics and reliable networking.
-            </p>
-            <p class="lead-para">
-                <strong>Graceful degradation makes the device resilient to failures.</strong> In a complex system, things will go wrong. The mesh network will disconnect. The battery will run low. Memory pressure will spike. Rather than letting these failures crash the device, I implemented failure handling across all subsystems. When the mesh network disconnects, the device continues to function in local mode. When the battery runs low, non-essential features shut down gracefully to extend runtime. When memory pressure increases, apps get notified before allocation failures occur. The UI shows status indicators for these conditions so users understand what's happening. This graceful degradation ensures the device remains usable even under adverse conditions—a critical requirement for a handheld device that users rely on.
-            </p>
-            <p class="lead-para">
-                <strong>Feature density required careful architecture and optimization.</strong> Packing networking, graphics, audio, storage, and debugging into limited flash and RAM meant every byte counted. I used static allocation instead of dynamic where possible to avoid fragmentation. I chose data structures that minimize memory overhead. I implemented compression for assets like images and fonts. I removed unused code paths through compiler flags and linker scripts. The firmware fits within the ESP32's flash constraints with room for future features, and RAM usage stays within safe limits even with all subsystems active. This feature density demonstrates that with careful architecture, you can build sophisticated systems on resource-constrained hardware—you just have to be intentional about every design decision.
-            </p>
-        </div>
-
-        <div class="section-block">
-            <h2><i class="fas fa-chart-line"></i> Performance Metrics</h2>
-            <div class="metrics-grid">
-                <div class="metric-item">
-                    <div class="value">60 FPS</div>
-                    <div class="label">Graphics Engine</div>
-                </div>
-                <div class="metric-item">
-                    <div class="value">Custom UI</div>
-                    <div class="label">Framework</div>
-                </div>
-                <div class="metric-item">
-                    <div class="value">~12mA</div>
-                    <div class="label">Idle Power</div>
-                </div>
-                <div class="metric-item">
-                    <div class="value">ESP32</div>
-                    <div class="label">Platform</div>
+        <section class="case-section case-overview" id="overview">
+            <div class="overview-copy">
+                <div class="section-kicker">System Overview</div>
+                <h2>Built as a product platform, not a dev-board demo</h2>
+                <p>
+                    Raminox integrates a 3.5-inch 480×320 ILI9488 TFT, XPT2046 resistive touch, Li-ion charging and OR-FET power-path circuitry, MAX98357A I²S audio, Wi-Fi, ESP-NOW peer play, USB-C host access, and signed A/B firmware updates on a custom ESP32-S3 board.
+                </p>
+                <p>
+                    The distinguishing engineering scope is synchronization: hardware pin intent, firmware configuration, generated documentation, PCB connectivity, simulation benches, and test evidence are deliberately kept aligned as the design evolves.
+                </p>
+                <div class="project-role-strip">
+                    <div>
+                        <span>Role</span>
+                        <strong>Hardware + Firmware</strong>
+                    </div>
+                    <div>
+                        <span>Tools</span>
+                        <strong>KiCad · ESP-IDF · SPICE · Python</strong>
+                    </div>
+                    <div>
+                        <span>Focus</span>
+                        <strong>Product-quality validation</strong>
+                    </div>
                 </div>
             </div>
-        </div>
+            <figure class="overview-visual">
+                <img src="../assets/images/projects/raminox-pcb/layer-overlay.jpg" width="712" height="842" loading="lazy" decoding="async" alt="Raminox PCB top and bottom copper overlay">
+                <figcaption>Top and bottom copper overlay from the routed PCB</figcaption>
+            </figure>
+        </section>
 
-        <div class="section-block">
-            <h2><i class="fas fa-star"></i> Core Features</h2>
-            <p class="lead-para">
-                <strong>The custom graphics engine is purpose-built for ESP32 constraints.</strong> General-purpose graphics libraries are too heavy for resource-constrained embedded systems, so I built a rendering system optimized specifically for ESP32 hardware. The engine achieves <span class="highlight-metric">60 FPS</span> through a combination of techniques: double-buffering to prevent screen tearing, dirty rectangle tracking to minimize redraws, optimized sprite handling with transparency and scaling, and DMA-accelerated display transfers. The API is designed for embedded use—no dynamic memory allocation during rendering, predictable timing, and minimal code size. This custom approach enables smooth, responsive graphics that would be impossible with off-the-shelf libraries on the same hardware.
-            </p>
-            <p class="lead-para">
-                <strong>The application framework provides a complete app management system.</strong> Raminox isn't just a single application—it's a platform that can run multiple apps. The framework handles app lifecycle: launching apps, switching between them, suspending inactive apps, and terminating apps when no longer needed. It provides <span class="highlight-metric">multi-tasking support</span> where apps can run concurrently, sharing CPU time through the scheduler. State preservation ensures that when an app is suspended and later resumed, it picks up where it left off. Inter-app communication allows apps to share data and coordinate actions. This framework transforms the device from a single-purpose tool into a general-purpose platform, similar to how operating systems manage applications on desktop computers.
-            </p>
-            <p class="lead-para">
-                <strong>The professional UI system is touch-optimized for handheld use.</strong> Designing a UI for a small touchscreen with limited resolution requires different principles than desktop interfaces. The UI system includes <span class="highlight-metric">gesture recognition</span> for swipe, tap, and long-press interactions. Smooth animations provide visual feedback for user actions—buttons animate when pressed, screens slide when transitioning, lists scroll with momentum. Controls are sized for touch interaction, with hit areas large enough for reliable finger input. The UI is responsive, with immediate feedback for all interactions. This attention to UI/UX makes the device feel polished and professional, not like a prototype.
-            </p>
-            <p class="lead-para">
-                <strong>Power management maximizes battery life while maintaining responsiveness.</strong> Battery-powered devices face a fundamental tradeoff: more performance means more power consumption. Raminox's power management system balances this through intelligent <span class="highlight-metric">battery optimization</span>. The device uses multiple sleep modes—light sleep for short idle periods, deep sleep for extended inactivity. Peripheral power gating turns off unused hardware components. Dynamic frequency scaling reduces CPU speed when full performance isn't needed. Predictive power management anticipates user behavior—if the device has been idle for a while, it enters deeper sleep modes. The key is that wake-up is instant—the device responds to touch or network events immediately, even from sleep. This approach extends battery life to hours or days depending on usage, without sacrificing the responsive feel that users expect.
-            </p>
-            <p class="lead-para">
-                <strong>Hardware integration through custom PCB design.</strong> Off-the-shelf development boards are great for prototyping, but production devices need custom hardware. I designed a custom PCB with <span class="highlight-metric">optimal component selection</span> for the Raminox use case: ESP32 for processing, OLED display for visuals, touchscreen for input, battery charging circuitry, and all supporting components. The PCB layout follows professional design standards: proper power supply decoupling, controlled impedance traces for high-speed signals, thermal management for the ESP32, and EMI considerations for radio performance. The design is manufacturable at scale, with assembly standards that ensure reliability. This custom hardware integration is what separates a prototype from a product—every component is chosen for a specific purpose, and the layout is optimized for that specific application.
-            </p>
-            <p class="lead-para">
-                <strong>Built-in developer tools accelerate development and debugging.</strong> Developing complex embedded firmware is challenging without good tooling. Raminox includes <span class="highlight-metric">debugging utilities</span> like a command shell for inspecting system state, logging facilities for tracing execution, and performance monitors for measuring CPU usage and memory consumption. Development mode features enable rapid iteration: over-the-air firmware updates without physical access, a simulator for testing UI changes without hardware, and test modes for validating subsystems. These tools aren't exposed to end users—they're for developers working on the platform. Having them built into the device itself, rather than relying on external tools, makes development more efficient and enables on-device debugging that's impossible with external debuggers alone.
-            </p>
-        </div>
-
-        <div class="section-block">
-            <h2><i class="fas fa-tools"></i> Technologies Used</h2>
-            <div class="project-tags">
-                <span class="tag">ESP32</span>
-                <span class="tag">Custom Graphics</span>
-                <span class="tag">60 FPS</span>
-                <span class="tag">Power Mgmt</span>
-                <span class="tag">Touch UI</span>
-                <span class="tag">PCB Design</span>
-                <span class="tag">Firmware</span>
+        <section class="case-section" id="system">
+            <div class="section-kicker">At a Glance</div>
+            <h2>One board, several interdependent subsystems</h2>
+            <div class="raminox-stat-grid">
+                <div class="raminox-stat">
+                    <i class="fas fa-microchip"></i>
+                    <strong>ESP32-S3-WROOM-1</strong>
+                    <span>Dual-core Xtensa LX7 · 8 MB flash</span>
+                </div>
+                <div class="raminox-stat">
+                    <i class="fas fa-display"></i>
+                    <strong>480×320 ILI9488</strong>
+                    <span>3.5-inch TFT over shared SPI2</span>
+                </div>
+                <div class="raminox-stat">
+                    <i class="fas fa-hand-pointer"></i>
+                    <strong>XPT2046 Touch</strong>
+                    <span>PENIRQ + calibration in NVS</span>
+                </div>
+                <div class="raminox-stat">
+                    <i class="fas fa-volume-up"></i>
+                    <strong>MAX98357A</strong>
+                    <span>I²S class-D audio output</span>
+                </div>
+                <div class="raminox-stat">
+                    <i class="fas fa-network-wired"></i>
+                    <strong>FPR / ESP-NOW</strong>
+                    <span>Peer-to-peer wireless play</span>
+                </div>
+                <div class="raminox-stat">
+                    <i class="fas fa-shield-alt"></i>
+                    <strong>ECDSA-P256 OTA</strong>
+                    <span>Signed manifest + A/B partitions</span>
+                </div>
             </div>
-        </div>
+        </section>
 
-        <div class="section-block">
-            <h2><i class="fas fa-brain"></i> Personal Reflection</h2>
-            <p class="lead-para">
-                Raminox was the most complex project I've ever worked on. Integrating a graphics engine, mesh networking, audio system, and UI framework on a single ESP32 with severe power constraints was incredibly challenging. There were times when I thought it was impossible—when the UI would lag during network activity, when audio would glitch under load, when power consumption would spike unpredictably.
-            </p>
-            <p class="lead-para">
-                The breakthrough came when I stopped trying to optimize everything and started <strong>designing for graceful degradation</strong>. Instead of trying to make everything work perfectly all the time, I designed the system to handle failure gracefully. If the mesh network drops, the device keeps working. If power is low, non-essential features shut down. If memory is tight, apps get notified before crashes happen. This "failure as a feature" philosophy made the system more robust and predictable.
-            </p>
-            <p class="lead-para">
-                I learned that <strong>multitasking is about priority, not fairness</strong>. In a resource-constrained system, you can't give every subsystem equal CPU time. You have to make hard decisions: graphics gets priority during frame rendering, networking gets priority during data transfer, audio gets priority during playback. Learning to tune FreeRTOS priorities for predictable behavior was a skill that applies to all my embedded projects now.
-            </p>
-            <p class="lead-para">
-                The most rewarding moment was when I achieved 60 FPS on the OLED display while maintaining ~12mA idle power. Getting real-time graphics at that frame rate on battery-powered hardware felt like magic. But it wasn't magic—it was weeks of profiling, optimization, and careful design. That experience taught me that <strong>performance optimization is measurable and methodical</strong>, not guesswork.
-            </p>
-        </div>
+        <section class="case-section" id="hardware">
+            <div class="section-kicker">Hardware Architecture</div>
+            <h2>Power, display, input, audio, and debug designed together</h2>
+            <div class="system-flow" aria-label="Raminox hardware system flow">
+                <div class="flow-chain">
+                    <div class="flow-node flow-input"><span>Li-ion / USB-C</span><small>keyed J7 + native USB-C</small></div>
+                    <div class="flow-connector"><i class="fas fa-arrow-right"></i></div>
+                    <div class="flow-node flow-power"><span>Power management</span><small>MCP73831 charge · OR-FET path · battery sense</small></div>
+                    <div class="flow-connector"><i class="fas fa-arrow-right"></i></div>
+                    <div class="flow-node flow-core"><span>ESP32-S3</span><small>application processor + wireless radio</small></div>
+                </div>
+                <div class="flow-branches">
+                    <div><i class="fas fa-display"></i><span>SPI2 display + touch</span></div>
+                    <div><i class="fas fa-volume-up"></i><span>I²S class-D audio</span></div>
+                    <div><i class="fas fa-wifi"></i><span>Wi-Fi / ESP-NOW / OTA</span></div>
+                    <div><i class="fas fa-terminal"></i><span>RXL1 host link</span></div>
+                </div>
+            </div>
+            <div class="hardware-grid">
+                <article class="hardware-card">
+                    <div class="hardware-icon"><i class="fas fa-battery-three-quarters"></i></div>
+                    <h3>Power architecture</h3>
+                    <p>Keyed J7 battery input, MCP73831 charging, OR-FET power path, and a gated 10k/10k battery-sense divider on ADC1.</p>
+                    <ul>
+                        <li>USB presence, charging behavior, and battery-only operation represented in power simulation benches</li>
+                        <li>Charge, hot-plug, brownout, surge, ESD, and load-step corners included in simulation</li>
+                    </ul>
+                </article>
+                <article class="hardware-card">
+                    <div class="hardware-icon"><i class="fas fa-display"></i></div>
+                    <h3>Display and touch</h3>
+                    <p>ILI9488 TFT and XPT2046 resistive touch share the SPI2 bus to conserve pins while preserving separate control signals.</p>
+                    <ul>
+                        <li>Touch interrupt through PENIRQ</li>
+                        <li>Calibration blob stored in NVS</li>
+                        <li>Display pipeline isolated behind a panel port</li>
+                    </ul>
+                </article>
+                <article class="hardware-card">
+                    <div class="hardware-icon"><i class="fas fa-volume-up"></i></div>
+                    <h3>Audio path</h3>
+                    <p>MAX98357A converts the ESP32-S3 I²S stream directly into speaker-level class-D audio.</p>
+                    <ul>
+                        <li>Optional analog SD-mode mux on revisions that populate it</li>
+                        <li>Audio synth, music sequencing, and transport logic covered by host tests</li>
+                    </ul>
+                </article>
+                <article class="hardware-card">
+                    <div class="hardware-icon"><i class="fas fa-plug"></i></div>
+                    <h3>Host link and expansion</h3>
+                    <p>Native USB-Serial-JTAG provides programming, console access, RXL1 diagnostics, screen mirroring, and touch injection.</p>
+                    <ul>
+                        <li>Zero-build browser control panel mirrors the firmware scene</li>
+                        <li>I²C expansion access remains documented while the touchscreen stays the primary UI input</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
 
-        <div class="section-block">
-            <h2><i class="fas fa-info-circle"></i> Project Status</h2>
-            <p class="lead-para">
-                Raminox is a proprietary development project demonstrating advanced embedded systems capabilities. The project showcases expertise in low-level graphics programming, hardware-software integration, and professional product development practices.
+        <section class="case-section" id="interfaces">
+            <div class="section-kicker">Interface Evidence</div>
+            <h2>Pin intent is explicit and machine-checkable</h2>
+            <p class="section-intro">
+                The generated hardware interface reference comes from <code>firmware/tools/pins.json</code>. These are the manifest-declared signal assignments used to check firmware configuration, generated documentation, schematic connectivity, and PCB wiring for drift.
             </p>
-            <p class="lead-para">
-                <strong>Interested in collaboration or licensing?</strong> Contact me to discuss potential opportunities.
+            <div class="table-wrap">
+                <table class="interface-table">
+                    <thead>
+                        <tr>
+                            <th>Subsystem</th>
+                            <th>Signal map</th>
+                            <th>Design note</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>ILI9488 display</td>
+                            <td><code>CS 9 · MOSI 11 · SCK 12 · MISO 13 · D/C 21 · RST 14 · BL 8</code></td>
+                            <td>SPI2 display bus with panel control and backlight ownership</td>
+                        </tr>
+                        <tr>
+                            <td>XPT2046 touch</td>
+                            <td><code>CS 10 · DOUT 13 · PENIRQ 18</code></td>
+                            <td>Shares SPI2 at lower touch-controller speed; calibration persists in NVS</td>
+                        </tr>
+                        <tr>
+                            <td>MAX98357A audio</td>
+                            <td><code>BCLK 39 · LRC 40 · DIN 38 · SD 42 · DFM 41</code></td>
+                            <td>I²S class-D output; analog mux support depends on board population</td>
+                        </tr>
+                        <tr>
+                            <td>Battery sense</td>
+                            <td><code>ADC GPIO1 · gate GPIO2</code></td>
+                            <td>Gated divider reduces unnecessary battery drain</td>
+                        </tr>
+                        <tr>
+                            <td>OLED expansion</td>
+                            <td><code>I²C GPIO47/48</code></td>
+                            <td>Header remains available although the SSD1306 firmware driver is retired</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="case-section" id="firmware">
+            <div class="section-kicker">Firmware Architecture</div>
+            <h2>Explicit composition keeps a growing system inspectable</h2>
+            <div class="firmware-layout">
+                <div class="layer-diagram" aria-label="Raminox firmware layer diagram">
+                    <div class="layer layer-top"><span>app_main</span><small>only composition root · owns startup, task creation, large buffers</small></div>
+                    <div class="layer-arrow"><i class="fas fa-arrow-down"></i></div>
+                    <div class="layer"><span>Pages · Games · Services</span><small>product behavior and user experience</small></div>
+                    <div class="layer-arrow"><i class="fas fa-arrow-down"></i></div>
+                    <div class="layer"><span>Injected Role Ports</span><small>settings, display, audio, peer link, system services</small></div>
+                    <div class="layer-arrow"><i class="fas fa-arrow-down"></i></div>
+                    <div class="layer"><span>Drivers · Protocol Cores · Storage</span><small>C boundaries, pure host-testable logic, fixed formats</small></div>
+                    <div class="layer-arrow"><i class="fas fa-arrow-down"></i></div>
+                    <div class="layer layer-bottom"><span>ESP-IDF · FreeRTOS · Hardware</span><small>platform foundation</small></div>
+                </div>
+                <div class="firmware-copy">
+                    <p>
+                        Dependencies flow downward only. <code>app_main</code> is the sole orchestrator: components do not initialize themselves from constructors or hidden linker tricks, and the layer graph is checked against CMake dependencies for cycles.
+                    </p>
+                    <p>
+                        C is reserved for drivers, ISRs, fixed wire/storage formats, and pure host-testable cores. C++ is used for UI, games, services, ports, and composition. Pages consume injected role ports rather than ESP-IDF APIs directly, so core behavior can run in host tests.
+                    </p>
+                    <p>
+                        Memory ownership is part of the design. Mutually exclusive foreground tasks share a foreground slot, large buffers are owned by <code>app_main</code> and injected, and owned firmware allocates through a project memory facade rather than unrestricted heap calls.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="case-section" id="verification">
+            <div class="section-kicker">Verification Pipeline</div>
+            <h2>Validation is part of the architecture, not an afterthought</h2>
+            <div class="verification-pipeline">
+                <article>
+                    <span>01</span>
+                    <h3>Declare</h3>
+                    <p><code>pins.json</code> is the shared pin manifest and generated interface reference source.</p>
+                </article>
+                <article>
+                    <span>02</span>
+                    <h3>Synchronize</h3>
+                    <p>Kconfig defaults, sdkconfig overrides, firmware code, generated docs, schematic, and PCB netlist are checked for drift.</p>
+                </article>
+                <article>
+                    <span>03</span>
+                    <h3>Gate the PCB</h3>
+                    <p>Generated design rules, kicad-cli DRC/ERC, schematic/layout parity, library lint, custom checks, and fabrication outputs.</p>
+                </article>
+                <article>
+                    <span>04</span>
+                    <h3>Simulate risk</h3>
+                    <p>KiCad netlists feed ngspice/LTspice benches for power-tree, charge, hot-plug, brownout, surge, ESD, load-step, and absolute-maximum cases.</p>
+                </article>
+                <article>
+                    <span>05</span>
+                    <h3>Test firmware</h3>
+                    <p>Host tests, fuzzing, timing checks, audio-render gates, software-in-the-loop peripheral exercise, and verification-matrix evidence.</p>
+                </article>
+                <article>
+                    <span>06</span>
+                    <h3>Validate hardware</h3>
+                    <p>Physical-board tests use the RXL1 host link for screen mirroring, touch injection, diagnostics, and bench evidence.</p>
+                </article>
+            </div>
+            <div class="risk-note">
+                <i class="fas fa-shield-alt"></i>
+                <p><strong>Risk policy:</strong> realistic board-damaging faults are hard gates. Out-of-scope misuse is documented as an accepted limit instead of driving unnecessary cost into the design.</p>
+            </div>
+        </section>
+
+        <section class="case-section" id="decisions">
+            <div class="section-kicker">Engineering Decisions</div>
+            <h2>Design choices made for system-level reasons</h2>
+            <div class="decision-grid">
+                <article>
+                    <h3>Single pin manifest</h3>
+                    <p>Prevents documentation, firmware, schematic, and PCB pin assignments from drifting apart.</p>
+                    <span>Cost: every pin change must update the manifest and pass the audit.</span>
+                </article>
+                <article>
+                    <h3>Shared SPI2 display/touch bus</h3>
+                    <p>Conserves ESP32-S3 pins while supporting a large display and resistive touch.</p>
+                    <span>Cost: chip-select, speed, and bus ownership must be explicit.</span>
+                </article>
+                <article>
+                    <h3>Foreground task slot</h3>
+                    <p>Keeps mutually exclusive games and tools from each carrying a permanent stack allocation.</p>
+                    <span>Cost: foreground tasks need disciplined park/resume behavior.</span>
+                </article>
+                <article>
+                    <h3>Injected ports over direct IDF calls</h3>
+                    <p>Makes page, game, and service logic host-testable and isolates platform dependencies.</p>
+                    <span>Cost: more upfront interface design.</span>
+                </article>
+                <article>
+                    <h3>USB-C RXL1 host link</h3>
+                    <p>Turns the native USB interface into a practical verification and debugging tool.</p>
+                    <span>Cost: protocol versioning and command handling become product surface area.</span>
+                </article>
+                <article>
+                    <h3>Signed OTA with A/B partitions</h3>
+                    <p>Makes update integrity and rollback behavior part of the firmware platform.</p>
+                    <span>Cost: manifest signing, key handling, and release tooling must stay disciplined.</span>
+                </article>
+            </div>
+        </section>
+
+        <section class="case-section" id="gallery">
+            <div class="section-kicker">PCB Gallery</div>
+            <h2>Board evidence</h2>
+            <div class="pcb-gallery raminox-pcb-gallery">
+                <figure>
+                    <img src="../assets/images/projects/raminox-pcb/top-layer.jpg" width="712" height="842" loading="lazy" decoding="async" alt="Raminox PCB top copper layer">
+                    <figcaption><strong>Top layer</strong><span>Component placement and copper routing</span></figcaption>
+                </figure>
+                <figure>
+                    <img src="../assets/images/projects/raminox-pcb/bottom-layer.jpg" width="712" height="842" loading="lazy" decoding="async" alt="Raminox PCB bottom copper layer">
+                    <figcaption><strong>Bottom layer</strong><span>Return paths and secondary routing</span></figcaption>
+                </figure>
+                <figure>
+                    <img src="../assets/images/projects/raminox-pcb/layer-overlay.jpg" width="712" height="842" loading="lazy" decoding="async" alt="Raminox PCB top and bottom copper overlay">
+                    <figcaption><strong>Overlay</strong><span>Combined connectivity review</span></figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="case-section case-closing" id="discussion">
+            <div class="section-kicker">Why It Matters</div>
+            <h2>A complete hardware-engineering work sample</h2>
+            <p>
+                Raminox demonstrates the full hardware-product chain: schematic and PCB design, power-path reasoning, firmware architecture, interface discipline, simulation, test automation, release integrity, and physical validation.
             </p>
-            <div style="display: flex; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap;">
-                <a href="../index.html#contact" class="btn btn-primary">
-                    <i class="fas fa-envelope"></i> Contact for Details
+            <p>
+                The strongest technical discussion points are the hardware/firmware synchronization gate, HWSIM power-risk policy, RXL1 host-link verification, memory ownership model, and the tradeoffs behind signed OTA and peer networking.
+            </p>
+            <div class="closing-actions">
+                <a href="../index.html?subject=Raminox%20hardware%20platform%20inquiry#contact" class="btn btn-primary">
+                    <i class="fas fa-envelope"></i> Contact for Technical Walkthrough
                 </a>
-                <a href="../index.html#contact" class="btn btn-outline">
-                    <i class="fas fa-handshake"></i> Licensing Inquiry
+                <a href="../index.html#projects" class="btn btn-outline">
+                    <i class="fas fa-arrow-left"></i> Back to Projects
                 </a>
             </div>
-        </div>
-
-        <a href="../index.html#projects" class="back-button" style="margin-top: 2rem;">
-            <i class="fas fa-arrow-left"></i> Back to Portfolio
-        </a>
-    </div>
+        </section>
+    </main>
 
     <script src="../script.js"></script>
 </body>

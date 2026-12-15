@@ -21,14 +21,14 @@
 
     --bg-primary: #0f0f0f;
     --bg-secondary: #161616;
-    --bg-card: rgba(255, 255, 255, 0.045);
-    --bg-card-hover: rgba(255, 255, 255, 0.07);
+    --bg-card: rgba(255, 255, 255, 0.055);
+    --bg-card-hover: rgba(255, 255, 255, 0.08);
 
-    --text-primary: #e8e4de;
-    --text-secondary: #b0aca5;
-    --text-muted: #8f8a83;
+    --text-primary: #ece8e1;
+    --text-secondary: #c0bbb3;
+    --text-muted: #a09a92;
 
-    --border: rgba(255, 255, 255, 0.1);
+    --border: rgba(255, 255, 255, 0.14);
     --border-hover: rgba(201, 169, 110, 0.3);
 
     --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -714,6 +714,10 @@ body {
     transition: transform 0.5s ease;
 }
 
+.project-image img.cover-fit {
+    object-fit: cover;
+}
+
 .project-info {
     padding: 2.25rem;
     display: flex;
@@ -883,6 +887,17 @@ body {
     color: var(--text-secondary);
     line-height: 1.7;
     font-size: 0.93rem;
+}
+
+
+.project-description code {
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 0.08rem 0.32rem;
 }
 
 .project-note strong { color: var(--text-primary); }
@@ -1158,7 +1173,7 @@ body {
     max-width: 1000px;
     margin: 0 auto;
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 2.5rem;
 }
 
@@ -1208,6 +1223,7 @@ body {
 textarea.form-controls {
     resize: vertical;
     min-height: 140px;
+    min-width: 0;
 }
 
 .form-btn {
@@ -1585,7 +1601,7 @@ textarea:focus-visible {
     outline-offset: 3px;
 }
 
-/* Remove default link underlines that interfere
+/* Remove default link underlines that interfere with the custom navigation/button styling. */
 a { text-decoration: none; color: inherit; }
 
 /* =============================
@@ -1913,5 +1929,90 @@ img[alt]:after {
     }
 }
 
-/* Remove default link underlines that interfere
-a { text-decoration: none; color: inherit; }
+.education-coursework-label {
+    margin: 0.75rem 0 0.5rem;
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 2000;
+    padding: 0.7rem 1rem;
+    border-radius: 999px;
+    background: var(--gold);
+    color: var(--bg-primary);
+    font-weight: 700;
+    transform: translateY(-160%);
+    transition: transform 0.2s ease;
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+    outline: 3px solid var(--text-primary);
+}
+
+button.hamburger {
+    appearance: none;
+    background: none;
+    border: 0;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+}
+
+.form-label {
+    display: block;
+    margin: 0 0 0.45rem;
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.optional-label {
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.form-field .form-label {
+    margin-bottom: 0;
+}
+
+section[id] {
+    scroll-margin-top: 84px;
+}
+
+
+.contact-form-container,
+.contact-details {
+    min-width: 0;
+}
+
+.form-controls {
+    width: 100%;
+}
+
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}

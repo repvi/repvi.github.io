@@ -11,34 +11,45 @@ document.addEventListener('DOMContentLoaded', () => {
     const menu = document.querySelector('.menu');
     const menuLinks = document.querySelectorAll('.links');
 
-    if (hamburger) {
+    function closeMobileMenu() {
+        if (!menu || !hamburger) return;
+        hamburger.classList.remove('active');
+        hamburger.setAttribute('aria-expanded', 'false');
+        menu.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    if (hamburger && menu) {
         hamburger.addEventListener('click', () => {
-            hamburger.classList.toggle('active');
-            menu.classList.toggle('active');
-            document.body.style.overflow = menu.classList.contains('active') ? 'hidden' : '';
+            const expanded = hamburger.getAttribute('aria-expanded') !== 'true';
+            hamburger.classList.toggle('active', expanded);
+            hamburger.setAttribute('aria-expanded', String(expanded));
+            menu.classList.toggle('active', expanded);
+            document.body.style.overflow = expanded ? 'hidden' : '';
         });
     }
 
     // Close menu on link click
     menuLinks.forEach(link => {
         link.addEventListener('click', () => {
-            if (menu.classList.contains('active')) {
-                hamburger.classList.remove('active');
-                menu.classList.remove('active');
-                document.body.style.overflow = '';
-            }
+            if (menu?.classList.contains('active')) closeMobileMenu();
         });
     });
 
-    // Close menu on outside click
+    // Close menu on outside click or Escape
     document.addEventListener('click', (e) => {
         if (menu && hamburger &&
             !menu.contains(e.target) &&
             !hamburger.contains(e.target) &&
             menu.classList.contains('active')) {
-            hamburger.classList.remove('active');
-            menu.classList.remove('active');
-            document.body.style.overflow = '';
+            closeMobileMenu();
+        }
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && menu?.classList.contains('active')) {
+            closeMobileMenu();
+            hamburger?.focus();
         }
     });
 
@@ -136,6 +147,12 @@ document.addEventListener('DOMContentLoaded', () => {
     // Contact Form (Formspree)
     // ============================================
     const contactForm = document.getElementById('contactForm');
+    const requestedSubject = new URLSearchParams(window.location.search).get('subject');
+
+    if (contactForm && requestedSubject) {
+        const subjectInput = contactForm.querySelector('input[name="subject"]');
+        if (subjectInput) subjectInput.value = requestedSubject;
+    }
 
     if (contactForm) {
         contactForm.addEventListener('submit', (e) => {
@@ -193,10 +210,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const el = document.createElement('div');
         el.className = `notification notification-${type}`;
+        el.setAttribute('role', type === 'error' ? 'alert' : 'status');
+        el.setAttribute('aria-live', type === 'error' ? 'assertive' : 'polite');
         el.innerHTML = `
             <div class="notification-content">
                 <span>${message}</span>
-                <button class="notification-close">&times;</button>
+                <button class="notification-close" type="button" aria-label="Close notification">&times;</button>
             </div>
         `;
         document.body.appendChild(el);
@@ -246,18 +265,25 @@ document.addEventListener('DOMContentLoaded', () => {
     // ============================================
     const copyEmailBtn = document.getElementById('copyEmailBtn');
     const emailText = document.getElementById('emailText');
+    const copyEmailStatus = document.getElementById('copyEmailStatus');
 
     if (copyEmailBtn && emailText) {
+        const showCopiedState = () => {
+            copyEmailBtn.classList.add('copied');
+            copyEmailBtn.innerHTML = '<i class="fas fa-check"></i>';
+            if (copyEmailStatus) copyEmailStatus.textContent = 'Email address copied to clipboard.';
+            setTimeout(() => {
+                copyEmailBtn.classList.remove('copied');
+                copyEmailBtn.innerHTML = '<i class="fas fa-copy"></i>';
+                if (copyEmailStatus) copyEmailStatus.textContent = '';
+            }, 2000);
+        };
+
         copyEmailBtn.addEventListener('click', async () => {
             const email = emailText.textContent.trim();
             try {
                 await navigator.clipboard.writeText(email);
-                copyEmailBtn.classList.add('copied');
-                copyEmailBtn.innerHTML = '<i class="fas fa-check"></i>';
-                setTimeout(() => {
-                    copyEmailBtn.classList.remove('copied');
-                    copyEmailBtn.innerHTML = '<i class="fas fa-copy"></i>';
-                }, 2000);
+                showCopiedState();
             } catch (err) {
                 // Fallback for older browsers
                 const textArea = document.createElement('textarea');
@@ -268,12 +294,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 textArea.select();
                 try {
                     document.execCommand('copy');
-                    copyEmailBtn.classList.add('copied');
-                    copyEmailBtn.innerHTML = '<i class="fas fa-check"></i>';
-                    setTimeout(() => {
-                        copyEmailBtn.classList.remove('copied');
-                        copyEmailBtn.innerHTML = '<i class="fas fa-copy"></i>';
-                    }, 2000);
+                    showCopiedState();
                 } catch (err) {
                     console.error('Failed to copy email:', err);
                 }

@@ -3,7 +3,7 @@
 
 .project-header {
     background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
-    padding: 8rem 2rem 4rem;
+    padding: 4rem 2rem 3rem;
     text-align: center;
     border-bottom: 1px solid var(--border);
     position: relative;
@@ -15,7 +15,7 @@
     bottom: 0;
     left: 0;
     right: 0;
-    height: 80px;
+    height: 40px;
     background: linear-gradient(to bottom, transparent, var(--bg-primary));
     pointer-events: none;
 }
@@ -450,4 +450,724 @@ body {
     background: var(--bg-primary);
     color: var(--text-primary);
     min-height: 100vh;
+}
+
+/* PCB design gallery */
+.pcb-hero-image img,
+.pcb-gallery img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--bg-secondary);
+}
+
+.pcb-hero-image {
+    margin-bottom: 1.5rem;
+}
+
+.image-caption,
+.pcb-gallery figcaption {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    line-height: 1.5;
+    margin-top: 0.65rem;
+}
+
+.pcb-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.pcb-gallery figure {
+    margin: 0;
+}
+
+@media (max-width: 800px) {
+    .pcb-gallery {
+        grid-template-columns: 1fr;
+    }
+}
+
+.timeline-body a {
+    color: var(--gold);
+    text-decoration: none;
+}
+
+.timeline-body a:hover {
+    text-decoration: underline;
+}
+
+.section-block code {
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 0.08rem 0.32rem;
+}
+
+/* ===== Raminox flagship case study ===== */
+.raminox-page {
+    background:
+        radial-gradient(circle at 18% 0%, rgba(201, 169, 110, 0.09), transparent 32rem),
+        radial-gradient(circle at 90% 18%, rgba(91, 143, 185, 0.07), transparent 34rem),
+        var(--bg-primary);
+}
+
+.raminox-hero {
+    padding: 5rem 2rem 4rem;
+    border-bottom: 1px solid var(--border);
+    background:
+        linear-gradient(135deg, rgba(201, 169, 110, 0.08), transparent 42%),
+        linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+}
+
+.case-eyebrow,
+.section-kicker {
+    color: var(--gold);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.case-eyebrow i {
+    margin-right: 0.45rem;
+}
+
+.raminox-hero h1 {
+    margin-top: 0.7rem;
+    font-size: clamp(3rem, 8vw, 6.2rem);
+    line-height: 0.95;
+    letter-spacing: -0.055em;
+    color: var(--text-primary);
+}
+
+.hero-lede {
+    max-width: 780px;
+    margin-top: 1.35rem;
+    color: var(--text-secondary);
+    font-size: clamp(1.08rem, 2vw, 1.32rem);
+    line-height: 1.65;
+}
+
+.hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    margin-top: 1.5rem;
+}
+
+.hero-badges span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.8rem;
+    color: var(--text-primary);
+    background: rgba(255,255,255,0.055);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 0.86rem;
+    font-weight: 600;
+}
+
+.hero-badges i {
+    color: var(--gold);
+}
+
+.hero-actions,
+.closing-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    margin-top: 1.8rem;
+}
+
+.raminox-nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    gap: 0.4rem;
+    justify-content: center;
+    padding: 0.7rem 1rem;
+    overflow-x: auto;
+    background: rgba(15, 15, 15, 0.88);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+}
+
+.raminox-nav a {
+    flex: 0 0 auto;
+    padding: 0.45rem 0.75rem;
+    color: var(--text-secondary);
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.raminox-nav a:hover,
+.raminox-nav a:focus-visible {
+    color: var(--gold);
+    background: rgba(201, 169, 110, 0.08);
+}
+
+.raminox-content {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 3.2rem 2rem 5rem;
+}
+
+.case-section {
+    margin-bottom: 2rem;
+    padding: clamp(1.5rem, 4vw, 2.8rem);
+    background: rgba(255,255,255,0.045);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    box-shadow: 0 18px 60px rgba(0,0,0,0.18);
+    scroll-margin-top: 84px;
+}
+
+.case-section h2 {
+    margin: 0.45rem 0 1.3rem;
+    color: var(--text-primary);
+    font-size: clamp(1.65rem, 3vw, 2.3rem);
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+}
+
+.case-section h3 {
+    color: var(--text-primary);
+    font-size: 1rem;
+}
+
+.case-section p,
+.case-section li {
+    color: var(--text-secondary);
+    line-height: 1.75;
+}
+
+.case-overview {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(360px, 1.05fr);
+    gap: 2rem;
+    align-items: center;
+}
+
+.overview-copy p {
+    margin-bottom: 1rem;
+}
+
+.project-role-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.8rem;
+    margin-top: 1.5rem;
+}
+
+.project-role-strip div {
+    padding: 0.9rem;
+    background: rgba(201, 169, 110, 0.06);
+    border: 1px solid rgba(201, 169, 110, 0.16);
+    border-radius: 12px;
+}
+
+.project-role-strip span {
+    display: block;
+    color: var(--text-muted);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.project-role-strip strong {
+    display: block;
+    margin-top: 0.3rem;
+    color: var(--text-primary);
+    font-size: 0.88rem;
+    line-height: 1.35;
+}
+
+.overview-visual {
+    margin: 0;
+}
+
+.overview-visual img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    box-shadow: 0 24px 70px rgba(0,0,0,0.34);
+}
+
+.overview-visual figcaption {
+    margin-top: 0.7rem;
+    color: var(--text-muted);
+    font-size: 0.86rem;
+    text-align: center;
+}
+
+.raminox-stat-grid,
+.decision-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.hardware-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.raminox-stat,
+.hardware-card,
+.decision-grid article {
+    padding: 1.2rem;
+    background: rgba(255,255,255,0.035);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.raminox-stat i,
+.hardware-icon {
+    color: var(--gold);
+    font-size: 1.25rem;
+}
+
+.raminox-stat strong {
+    display: block;
+    margin-top: 0.7rem;
+    color: var(--text-primary);
+    font-size: 0.98rem;
+}
+
+.raminox-stat span {
+    display: block;
+    margin-top: 0.25rem;
+    color: var(--text-muted);
+    font-size: 0.84rem;
+    line-height: 1.45;
+}
+
+.hardware-card h3,
+.decision-grid h3 {
+    margin: 0.8rem 0 0.55rem;
+}
+
+.hardware-card p,
+.decision-grid p {
+    margin-bottom: 0.8rem;
+    font-size: 0.94rem;
+}
+
+.hardware-card ul {
+    padding-left: 1.1rem;
+    margin: 0;
+}
+
+.hardware-card li {
+    margin-bottom: 0.45rem;
+    font-size: 0.88rem;
+}
+
+.decision-grid span {
+    display: block;
+    color: var(--gold);
+    font-size: 0.82rem;
+    line-height: 1.5;
+}
+
+.section-intro {
+    max-width: 900px;
+    margin-bottom: 1.3rem;
+}
+
+.table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.interface-table {
+    width: 100%;
+    min-width: 780px;
+    border-collapse: collapse;
+    background: rgba(255,255,255,0.025);
+}
+
+.interface-table th,
+.interface-table td {
+    padding: 1rem;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--border);
+}
+
+.interface-table th {
+    color: var(--gold);
+    background: rgba(201, 169, 110, 0.08);
+    font-size: 0.78rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+}
+
+.interface-table td {
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+    line-height: 1.6;
+}
+
+.interface-table td:first-child {
+    color: var(--text-primary);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.interface-table tr:last-child td {
+    border-bottom: 0;
+}
+
+.firmware-layout {
+    display: grid;
+    grid-template-columns: minmax(320px, 0.9fr) minmax(0, 1.1fr);
+    gap: 2rem;
+    align-items: center;
+}
+
+.layer-diagram {
+    padding: 1rem;
+    background: rgba(0,0,0,0.18);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+}
+
+.layer {
+    padding: 0.95rem 1rem;
+    background: rgba(255,255,255,0.045);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    text-align: center;
+}
+
+.layer-top,
+.layer-bottom {
+    border-color: rgba(201, 169, 110, 0.32);
+    background: rgba(201, 169, 110, 0.075);
+}
+
+.layer span {
+    display: block;
+    color: var(--text-primary);
+    font-weight: 700;
+}
+
+.layer small {
+    display: block;
+    margin-top: 0.3rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+}
+
+.layer-arrow {
+    color: var(--gold);
+    text-align: center;
+    padding: 0.28rem;
+    opacity: 0.8;
+}
+
+.verification-pipeline {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.verification-pipeline article {
+    position: relative;
+    padding: 1.2rem;
+    background: rgba(255,255,255,0.035);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.verification-pipeline article > span {
+    color: var(--gold);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.verification-pipeline h3 {
+    margin: 0.5rem 0;
+}
+
+.verification-pipeline p {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+.risk-note {
+    display: flex;
+    gap: 0.9rem;
+    align-items: flex-start;
+    margin-top: 1rem;
+    padding: 1rem 1.1rem;
+    background: rgba(201, 169, 110, 0.07);
+    border: 1px solid rgba(201, 169, 110, 0.18);
+    border-radius: 14px;
+}
+
+.risk-note i {
+    color: var(--gold);
+    margin-top: 0.25rem;
+}
+
+.risk-note p {
+    margin: 0;
+}
+
+.raminox-pcb-gallery figure {
+    margin: 0;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.raminox-pcb-gallery img {
+    border-radius: 0;
+    border: 0;
+}
+
+.raminox-pcb-gallery figcaption {
+    padding: 0.9rem 1rem;
+}
+
+.raminox-pcb-gallery figcaption strong,
+.raminox-pcb-gallery figcaption span {
+    display: block;
+}
+
+.raminox-pcb-gallery figcaption strong {
+    color: var(--text-primary);
+}
+
+.raminox-pcb-gallery figcaption span {
+    margin-top: 0.2rem;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+.case-closing {
+    background:
+        linear-gradient(135deg, rgba(201, 169, 110, 0.08), rgba(255,255,255,0.035));
+}
+
+@media (max-width: 900px) {
+    .case-overview,
+    .firmware-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .raminox-stat-grid,
+    .decision-grid,
+    .verification-pipeline {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 620px) {
+    .raminox-hero {
+        padding: 3.4rem 1.2rem 3rem;
+    }
+
+    .raminox-content {
+        padding: 2rem 1rem 3.5rem;
+    }
+
+    .case-section {
+        border-radius: 16px;
+    }
+
+    .project-role-strip,
+    .raminox-stat-grid,
+    .hardware-grid,
+    .decision-grid,
+    .verification-pipeline {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-actions,
+    .closing-actions {
+        flex-direction: column;
+    }
+
+    .hero-actions .btn,
+    .closing-actions .btn {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 720px) {
+    .raminox-nav {
+        justify-content: flex-start;
+    }
+}
+
+.raminox-hero-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(340px, 0.92fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+.hero-visual {
+    margin: 0;
+    position: relative;
+}
+
+.hero-visual::before {
+    content: "";
+    position: absolute;
+    inset: 8% -4% -5% 10%;
+    z-index: -1;
+    background: linear-gradient(135deg, rgba(201,169,110,0.24), rgba(91,143,185,0.12));
+    border-radius: 26px;
+    filter: blur(1px);
+}
+
+.hero-visual img {
+    width: 100%;
+    height: auto;
+    display: block;
+    aspect-ratio: 1300 / 605;
+    object-fit: cover;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 22px;
+    box-shadow: 0 30px 90px rgba(0,0,0,0.42);
+}
+
+.hero-visual figcaption {
+    margin-top: 0.65rem;
+    color: var(--text-muted);
+    font-size: 0.84rem;
+    text-align: right;
+}
+
+.system-flow {
+    margin: 1.5rem 0 1.25rem;
+    padding: 1.1rem;
+    background: rgba(0,0,0,0.17);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+}
+
+.flow-chain {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.15fr) auto minmax(0, 1fr);
+    gap: 0.75rem;
+    align-items: center;
+}
+
+.flow-node {
+    min-height: 92px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0.9rem 1rem;
+    text-align: center;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.flow-core {
+    border-color: rgba(201,169,110,0.34);
+    background: rgba(201,169,110,0.085);
+}
+
+.flow-node span {
+    color: var(--text-primary);
+    font-weight: 800;
+}
+
+.flow-node small {
+    margin-top: 0.35rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+}
+
+.flow-connector {
+    color: var(--gold);
+    opacity: 0.85;
+}
+
+.flow-branches {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.7rem;
+    margin-top: 0.85rem;
+    padding-top: 0.85rem;
+    border-top: 1px dashed rgba(255,255,255,0.14);
+}
+
+.flow-branches div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 46px;
+    padding: 0.6rem 0.7rem;
+    color: var(--text-secondary);
+    background: rgba(255,255,255,0.028);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 650;
+    text-align: center;
+}
+
+.flow-branches i {
+    color: var(--gold);
+}
+
+@media (max-width: 980px) {
+    .raminox-hero-inner {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-visual {
+        max-width: 640px;
+    }
+}
+
+@media (max-width: 760px) {
+    .flow-chain {
+        grid-template-columns: 1fr;
+    }
+
+    .flow-connector {
+        text-align: center;
+    }
+
+    .flow-connector i {
+        transform: rotate(90deg);
+    }
+
+    .flow-branches {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-visual figcaption {
+        text-align: center;
+    }
 }

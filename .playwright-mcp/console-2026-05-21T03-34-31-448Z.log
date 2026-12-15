@@ -1,5 +1,0 @@
-[    6114ms] [ERROR] Failed to load resource: the server responded with a status of 404 (File not found) @ http://localhost:8765/assets/images/site.webmanifest:0
-[    6115ms] [ERROR] Manifest fetch from http://localhost:8765/assets/images/site.webmanifest failed, code 404 @ http://localhost:8765/:0
-[    6526ms] [ERROR] Failed to load resource: the server responded with a status of 404 (File not found) @ http://localhost:8765/assets/images/site.webmanifest:0
-[    6527ms] [ERROR] Manifest fetch from http://localhost:8765/assets/images/site.webmanifest failed, code 404 @ http://localhost:8765/:0
-[    6527ms] [ERROR] Failed to load resource: the server responded with a status of 404 (File not found) @ http://localhost:8765/assets/images/favicon.ico:0
