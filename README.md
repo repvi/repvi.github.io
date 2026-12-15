@@ -14,6 +14,16 @@ python3 -m http.server 4173
 
 Open `http://127.0.0.1:4173/`.
 
+## Verification
+
+Static integrity checks require only Python's standard library:
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+They check local asset references, anchors, metadata, semantic structure, keyboard-navigation markup, form labels, and external-link isolation.
+
 ## Project Structure
 
 ```text
@@ -22,6 +32,7 @@ repvi.github.io/
 ├── style.css                     # Main stylesheet and design tokens
 ├── responsive.css                # Responsive layout rules
 ├── script.js                     # Navigation, contact, and interaction behavior
+├── tests/                        # Static integrity regression tests
 ├── projects/                     # Project detail pages
 │   ├── raminox.html
 │   ├── stm32-oscilloscope.html

@@ -21,6 +21,46 @@
     <meta name="twitter:title" content="Alejandro Ramirez - Hardware & Embedded Systems Engineer">
     <meta name="twitter:description" content="EE junior and Revyr Labs lead engineer designing KiCad PCBs, HIL test systems, and STM32/ESP32 firmware. Open to Summer 2027 hardware engineering internships.">
     <meta name="twitter:image" content="https://repvi.github.io/assets/images/og-image.jpg">
+    <link rel="canonical" href="https://repvi.github.io/">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Alejandro Ramirez",
+        "url": "https://repvi.github.io/",
+        "image": "https://repvi.github.io/assets/images/profile.jpeg",
+        "description": "Electrical Engineering junior and hardware engineer focused on custom PCB design, embedded firmware, and hardware-in-the-loop validation.",
+        "email": "mailto:alexrmz2394@gmail.com",
+        "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Brownsville",
+            "addressRegion": "TX",
+            "addressCountry": "US"
+        },
+        "affiliation": {
+            "@type": "CollegeOrUniversity",
+            "name": "University of Texas Rio Grande Valley"
+        },
+        "worksFor": {
+            "@type": "Organization",
+            "name": "Revyr Labs",
+            "url": "https://revyrlabs.com"
+        },
+        "sameAs": [
+            "https://github.com/repvi",
+            "https://www.linkedin.com/in/alejandro-ramirez-893247310"
+        ],
+        "knowsAbout": [
+            "PCB design",
+            "embedded systems",
+            "STM32 firmware",
+            "ESP32 firmware",
+            "hardware-in-the-loop testing",
+            "KiCad",
+            "LTspice"
+        ]
+    }
+    </script>
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
@@ -35,10 +75,10 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="responsive.css">
-    <link rel="stylesheet" href="./projects/project-page.css">
 </head>
 
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
     <!-- ===== HEADER ===== -->
     <header class="header">
@@ -48,19 +88,19 @@
                     <i class="fas fa-microchip"></i> Alejandro Ramirez
                 </h2>
             </div>
-            <div class="hamburger" id="hamburger">
-                <i class="fas fa-bars hamburger-icon"></i>
-                <i class="fas fa-times cross-icon"></i>
-            </div>
-            <div class="menu">
+            <button class="hamburger" id="hamburger" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-navigation">
+                <i class="fas fa-bars hamburger-icon" aria-hidden="true"></i>
+                <i class="fas fa-times cross-icon" aria-hidden="true"></i>
+            </button>
+            <div class="menu" id="primary-navigation">
                 <ul class="menu-list">
                     <li class="menu-list-items"><a class="links" href="#home">Home</a></li>
                     <li class="menu-list-items"><a class="links" href="#about">About</a></li>
-                    <li class="menu-list-items"><a class="links" href="#journey">My Journey</a></li>
+                    <li class="menu-list-items"><a class="links" href="#approach">Approach</a></li>
                     <li class="menu-list-items"><a class="links" href="#education">Education</a></li>
                     <li class="menu-list-items"><a class="links" href="#skills">Skills</a></li>
                     <li class="menu-list-items"><a class="links" href="#projects">Projects</a></li>
-                    <li class="menu-list-items"><a class="links" href="#experience">Experience</a></li>
+                    <li class="menu-list-items"><a class="links" href="#professional-experience">Experience</a></li>
                     <li class="menu-list-items"><a class="links" href="#contact">Contact</a></li>
                     <li class="menu-list-items">
                         <a class="links resume-link" href="./assets/resume/Alejandro_Ramirez_Resume.pdf" download>
@@ -71,6 +111,8 @@
             </div>
         </nav>
     </header>
+
+    <main id="main-content" tabindex="-1">
 
     <!-- ===== HERO ===== -->
     <section id="home" class="hero">
@@ -87,13 +129,13 @@
                 <a href="./assets/resume/Alejandro_Ramirez_Resume.pdf" download class="btn btn-outline">
                     <i class="fas fa-file-pdf"></i> Download Resume
                 </a>
-                <a href="https://github.com/repvi" target="_blank" class="btn btn-outline">
+                <a href="https://github.com/repvi" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
                     <i class="fab fa-github"></i> GitHub
                 </a>
             </div>
         </div>
         <div class="hero-image reveal">
-            <img src="./assets/images/profile.jpeg" alt="Alejandro Ramirez - Firmware Developer">
+            <img src="./assets/images/profile.jpeg" width="400" height="400" alt="Portrait of Alejandro Ramirez, electrical engineering junior and hardware engineer">
         </div>
     </section>
 
@@ -112,109 +154,54 @@
             </p>
         </div>
         <div class="about-image reveal">
-            <img src="./assets/images/about-embedded.jpg" alt="Embedded Systems Development">
+            <img src="./assets/images/about-embedded.jpg" width="412" height="562" alt="Embedded hardware development boards and circuit prototyping equipment">
         </div>
     </section>
 
-    <!-- ===== MY JOURNEY ===== -->
-    <section id="journey" class="journey section-alt section-fade">
+    <!-- ===== ENGINEERING APPROACH ===== -->
+    <section id="approach" class="journey section-alt section-fade">
         <div class="container">
-            <h2 class="section-title text-center reveal">My Journey</h2>
-            <p class="section-subtitle text-center reveal">The challenges, mistakes, and moments that shaped my path into embedded systems</p>
+            <h2 class="section-title text-center reveal">Engineering Approach</h2>
+            <p class="section-subtitle text-center reveal">Evidence-based habits behind the projects, validation work, and hardware decisions</p>
 
             <div class="journey-content">
-                <!-- How It Started -->
                 <div class="journey-section reveal">
-                    <h3 class="journey-heading"><i class="fas fa-rocket"></i> How It Started</h3>
-                    <p class="journey-text">
-                        It started with <strong>curiosity and frustration</strong>: I could write code, but had no idea what happened when I pressed "run." Arduino answered that—datasheets, registers, interrupt vectors. When I finally understood that setting a single bit could light an LED, I was hooked.
-                    </p>
-                    <p class="journey-text">
-                        Then came ESP32 and FreeRTOS: weeks fighting race conditions and memory leaks taught me that embedded isn't just code—it's the whole system: hardware, software, timing, and power.
-                    </p>
-                </div>
-
-                <!-- Challenges Faced -->
-                <div class="journey-section reveal">
-                    <h3 class="journey-heading"><i class="fas fa-mountain"></i> Challenges I've Faced</h3>
+                    <h3 class="journey-heading"><i class="fas fa-compass"></i> Principles Visible in the Work</h3>
                     <div class="challenge-grid">
                         <div class="challenge-card">
-                            <h4><i class="fas fa-bug"></i> The RTOS Context Switch Bug</h4>
+                            <h4><i class="fas fa-project-diagram"></i> Define interfaces before implementation</h4>
                             <p class="challenge-text">
-                                While building RTIX, I spent three days debugging why tasks would mysteriously crash after context switches. The issue? I wasn't saving the program status register correctly during interrupt handling. One missing line of assembly caused the CPU to execute in the wrong mode. The lesson: <strong>In bare-metal development, every single instruction matters.</strong>
+                                Raminox keeps pin intent in one machine-checkable manifest, then compares it against firmware configuration, generated documentation, schematic connectivity, and PCB wiring. FPR and MicroUSC apply the same discipline to fixed wire formats instead of implicit protocol behavior.
                             </p>
                         </div>
                         <div class="challenge-card">
-                            <h4><i class="fas fa-clock"></i> The 60 FPS Graphics Bottleneck</h4>
+                            <h4><i class="fas fa-vial"></i> Treat validation as architecture</h4>
                             <p class="challenge-text">
-                                Raminox started as a firmware challenge, but the custom PCB introduced harder problems: power-path behavior, connector orientation, pin conflicts, display routing, and USB-C integration. I learned to validate schematic connectivity, component pin mappings, and power-tree behavior before fabrication instead of assuming the first layout was correct. Sometimes the problem isn't in the code at all.
+                                Raminox separates host tests, fuzzing, timing checks, SPICE power benches, fabrication gates, and physical-board validation instead of collapsing them into a single “tested” claim. Ferqon applies the same mindset with HIL hardware, STM32 firmware, and Renode software-in-the-loop CI.
                             </p>
                         </div>
                         <div class="challenge-card">
-                            <h4><i class="fas fa-network-wired"></i> The Mesh Network Deadlock</h4>
+                            <h4><i class="fas fa-memory"></i> Design within resource constraints</h4>
                             <p class="challenge-text">
-                                FPR's mesh networking would deadlock after 10+ devices joined. I traced through thousands of lines of code, added logging everywhere, and finally discovered the issue: a circular dependency in the peer discovery algorithm. Fixing it required redesigning the entire routing table structure. Painful, but it taught me about <strong>system-level design tradeoffs</strong>.
+                                RTIX exposes scheduler, context-switch, memory-pool, and synchronization mechanics directly rather than hiding them behind application-level APIs. Raminox extends that discipline with explicit memory ownership, injected ports, and a shared foreground task slot.
                             </p>
                         </div>
                         <div class="challenge-card">
-                            <h4><i class="fas fa-battery-quarter"></i> The Power Drain Mystery</h4>
+                            <h4><i class="fas fa-book-open"></i> Document decisions for maintainers</h4>
                             <p class="challenge-text">
-                                My IoT project's devices were draining batteries in days instead of weeks. I used a logic analyzer to measure current draw at every state, discovered the WiFi radio was staying awake unnecessarily, and implemented aggressive sleep modes. The result: 10x battery life improvement. <strong>Measurement is the foundation of optimization.</strong>
+                                The strongest projects carry architecture notes, generated interface references, verification matrices, defect ledgers, and hardware-risk policies. Documentation is used to preserve engineering intent and expose limits honestly, not merely to describe finished code.
                             </p>
                         </div>
                     </div>
                 </div>
 
-                <!-- Mistakes & Lessons -->
                 <div class="journey-section reveal">
-                    <h3 class="journey-heading"><i class="fas fa-lightbulb"></i> Mistakes & Lessons Learned</h3>
-                    <div class="lessons-grid">
-                        <div class="lesson-item">
-                            <h4><i class="fas fa-times-circle"></i> Mistake: Skipping Documentation</h4>
-                            <p class="lesson-text">
-                                Early on, I didn't document my code because "I'll remember what I wrote." Six months later, I couldn't understand my own RTOS interrupt handler. I spent more time re-learning my own code than I would have spent documenting it. <strong>Lesson: Documentation is for future-you.</strong>
-                            </p>
-                        </div>
-                        <div class="lesson-item">
-                            <h4><i class="fas fa-times-circle"></i> Mistake: Over-Engineering</h4>
-                            <p class="lesson-text">
-                                My first UART protocol had encryption, compression, and error correction—way too complex for what I needed. It was buggy, slow, and hard to debug. I simplified it to a 4-byte binary format and it became 10x more reliable. <strong>Lesson: Complexity is the enemy of reliability.</strong>
-                            </p>
-                        </div>
-                        <div class="lesson-item">
-                            <h4><i class="fas fa-times-circle"></i> Mistake: Ignoring Hardware Limits</h4>
-                            <p class="lesson-text">
-                                I tried to run a real-time graphics engine on an ESP32 without considering memory constraints. It crashed randomly. I learned to profile memory usage, understand heap fragmentation, and design within hardware limits. <strong>Lesson: Respect the constraints of your platform.</strong>
-                            </p>
-                        </div>
-                        <div class="lesson-item">
-                            <h4><i class="fas fa-times-circle"></i> Mistake: Testing Only Happy Paths</h4>
-                            <p class="lesson-text">
-                                My IoT platform worked perfectly in development—until deployed devices started losing WiFi. I had no error handling, no reconnection logic, no graceful degradation. Production taught me that <strong>real-world conditions are unforgiving.</strong> Now I test for failure, not success.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- What Drives Me -->
-                <div class="journey-section reveal">
-                    <h3 class="journey-heading"><i class="fas fa-heart"></i> What Drives Me</h3>
+                    <h3 class="journey-heading"><i class="fas fa-road"></i> How the Projects Fit Together</h3>
                     <p class="journey-text">
-                        It's the <strong>satisfaction of solving real problems under real constraints</strong>—limited memory, power, and compute force creative design. And the results are tangible: LEDs light up, motors spin, sensors measure.
+                        The 8-bit CPU and RTIX establish digital-design and kernel fundamentals: instruction flow, memory regions, context switching, scheduling, and bare-metal control. The STM32 oscilloscope moves those fundamentals into measurement firmware with timer-triggered ADC capture, circular DMA, SPI display output, and cache-aware embedded constraints.
                     </p>
                     <p class="journey-text">
-                        Most importantly, I want to build things that <strong>matter</strong>—firmware behind medical devices, industrial automation, and smart homes. That responsibility drives me to write clean, reliable firmware that teams can trust long-term.
-                    </p>
-                </div>
-
-                <!-- From Journey to Projects -->
-                <div class="journey-section reveal">
-                    <h3 class="journey-heading"><i class="fas fa-road"></i> How This Journey Shaped My Projects</h3>
-                    <p class="journey-text">
-                        Every project below is a direct result of these lessons. The context-switch bug is why RTIX's context switch is hand-optimized assembly; the Raminox integration problems are why I now check hardware-firmware interfaces with Python automation; the mesh deadlock shaped FPR's routing design; the power-drain mystery is why everything gets measured. Over-engineering taught me simplicity; testing only happy paths taught me to design for failure.
-                    </p>
-                    <p class="journey-text">
-                        Each project is a milestone: the 8-Bit CPU is digital design fundamentals, RTIX is low-level systems programming, the STM32 oscilloscope is measurement firmware, Raminox is custom PCB integration, and Ferqon turns those lessons into a hardware-in-the-loop product.
+                        Raminox integrates those skills into a complete custom-board platform, while Ferqon turns the same validation discipline into hardware-in-the-loop infrastructure for embedded teams. Together, the projects show a progression from understanding the machine to designing, verifying, and explaining complete hardware systems.
                     </p>
                 </div>
             </div>
@@ -251,12 +238,16 @@
 
                 <div class="education-section">
                     <h4>Relevant Coursework</h4>
+                    <p class="education-coursework-label">Completed</p>
                     <div class="project-tags">
                         <span class="tag">Electric Circuits I + Lab</span>
                         <span class="tag">Electronics I</span>
                         <span class="tag">Digital Systems I &amp; II + Lab</span>
                         <span class="tag">Microprocessor Systems</span>
                         <span class="tag">Signals &amp; Systems</span>
+                    </div>
+                    <p class="education-coursework-label">Fall 2026 coursework</p>
+                    <div class="project-tags">
                         <span class="tag">Automatic Control</span>
                         <span class="tag">Computer Architecture</span>
                         <span class="tag">Electric Machines &amp; Power Systems</span>
@@ -270,9 +261,8 @@
     <section id="skills" class="skills section-alt section-fade">
         <div class="container">
             <h2 class="section-title text-center reveal">Technical Skills</h2>
-            <p class="section-subtitle text-center reveal">Circuit design, PCB layout, embedded firmware, and validation</p>
             <p class="section-subtitle text-center reveal">
-                Each skill is tied to shipped work: Ferqon HIL hardware and firmware, Raminox board design and validation automation, an STM32 digital oscilloscope, and a custom ARM RTOS kernel.
+                Circuit design, PCB layout, embedded firmware, and validation tied to shipped work: Ferqon HIL hardware and firmware, Raminox board design and validation automation, an STM32 digital oscilloscope, and a custom ARM RTOS kernel.
             </p>
 
             <div class="skills-content">
@@ -399,7 +389,7 @@
         <div class="projects-content">
             <div class="project-card reveal" data-project="2">
                 <div class="project-image" data-project="2">
-                    <img class="cover-fit" src="./assets/images/projects/raminox.jpg" alt="Raminox custom ESP32-S3 PCB 3D render">
+                    <img class="cover-fit" src="./assets/images/projects/raminox.jpg" width="1300" height="605" loading="lazy" decoding="async" alt="Raminox custom ESP32-S3 PCB 3D render">
                 </div>
                 <div class="project-info" data-project="2">
                     <h3 class="project-title"><i class="fas fa-lock" style="color: var(--gold); margin-right: 0.5rem;"></i>Raminox — Custom ESP32-S3 Handheld Platform
@@ -458,7 +448,7 @@
 
             <div class="project-card reverse reveal" data-project="6">
                 <div class="project-image" data-project="6">
-                    <div class="image-placeholder placeholder-microusc">
+                    <div class="image-placeholder placeholder-stm32">
                         <svg class="placeholder-diagram" viewBox="0 0 200 80" aria-hidden="true">
                             <polyline points="0,40 15,40 25,15 38,65 52,25 70,52 88,40 110,40 125,10 142,70 160,35 200,40" fill="none" stroke="currentColor" stroke-width="2"/><line x1="0" y1="40" x2="200" y2="40" stroke="currentColor" stroke-width="1" opacity="0.25"/>
                         </svg>
@@ -515,7 +505,7 @@
 
             <div class="project-card reveal" data-project="0">
                 <div class="project-image" data-project="0">
-                    <div class="image-placeholder placeholder-microusc">
+                    <div class="image-placeholder placeholder-rtix">
                         <svg class="placeholder-diagram" viewBox="0 0 200 80" aria-hidden="true">
                             <rect x="10" y="12" width="70" height="10" rx="2" fill="currentColor" opacity="0.9"/><rect x="85" y="12" width="30" height="10" rx="2" fill="currentColor" opacity="0.25"/><rect x="120" y="12" width="70" height="10" rx="2" fill="currentColor" opacity="0.9"/><rect x="10" y="34" width="40" height="10" rx="2" fill="currentColor" opacity="0.25"/><rect x="55" y="34" width="80" height="10" rx="2" fill="currentColor" opacity="0.7"/><rect x="140" y="34" width="50" height="10" rx="2" fill="currentColor" opacity="0.25"/><line x1="80" y1="6" x2="80" y2="74" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity="0.5"/><line x1="135" y1="6" x2="135" y2="74" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity="0.5"/>
                         </svg>
@@ -566,7 +556,7 @@
                         <a href="./projects/rtix.html" class="btn-small btn-view-details">
                             <i class="fas fa-eye"></i> View Details
                         </a>
-                        <a href="https://github.com/repvi/RTIX" target="_blank" class="btn-small">
+                        <a href="https://github.com/repvi/RTIX" target="_blank" rel="noopener noreferrer" class="btn-small">
                             <i class="fab fa-github"></i> View on GitHub
                         </a>
                     </div>
@@ -575,7 +565,7 @@
 
             <div class="project-card reverse reveal" data-project="5">
                 <div class="project-image" data-project="5">
-                    <img src="./assets/images/projects/8bit-cpu.jpg" alt="8-Bit CPU waveform verification">
+                    <img src="./assets/images/projects/8bit-cpu.jpg" width="1375" height="678" loading="lazy" decoding="async" alt="8-Bit CPU waveform verification">
                 </div>
                 <div class="project-info" data-project="5">
                     <h3 class="project-title">8-Bit CPU — Custom Verilog Processor</h3>
@@ -620,7 +610,7 @@
                         <a href="./projects/8bit-cpu.html" class="btn-small btn-view-details">
                             <i class="fas fa-eye"></i> View Details
                         </a>
-                        <a href="https://github.com/repvi/8-Bit-CPU" target="_blank" class="btn-small">
+                        <a href="https://github.com/repvi/8-Bit-CPU" target="_blank" rel="noopener noreferrer" class="btn-small">
                             <i class="fab fa-github"></i> View on GitHub
                         </a>
                     </div>
@@ -680,7 +670,7 @@
                         <a href="./projects/fpr.html" class="btn-small btn-view-details">
                             <i class="fas fa-eye"></i> View Details
                         </a>
-                        <a href="https://github.com/repvi/fpr" target="_blank" class="btn-small">
+                        <a href="https://github.com/repvi/fpr" target="_blank" rel="noopener noreferrer" class="btn-small">
                             <i class="fab fa-github"></i> View on GitHub
                         </a>
                     </div>
@@ -689,7 +679,7 @@
 
             <div class="project-card reverse reveal" data-project="4">
                 <div class="project-image" data-project="4">
-                    <img src="./assets/images/projects/retepulse.jpg" alt="RetePulse IoT dashboard">
+                    <img src="./assets/images/projects/retepulse.jpg" width="1919" height="1036" loading="lazy" decoding="async" alt="RetePulse IoT dashboard">
                 </div>
                 <div class="project-info" data-project="4">
                     <h3 class="project-title">RetePulse — ESP32 Monitoring + OTA Prototype</h3>
@@ -735,10 +725,10 @@
                         <a href="./projects/iot-automation.html" class="btn-small btn-view-details">
                             <i class="fas fa-eye"></i> View Details
                         </a>
-                        <a href="https://github.com/repvi/RetePulse" target="_blank" class="btn-small">
+                        <a href="https://github.com/repvi/RetePulse" target="_blank" rel="noopener noreferrer" class="btn-small">
                             <i class="fab fa-github"></i> Backend + UI
                         </a>
-                        <a href="https://github.com/repvi/RetePulse-Connect" target="_blank" class="btn-small">
+                        <a href="https://github.com/repvi/RetePulse-Connect" target="_blank" rel="noopener noreferrer" class="btn-small">
                             <i class="fab fa-github"></i> Firmware Template
                         </a>
                     </div>
@@ -797,7 +787,7 @@
                         <a href="./projects/espbridge.html" class="btn-small btn-view-details">
                             <i class="fas fa-eye"></i> View Details
                         </a>
-                        <a href="https://github.com/repvi/MicroUSC" target="_blank" class="btn-small">
+                        <a href="https://github.com/repvi/MicroUSC" target="_blank" rel="noopener noreferrer" class="btn-small">
                             <i class="fab fa-github"></i> View on GitHub
                         </a>
                     </div>
@@ -806,7 +796,7 @@
         </div>
 
         <div class="projects-footer reveal">
-            <a href="https://github.com/repvi?tab=repositories" target="_blank" class="btn btn-primary">
+            <a href="https://github.com/repvi?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
                 <i class="fab fa-github"></i> View All Projects on GitHub
             </a>
         </div>
@@ -866,9 +856,8 @@
     <section class="professional-experience section-alt section-fade" id="professional-experience">
         <div class="container">
             <h2 class="section-title text-center reveal">Professional Experience</h2>
-            <p class="section-subtitle text-center reveal">Hardware engineering leadership, embedded testing, and technical mentoring</p>
             <p class="section-subtitle text-center reveal">
-                My project work grew into engineering leadership at Revyr Labs, where I design and validate hardware-in-the-loop infrastructure used by active beta customers, and into STEM mentoring through TexPREP.
+                Hardware engineering leadership at Revyr Labs, embedded validation work, and technical mentoring through TexPREP.
             </p>
 
             <div class="timeline-card reveal">
@@ -882,7 +871,7 @@
 
                 <div class="timeline-body">
                     <p>
-                        Built Ferqon (<a href="https://revyrlabs.com" target="_blank">revyrlabs.com</a>) from the ground up after starting Revyr Labs: a self-hosted hardware-in-the-loop testing platform for embedded teams, now in beta with 10 active users.
+                        Built Ferqon (<a href="https://revyrlabs.com" target="_blank" rel="noopener noreferrer">revyrlabs.com</a>) from the ground up after starting Revyr Labs: a self-hosted hardware-in-the-loop testing platform for embedded teams, now in beta with 10 active users.
                     </p>
                 </div>
 
@@ -913,46 +902,10 @@
             <div class="timeline-card reveal">
                 <div class="timeline-header">
                     <div>
-                        <h3><i class="fas fa-rocket"></i> RTIX RTOS Public Release</h3>
-                        <p class="timeline-org">Open Source Project</p>
-                    </div>
-                    <span class="timeline-date"><i class="fas fa-calendar"></i> March 2026</span>
-                </div>
-
-                <div class="timeline-body">
-                    <p>
-                        Successfully released RTIX, a custom real-time operating system built from scratch for ARM Cortex-M processors. The project features preemptive multitasking, priority-based scheduling, and sub-microsecond context switching. Released publicly on GitHub after 18 months of development, demonstrating expertise in bare-metal ARM assembly, kernel development, and real-time systems design.
-                    </p>
-                </div>
-
-                <div class="timeline-section">
-                    <h4>Key Achievements</h4>
-                    <ul>
-                        <li><strong>Complete Kernel Implementation:</strong> Built full RTOS with scheduler, memory management, and synchronization primitives</li>
-                        <li><strong>Performance Optimization:</strong> Achieved &lt;1μs context switch time through hand-optimized ARM assembly</li>
-                        <li><strong>Public Release:</strong> Open-sourced project with documentation and example applications</li>
-                    </ul>
-                </div>
-
-                <div class="timeline-section">
-                    <h4>Skills Demonstrated</h4>
-                    <div class="project-tags">
-                        <span class="tag">ARM Assembly</span>
-                        <span class="tag">RTOS Development</span>
-                        <span class="tag">Kernel Design</span>
-                        <span class="tag">Open Source</span>
-                        <span class="tag">Documentation</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="timeline-card reveal">
-                <div class="timeline-header">
-                    <div>
                         <h3><i class="fas fa-chalkboard-teacher"></i> STEM Mentor</h3>
                         <p class="timeline-org">TexPREP-UTRGV — Edinburg, TX</p>
                     </div>
-                    <span class="timeline-date"><i class="fas fa-calendar"></i> Jun 2026 — Jul 2026</span>
+                    <span class="timeline-date"><i class="fas fa-calendar"></i> Summer 2025 &amp; Summer 2026</span>
                 </div>
 
                 <div class="timeline-body">
@@ -991,8 +944,8 @@
     <!-- ===== FOR EMPLOYERS ===== -->
     <section class="employer-info section-fade" id="employer-info">
         <div class="container">
-            <h2 class="section-title text-center reveal"><i class="fas fa-briefcase"></i> For Employers &amp; Recruiters</h2>
-            <p class="section-subtitle text-center reveal">Everything you need to evaluate my hardware engineering experience</p>
+            <h2 class="section-title text-center reveal"><i class="fas fa-briefcase"></i> Hiring Resources</h2>
+            <p class="section-subtitle text-center reveal">Direct links to the materials most useful when evaluating my hardware engineering experience</p>
 
             <div class="employer-grid">
                 <div class="employer-card reveal">
@@ -1007,7 +960,7 @@
                     <i class="fab fa-github employer-icon-top"></i>
                     <h3>GitHub Portfolio</h3>
                     <p>View complete source code, documentation, and commit history</p>
-                    <a href="https://github.com/repvi" target="_blank" class="btn btn-outline">
+                    <a href="https://github.com/repvi" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
                         <i class="fab fa-github"></i> View Repositories
                     </a>
                 </div>
@@ -1015,13 +968,13 @@
                     <i class="fab fa-linkedin employer-icon-top"></i>
                     <h3>LinkedIn Profile</h3>
                     <p>Professional background and recommendations</p>
-                    <a href="https://www.linkedin.com/in/alejandro-ramirez-893247310" target="_blank" class="btn btn-outline">
+                    <a href="https://www.linkedin.com/in/alejandro-ramirez-893247310" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
                         <i class="fab fa-linkedin"></i> Connect
                     </a>
                 </div>
                 <div class="employer-card reveal">
                     <i class="fas fa-calendar-check employer-icon-top"></i>
-                    <h3>Schedule Interview</h3>
+                    <h3>Start a Conversation</h3>
                     <p>Available for technical interviews and discussions</p>
                     <a href="#contact" class="btn btn-outline">
                         <i class="fas fa-comments"></i> Contact Me
@@ -1033,11 +986,11 @@
                 <h3>What Sets Me Apart</h3>
                 <div class="differentiator-grid">
                     <div class="differentiator-item">
-                        <h4><i class="fas fa-code"></i> Production-Ready Code</h4>
-                        <p>From schematic capture and PCB layout to firmware drivers and bench validation—building hardware teams can trust.</p>
+                        <h4><i class="fas fa-code"></i> Validation-First Implementation</h4>
+                        <p>Hardware and firmware are developed with interface checks, simulation, host tests, and bench evidence before claims are made.</p>
                     </div>
                     <div class="differentiator-item">
-                        <h4><i class="fas fa-layer-group"></i> Full-Stack Range</h4>
+                        <h4><i class="fas fa-layer-group"></i> Hardware/Software Range</h4>
                         <p>From 4-layer KiCad boards and SPICE simulation to STM32/ESP32 firmware and automated HIL testing.</p>
                     </div>
                     <div class="differentiator-item">
@@ -1067,10 +1020,22 @@
                 <div class="contact-form-container reveal">
                     <h3>Send Me a Message</h3>
                     <form class="contact-form" id="contactForm" action="https://formspree.io/f/xanlnezz" method="POST">
-                        <input class="form-controls" type="text" name="name" placeholder="Your Name" required>
-                        <input class="form-controls" type="email" name="email" placeholder="Your Email" required>
-                        <input class="form-controls" type="text" name="subject" placeholder="Subject">
-                        <textarea class="form-controls" placeholder="Tell me about your project or inquiry..." name="message" cols="30" rows="10" required></textarea>
+                        <div class="form-field">
+                            <label class="form-label" for="contact-name">Name</label>
+                            <input class="form-controls" id="contact-name" type="text" name="name" placeholder="Your name" autocomplete="name" required>
+                        </div>
+                        <div class="form-field">
+                            <label class="form-label" for="contact-email">Email</label>
+                            <input class="form-controls" id="contact-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+                        </div>
+                        <div class="form-field">
+                            <label class="form-label" for="contact-subject">Subject <span class="optional-label">(optional)</span></label>
+                            <input class="form-controls" id="contact-subject" type="text" name="subject" placeholder="Hardware engineering opportunity">
+                        </div>
+                        <div class="form-field">
+                            <label class="form-label" for="contact-message">Message</label>
+                            <textarea class="form-controls" id="contact-message" placeholder="Tell me about your project or inquiry..." name="message" cols="30" rows="10" required></textarea>
+                        </div>
                         <input class="form-btn btn btn-primary" type="submit" value="Send Message">
                     </form>
                 </div>
@@ -1079,14 +1044,14 @@
                     <div class="details">
                         <h5 class="contact-label"><i class="fab fa-github"></i> GitHub</h5>
                         <p class="contact-text">
-                            <a href="https://github.com/repvi" target="_blank">github.com/repvi</a>
+                            <a href="https://github.com/repvi" target="_blank" rel="noopener noreferrer">github.com/repvi</a>
                         </p>
                     </div>
                     <div class="details">
                         <h5 class="contact-label"><i class="fas fa-envelope"></i> Email</h5>
                         <p class="contact-text">
                             <span id="emailText">alexrmz2394@gmail.com</span>
-                            <button id="copyEmailBtn" class="copy-btn" title="Copy email to clipboard">
+                            <button id="copyEmailBtn" class="copy-btn" type="button" title="Copy email to clipboard" aria-label="Copy email to clipboard">
                                 <i class="fas fa-copy"></i>
                             </button>
                         </p>
@@ -1094,7 +1059,7 @@
                     <div class="details">
                         <h5 class="contact-label"><i class="fab fa-linkedin"></i> LinkedIn</h5>
                         <p class="contact-text">
-                            <a href="https://www.linkedin.com/in/alejandro-ramirez-893247310" target="_blank">linkedin.com/in/alejandro-ramirez</a>
+                            <a href="https://www.linkedin.com/in/alejandro-ramirez-893247310" target="_blank" rel="noopener noreferrer">linkedin.com/in/alejandro-ramirez</a>
                         </p>
                     </div>
                     <div class="details">
@@ -1111,6 +1076,8 @@
         </div>
     </section>
 
+    </main>
+
     <!-- ===== FOOTER ===== -->
     <footer class="footer">
         <div class="footer-content text-center">
@@ -1124,17 +1091,17 @@
             <div class="social-links">
                 <ul class="footer-menu-list">
                     <li class="footer-list-items">
-                        <a class="footer-links" href="https://github.com/repvi" target="_blank" title="GitHub">
+                        <a class="footer-links" href="https://github.com/repvi" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub profile">
                             <i class="fab fa-github"></i>
                         </a>
                     </li>
                     <li class="footer-list-items">
-                        <a class="footer-links" href="https://www.linkedin.com/in/alejandro-ramirez-893247310" target="_blank" title="LinkedIn">
+                        <a class="footer-links" href="https://www.linkedin.com/in/alejandro-ramirez-893247310" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn profile">
                             <i class="fab fa-linkedin-in"></i>
                         </a>
                     </li>
                     <li class="footer-list-items">
-                        <a class="footer-links" href="mailto:alexrmz2394@gmail.com" title="Email">
+                        <a class="footer-links" href="mailto:alexrmz2394@gmail.com" title="Email" aria-label="Email Alejandro Ramirez">
                             <i class="fas fa-envelope"></i>
                         </a>
                     </li>
@@ -1145,13 +1112,15 @@
                 <span>&middot;</span>
                 <a href="#about" class="footer-nav-link">About</a>
                 <span>&middot;</span>
-                <a href="#journey" class="footer-nav-link">My Journey</a>
+                <a href="#approach" class="footer-nav-link">Approach</a>
                 <span>&middot;</span>
                 <a href="#education" class="footer-nav-link">Education</a>
                 <span>&middot;</span>
                 <a href="#skills" class="footer-nav-link">Skills</a>
                 <span>&middot;</span>
                 <a href="#projects" class="footer-nav-link">Projects</a>
+                <span>&middot;</span>
+                <a href="#professional-experience" class="footer-nav-link">Experience</a>
                 <span>&middot;</span>
                 <a href="#contact" class="footer-nav-link">Contact</a>
             </div>
@@ -1162,10 +1131,6 @@
         </div>
     </footer>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/js/all.min.js"
-        integrity="sha512-uKQ39gEGiyUJl4AI6L+ekBdGKpGw4xJ55+xyJG7YFlJokPNYegn9KwQ3P8A7aFQAUtUsAQHep+d/lrGqrbPIDQ=="
-        crossorigin="anonymous" referrerpolicy="no-referrer">
-    </script>
     <script src="script.js"></script>
 
 </body>
