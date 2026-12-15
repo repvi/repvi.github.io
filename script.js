@@ -265,18 +265,25 @@ document.addEventListener('DOMContentLoaded', () => {
     // ============================================
     const copyEmailBtn = document.getElementById('copyEmailBtn');
     const emailText = document.getElementById('emailText');
+    const copyEmailStatus = document.getElementById('copyEmailStatus');
 
     if (copyEmailBtn && emailText) {
+        const showCopiedState = () => {
+            copyEmailBtn.classList.add('copied');
+            copyEmailBtn.innerHTML = '<i class="fas fa-check"></i>';
+            if (copyEmailStatus) copyEmailStatus.textContent = 'Email address copied to clipboard.';
+            setTimeout(() => {
+                copyEmailBtn.classList.remove('copied');
+                copyEmailBtn.innerHTML = '<i class="fas fa-copy"></i>';
+                if (copyEmailStatus) copyEmailStatus.textContent = '';
+            }, 2000);
+        };
+
         copyEmailBtn.addEventListener('click', async () => {
             const email = emailText.textContent.trim();
             try {
                 await navigator.clipboard.writeText(email);
-                copyEmailBtn.classList.add('copied');
-                copyEmailBtn.innerHTML = '<i class="fas fa-check"></i>';
-                setTimeout(() => {
-                    copyEmailBtn.classList.remove('copied');
-                    copyEmailBtn.innerHTML = '<i class="fas fa-copy"></i>';
-                }, 2000);
+                showCopiedState();
             } catch (err) {
                 // Fallback for older browsers
                 const textArea = document.createElement('textarea');
@@ -287,12 +294,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 textArea.select();
                 try {
                     document.execCommand('copy');
-                    copyEmailBtn.classList.add('copied');
-                    copyEmailBtn.innerHTML = '<i class="fas fa-check"></i>';
-                    setTimeout(() => {
-                        copyEmailBtn.classList.remove('copied');
-                        copyEmailBtn.innerHTML = '<i class="fas fa-copy"></i>';
-                    }, 2000);
+                    showCopiedState();
                 } catch (err) {
                     console.error('Failed to copy email:', err);
                 }

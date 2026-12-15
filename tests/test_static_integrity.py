@@ -115,6 +115,21 @@ class StaticIntegrityTests(unittest.TestCase):
     def test_generated_debug_artifacts_are_not_public(self):
         self.assertFalse((ROOT / ".playwright-mcp").exists())
 
+    def test_dimensioned_raminox_images_remain_intrinsically_responsive(self):
+        css = (ROOT / "projects/project-page.css").read_text()
+        for selector in (".hero-visual img", ".overview-visual img", ".pcb-gallery img"):
+            match = re.search(re.escape(selector) + r"\s*\{([^}]*)\}", css)
+            self.assertIsNotNone(match, selector)
+            self.assertIn("height: auto", match.group(1), selector)
+
+    def test_copy_email_success_is_announced_to_screen_readers(self):
+        html = (ROOT / "index.html").read_text()
+        script = (ROOT / "script.js").read_text()
+        self.assertIn('id="copyEmailStatus"', html)
+        self.assertIn('aria-live="polite"', html)
+        self.assertIn("Email address copied to clipboard.", script)
+
+
     def test_stylesheet_comments_are_balanced(self):
         css = (ROOT / "style.css").read_text()
         self.assertEqual(css.count("/*"), css.count("*/"))
