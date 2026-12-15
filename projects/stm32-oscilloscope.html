@@ -36,7 +36,7 @@
                 This project implements the firmware foundation for a digital oscilloscope on the STM32H755. It combines timer-triggered ADC sampling, circular DMA capture, waveform rendering, and an ILI9486 SPI display.
             </p>
             <p class="lead-para">
-                The repository is valuable because it exposes real embedded-system concerns: sampling clocks, DMA interrupts, cache coherence, software-controlled chip select, SPI transfer completion, and the split between acquisition and presentation.
+                The design exposes real embedded-system concerns: sampling clocks, DMA interrupts, cache coherence, software-controlled chip select, SPI transfer completion, and the split between acquisition and presentation.
             </p>
         </div>
 
@@ -68,7 +68,7 @@
                 The design treats timing and memory movement as first-class problems. Timer hardware starts conversions, DMA moves both acquisition and display data, and the CPU is left responsible for control and rendering decisions rather than manual transport loops.
             </p>
             <p class="lead-para">
-                The repository documentation reads like practical hardware notes: it records pin mappings, cache-clean requirements, CS/DCX sequencing, debug checklists, and concrete troubleshooting steps for a blank display. Those details are exactly what separate a board-level prototype from a block diagram.
+                The documentation captures practical hardware details: pin mappings, cache-clean requirements, CS/DCX sequencing, debug checklists, and concrete troubleshooting steps for a blank display. Those details separate a board-level prototype from a block diagram.
             </p>
         </div>
 

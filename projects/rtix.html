@@ -36,7 +36,7 @@
                 RTIX is a custom RTOS kernel focused on understanding the machinery that commercial kernels hide: task creation, ready queues, blocking, delayed wakeups, context switching, syscall entry, and deterministic memory allocation.
             </p>
             <p class="lead-para">
-                The repository is organized as a real kernel rather than a demo loop: scheduler, task-control-block management, synchronization, memory pools, platform code, CMSIS integration, linker files, and an STM32H755 CM7 example.
+                The kernel is organized as a real system rather than a demo loop: scheduler, task-control-block management, synchronization, memory pools, platform code, CMSIS integration, linker files, and an STM32H755 CM7 example.
             </p>
         </div>
 
@@ -69,7 +69,7 @@
                 The design favors explicit kernel boundaries over convenience. Public scheduler calls check privilege before entering critical operations; memory allocation is centralized behind a pool API; and platform-specific behavior is isolated under <code>platform/cortex-m</code> rather than scattered through the scheduler.
             </p>
             <p class="lead-para">
-                That makes RTIX useful as a portfolio artifact even while parts are still evolving: it demonstrates the actual low-level mechanics of embedded operating systems, not just application-level use of an existing RTOS.
+                These choices expose the low-level mechanics of embedded operating systems rather than hiding them behind application-level RTOS APIs.
             </p>
         </div>
 
